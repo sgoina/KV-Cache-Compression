@@ -1,0 +1,83 @@
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:03<00:13,  3.33s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:06<00:10,  3.38s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:10<00:06,  3.40s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:12<00:03,  3.11s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:13<00:00,  2.35s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:13<00:00,  2.77s/it]
+Loaded torch.float16 model in 16.08s
+Decoder layers by device: {'cuda:0': 16, 'cuda:1': 20}
+4096 tokens, case 1: expected='80622', baseline='80622', prefill=8.55s, baseline decode=1.01s
+4096 tokens, case 2: expected='11764', baseline='11764', prefill=8.13s, baseline decode=0.97s
+4096 tokens, case 3: expected='QUARTZ-X', baseline='QUARTZ-X', prefill=8.15s, baseline decode=0.81s
+8193 tokens, case 1: expected='30831', baseline='30831', prefill=13.27s, baseline decode=1.57s
+8193 tokens, case 2: expected='74438', baseline='74438', prefill=13.40s, baseline decode=1.56s
+8193 tokens, case 3: expected='ORCHID-X', baseline='QUARTZ-X', prefill=13.48s, baseline decode=1.31s
+16384 tokens, case 1: expected='83557', baseline='83557', prefill=26.43s, baseline decode=2.71s
+16384 tokens, case 2: expected='60715', baseline='60715', prefill=26.57s, baseline decode=2.71s
+16384 tokens, case 3: expected='QUARTZ-X', baseline='ORCHID-X', prefill=26.68s, baseline decode=2.27s
+cuda:0 peak allocated=12.15 GiB, reserved=12.56 GiB
+cuda:1 peak allocated=13.62 GiB, reserved=14.03 GiB
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:03<00:12,  3.15s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:06<00:09,  3.14s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:09<00:06,  3.16s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:12<00:02,  2.93s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:12<00:00,  2.19s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:12<00:00,  2.59s/it]
+Loaded torch.float16 model in 14.93s
+Decoder layers by device: {'cuda:0': 16, 'cuda:1': 20}
+4096 tokens, case 1 (fresh process)
+  K3 V2: '80622', 5.266x, compress=0.56s, save=0.18s, load=0.22s, restore=0.29s, decode=1.52s, total=11.33s
+  K2 V2: '80622', 6.283x, compress=0.13s, save=0.16s, load=0.24s, restore=0.08s, decode=0.97s, total=10.13s
+  K3 V3: '80622', 4.533x, compress=0.13s, save=0.19s, load=0.29s, restore=0.09s, decode=0.97s, total=10.22s
+  K4 V3: '80622', 3.979x, compress=0.15s, save=0.36s, load=0.27s, restore=0.08s, decode=0.97s, total=10.38s
+4096 tokens, case 2 (fresh process)
+  K3 V2: '11764', 5.266x, compress=0.14s, save=0.18s, load=0.20s, restore=0.08s, decode=0.97s, total=9.70s
+  K2 V2: '11764', 6.283x, compress=0.13s, save=0.16s, load=0.18s, restore=0.08s, decode=0.97s, total=9.65s
+  K3 V3: '11764', 4.533x, compress=0.14s, save=0.20s, load=0.22s, restore=0.09s, decode=0.97s, total=9.74s
+  K4 V3: '11764', 3.979x, compress=0.13s, save=0.25s, load=0.23s, restore=0.08s, decode=0.97s, total=9.79s
+4096 tokens, case 3 (fresh process)
+  K3 V2: 'QUARTZ-X', 5.266x, compress=0.14s, save=0.19s, load=0.20s, restore=0.08s, decode=0.81s, total=9.57s
+  K2 V2: 'QUARTZ-X', 6.283x, compress=0.13s, save=0.17s, load=0.19s, restore=0.08s, decode=0.81s, total=9.52s
+  K3 V3: 'QUARTZ-X', 4.533x, compress=0.14s, save=0.21s, load=0.21s, restore=0.09s, decode=0.81s, total=9.61s
+  K4 V3: 'QUARTZ-X', 3.979x, compress=0.13s, save=0.24s, load=0.24s, restore=0.08s, decode=0.81s, total=9.66s
+8193 tokens, case 1 (fresh process)
+  K3 V2: '30831', 5.589x, compress=0.28s, save=0.29s, load=0.37s, restore=0.16s, decode=1.57s, total=15.94s
+  K2 V2: '30831', 6.760x, compress=0.26s, save=0.25s, load=0.29s, restore=0.15s, decode=1.56s, total=15.78s
+  K3 V3: '30831', 4.764x, compress=0.27s, save=0.41s, load=0.49s, restore=0.16s, decode=1.56s, total=16.16s
+  K4 V3: '30831', 4.151x, compress=0.26s, save=0.65s, load=0.49s, restore=0.16s, decode=1.57s, total=16.39s
+8193 tokens, case 2 (fresh process)
+  K3 V2: '74438', 5.589x, compress=0.28s, save=0.28s, load=0.40s, restore=0.16s, decode=1.56s, total=16.08s
+  K2 V2: '74438', 6.760x, compress=0.26s, save=0.24s, load=0.30s, restore=0.15s, decode=1.57s, total=15.91s
+  K3 V3: '74438', 4.764x, compress=0.27s, save=0.32s, load=0.48s, restore=0.16s, decode=1.57s, total=16.21s
+  K4 V3: '74438', 4.151x, compress=0.26s, save=0.49s, load=0.50s, restore=0.16s, decode=1.57s, total=16.38s
+8193 tokens, case 3 (fresh process)
+  K3 V2: 'QUARTZ-X', 5.589x, compress=0.28s, save=0.28s, load=0.39s, restore=0.16s, decode=1.31s, total=15.90s
+  K2 V2: 'QUARTZ-X', 6.760x, compress=0.26s, save=0.26s, load=0.29s, restore=0.15s, decode=1.31s, total=15.74s
+  K3 V3: 'QUARTZ-X', 4.764x, compress=0.27s, save=0.35s, load=0.46s, restore=0.16s, decode=1.31s, total=16.03s
+  K4 V3: 'QUARTZ-X', 4.151x, compress=0.26s, save=0.40s, load=0.49s, restore=0.16s, decode=1.31s, total=16.10s
+16384 tokens, case 1 (fresh process)
+  K3 V2: '83557', 5.765x, compress=0.55s, save=0.80s, load=0.74s, restore=0.30s, decode=2.72s, total=31.54s
+  K2 V2: '83557', 7.026x, compress=0.51s, save=0.47s, load=0.66s, restore=0.28s, decode=2.72s, total=31.07s
+  K3 V3: '83557', 4.888x, compress=0.54s, save=1.29s, load=1.00s, restore=0.31s, decode=2.71s, total=32.28s
+  K4 V3: '83557', 4.243x, compress=0.52s, save=0.80s, load=0.99s, restore=0.30s, decode=2.72s, total=31.75s
+16384 tokens, case 2 (fresh process)
+  K3 V2: '60715', 5.765x, compress=0.56s, save=0.52s, load=0.77s, restore=0.30s, decode=2.72s, total=31.44s
+  K2 V2: '60715', 7.026x, compress=0.51s, save=0.45s, load=0.66s, restore=0.28s, decode=2.72s, total=31.19s
+  K3 V3: '60715', 4.888x, compress=0.53s, save=0.93s, load=0.92s, restore=0.31s, decode=2.72s, total=31.99s
+  K4 V3: '60715', 4.243x, compress=0.52s, save=0.93s, load=0.99s, restore=0.30s, decode=2.72s, total=32.02s
+16384 tokens, case 3 (fresh process)
+  K3 V2: 'ORCHID-X', 5.765x, compress=0.56s, save=0.50s, load=0.76s, restore=0.30s, decode=2.27s, total=31.07s
+  K2 V2: 'ORCHID-X', 7.026x, compress=0.51s, save=0.43s, load=0.67s, restore=0.28s, decode=2.27s, total=30.85s
+  K3 V3: 'ORCHID-X', 4.888x, compress=0.54s, save=0.90s, load=0.91s, restore=0.31s, decode=2.27s, total=31.61s
+  K4 V3: 'ORCHID-X', 4.243x, compress=0.52s, save=0.89s, load=0.86s, restore=0.30s, decode=2.27s, total=31.51s
+Uncompressed BF16 cache answer matches: 7/9
+K3 V2: 5.638x, answer matches=7/9, identical greedy tokens=9/9, local relative performance=100.0
+K2 V2: 6.834x, answer matches=7/9, identical greedy tokens=9/9, local relative performance=100.0
+K3 V3: 4.799x, answer matches=7/9, identical greedy tokens=9/9, local relative performance=100.0
+K4 V3: 4.177x, answer matches=7/9, identical greedy tokens=9/9, local relative performance=100.0
+cuda:0 peak allocated=8.92 GiB, reserved=10.78 GiB
+cuda:1 peak allocated=10.86 GiB, reserved=13.21 GiB

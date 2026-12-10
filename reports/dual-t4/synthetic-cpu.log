@@ -1,0 +1,8 @@
+   68 tokens, K3 V2: 0.998x, 10043247 bytes, compression=0.007s
+  fresh process: decompression=0.002s, BF16 anchors exact
+   68 tokens, K2 V2: 0.998x, 10043247 bytes, compression=0.013s
+  fresh process: decompression=0.002s, BF16 anchors exact
+  257 tokens, K3 V2: 1.935x, 19587187 bytes, compression=1.767s
+  fresh process: decompression=0.488s, BF16 anchors exact
+  257 tokens, K2 V2: 2.025x, 18716147 bytes, compression=1.776s
+  fresh process: decompression=0.346s, BF16 anchors exact

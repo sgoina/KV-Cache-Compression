@@ -1,0 +1,32 @@
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:08<00:34,  8.67s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:17<00:26,  8.84s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:25<00:16,  8.47s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:32<00:07,  7.90s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:36<00:00,  6.51s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:36<00:00,  7.35s/it]
+Loaded torch.float16 model in 39.06s
+Decoder layers by device: {'cuda:0': 16, 'cuda:1': 20}
+4096 tokens, case 1: expected='80622', baseline='80622', prefill=8.58s, baseline decode=1.03s
+16384 tokens, case 1: expected='83557', baseline='83557', prefill=25.75s, baseline decode=2.72s
+cuda:0 peak allocated=12.15 GiB, reserved=12.54 GiB
+cuda:1 peak allocated=13.62 GiB, reserved=14.01 GiB
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:03<00:15,  3.90s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:07<00:10,  3.58s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:10<00:06,  3.47s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:13<00:03,  3.15s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:15<00:00,  2.80s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:15<00:00,  3.08s/it]
+Loaded torch.float16 model in 17.52s
+Decoder layers by device: {'cuda:0': 16, 'cuda:1': 20}
+4096 tokens, case 1 (fresh process)
+  K3 V2: '80622', 5.266x, compress=0.68s, save=0.20s, load=0.25s, restore=0.39s, decode=1.54s, total=11.64s
+16384 tokens, case 1 (fresh process)
+  K3 V2: '83557', 5.765x, compress=0.83s, save=0.68s, load=0.79s, restore=0.58s, decode=2.72s, total=31.35s
+Uncompressed BF16 cache answer matches: 2/2
+K3 V2: 5.658x, answer matches=2/2, identical greedy tokens=2/2, local relative performance=100.0
+cuda:0 peak allocated=8.92 GiB, reserved=10.41 GiB
+cuda:1 peak allocated=10.86 GiB, reserved=12.48 GiB

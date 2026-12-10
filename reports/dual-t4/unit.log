@@ -1,0 +1,7 @@
+test_grouped_attention_matches_full_causal_scores (test_compress.CompressorTests.test_grouped_attention_matches_full_causal_scores) ... ok
+test_two_bit_codes_match_existing_byte_layout (test_compress.CompressorTests.test_two_bit_codes_match_existing_byte_layout) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.005s
+
+OK
