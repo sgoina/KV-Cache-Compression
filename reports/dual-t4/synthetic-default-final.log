@@ -1,0 +1,6 @@
+ 4096 tokens, K3 V2: 5.267x, 114675443 bytes, compression=0.971s, extra CUDA peak=151.6 MiB
+  fresh process: decompression=0.376s, extra CUDA peak=642.3 MiB, BF16 anchors exact
+ 8193 tokens, K3 V2: 5.589x, 216150835 bytes, compression=0.379s, extra CUDA peak=273.8 MiB
+  fresh process: decompression=0.481s, extra CUDA peak=1276.1 MiB, BF16 anchors exact
+16384 tokens, K3 V2: 5.766x, 419025075 bytes, compression=0.730s, extra CUDA peak=535.1 MiB
+  fresh process: decompression=0.700s, extra CUDA peak=2544.1 MiB, BF16 anchors exact

@@ -1,0 +1,31 @@
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:03<00:12,  3.20s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:06<00:10,  3.49s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:10<00:06,  3.49s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:13<00:03,  3.27s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:14<00:00,  2.41s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:14<00:00,  2.84s/it]
+Loaded torch.float16 model in 16.21s
+Decoder layers by device: {'cuda:0': 16, 'cuda:1': 20}
+16384 tokens, case 1: expected='83557', baseline='83557', prefill=26.20s, baseline decode=2.73s
+cuda:0 peak allocated=12.14 GiB, reserved=12.54 GiB
+cuda:1 peak allocated=13.61 GiB, reserved=14.00 GiB
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:02<00:11,  2.96s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:06<00:09,  3.04s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:09<00:06,  3.02s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:11<00:02,  2.78s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:12<00:00,  2.08s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:12<00:00,  2.46s/it]
+Loaded torch.float16 model in 14.25s
+Decoder layers by device: {'cuda:0': 16, 'cuda:1': 20}
+16384 tokens, case 1 (fresh process)
+  K3 V2: '83557', 5.765x, compress=0.87s, save=0.74s, load=0.34s, restore=0.49s, decode=3.26s, total=31.91s
+  K2 V2: '83557', 7.026x, compress=0.46s, save=0.84s, load=0.45s, restore=0.27s, decode=2.71s, total=30.94s
+Uncompressed BF16 cache answer matches: 1/1
+K3 V2: 5.765x, answer matches=1/1, identical greedy tokens=1/1, local relative performance=100.0
+K2 V2: 7.026x, answer matches=1/1, identical greedy tokens=1/1, local relative performance=100.0
+cuda:0 peak allocated=8.92 GiB, reserved=10.54 GiB
+cuda:1 peak allocated=10.86 GiB, reserved=12.78 GiB

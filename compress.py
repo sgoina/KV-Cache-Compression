@@ -12,6 +12,10 @@ _KEY_GROUP = 128
 
 
 def _pack(codes, bits):
+    if bits == 2:
+        shifts = torch.arange(0, 8, 2, device=codes.device, dtype=torch.uint8)
+        groups = codes.to(torch.uint8).unflatten(-1, (-1, 4))
+        return (groups << shifts).sum(-1, dtype=torch.uint8)
     if bits == 4:
         return (codes[..., ::2] | (codes[..., 1::2] << 4)).to(torch.uint8)
     shifts = torch.arange(0, 8 * bits, bits, device=codes.device, dtype=torch.int32)
@@ -21,6 +25,9 @@ def _pack(codes, bits):
 
 
 def _unpack(packed, bits):
+    if bits == 2:
+        shifts = torch.arange(0, 8, 2, device=packed.device, dtype=torch.uint8)
+        return ((packed.unsqueeze(-1) >> shifts) & 3).flatten(-2).to(torch.int32)
     if bits == 4:
         return torch.stack((packed & 15, packed >> 4), dim=-1).flatten(-2).to(torch.int32)
     byte_shifts = torch.arange(0, 8 * bits, 8, device=packed.device, dtype=torch.int32)
@@ -32,8 +39,14 @@ def _unpack(packed, bits):
 
 
 def _rotate_keys(keys, cos, sin):
-    first, second = keys.float().chunk(2, dim=-1)
-    return torch.cat((first * cos - second * sin, second * cos + first * sin), dim=-1)
+    first, second = keys.chunk(2, dim=-1)
+    rotated = torch.empty(keys.shape, dtype=torch.float32, device=keys.device)
+    left, right = rotated.chunk(2, dim=-1)
+    torch.mul(first, cos, out=left)
+    left.sub_(second * sin)
+    torch.mul(second, cos, out=right)
+    right.add_(first * sin)
+    return rotated
 
 
 def _key_groups(keys):
@@ -49,9 +62,8 @@ def _encode_keys(keys, cos, sin, boundaries, bits):
     variance, mean = torch.var_mean(groups, dim=-2, correction=0, keepdim=True)
     remainder = length % _KEY_GROUP
     if remainder:
-        last = groups[..., -1:, :remainder, :]
         variance[..., -1:, :, :], mean[..., -1:, :, :] = torch.var_mean(
-            last, dim=-2, correction=0, keepdim=True
+            groups[..., -1:, :remainder, :], dim=-2, correction=0, keepdim=True,
         )
     groups.sub_(mean)
     if remainder:
@@ -60,8 +72,10 @@ def _encode_keys(keys, cos, sin, boundaries, bits):
     peak = groups.abs().amax(dim=-2, keepdim=True)
     scale = torch.maximum(variance.sqrt_(), peak / (1.5 * _LEVELS[bits][-1]))
     scale.clamp_min_(1e-6)
-    normalized = groups.div_(scale).flatten(-3, -2)[..., :length, :].contiguous()
-    codes = torch.bucketize(normalized, boundaries, out_int32=True)
+    # Quantize the contiguous grouped tensor, then discard the padded codes.
+    codes = torch.bucketize(groups.div_(scale), boundaries, out_int32=True)
+    del groups
+    codes = codes.flatten(-3, -2)[..., :length, :]
     return _pack(codes, bits), scale.to(torch.float16), mean.to(torch.float16)
 
 
@@ -77,6 +91,7 @@ def _encode_values(values, rotation, boundaries, bits):
     rotated = (values @ rotation).float()
     scale = rotated.square().mean(dim=-1, keepdim=True).sqrt_().clamp_min_(1e-6)
     codes = torch.bucketize(rotated.div_(scale), boundaries, out_int32=True)
+    del rotated
     return _pack(codes, bits), scale.to(torch.float16)
 
 
@@ -87,15 +102,23 @@ def _decode_values(payload, rotation, levels, bits):
 
 
 def _important_positions(keys, queries, start, stop, count):
-    batch, heads, length, width = keys.shape
+    _, heads, _, width = keys.shape
     window = queries.size(-2)
-    scores = queries.reshape(batch, heads, -1, width) @ keys.transpose(-2, -1)
-    scores = scores.float().mul_(width ** -0.5)
     # The last queries are from prefill and cannot see later prompt positions.
     future = torch.ones((window, window), device=keys.device, dtype=torch.bool).triu(1)
-    scores.unflatten(-2, (-1, window))[..., -window:].masked_fill_(future, -torch.inf)
-    importance = scores.softmax(dim=-1).amax(dim=-2)
+    importance = torch.zeros(keys.shape[:-1], device=keys.device, dtype=torch.float32)
+    transposed_keys = keys.transpose(-2, -1)
+    # One query head per KV head keeps the score and softmax buffers small.
+    for group in queries.unflatten(1, (heads, -1)).unbind(2):
+        scores = (group @ transposed_keys).float().mul_(width ** -0.5)
+        scores[..., -window:].masked_fill_(future, -torch.inf)
+        torch.maximum(importance, scores.softmax(dim=-1).amax(dim=-2), out=importance)
     return importance[..., start:stop].topk(count, sorted=False).indices + start
+
+
+def _restore_positions(middle, exact, start, boundary, index):
+    restored = torch.cat((exact[..., :start, :], middle, exact[..., start:boundary, :]), dim=-2)
+    return restored.scatter_(-2, index, exact[..., boundary:, :])
 
 
 class KVCompressor:
@@ -148,17 +171,17 @@ class KVCompressor:
 
         key_bits, value_bits = self.key_bits, self.value_bits
         params = self._rotations({keys.device for keys, _ in kv}, start, stop)
+        boundaries = {
+            device: (self._boundaries[key_bits].to(device), self._boundaries[value_bits].to(device))
+            for device in params
+        }
         count = min(self.protected_tokens, stop - start)
         layers = []
         for (keys, values), query in zip(kv, queries, strict=True):
             cos, sin, rotation = params[keys.device]
-            key_payload = _encode_keys(
-                keys[..., start:stop, :], cos, sin, self._boundaries[key_bits].to(keys.device), key_bits,
-            )
-            value_payload = _encode_values(
-                values[..., start:stop, :], rotation,
-                self._boundaries[value_bits].to(values.device), value_bits,
-            )
+            key_boundaries, value_boundaries = boundaries[keys.device]
+            key_payload = _encode_keys(keys[..., start:stop, :], cos, sin, key_boundaries, key_bits)
+            value_payload = _encode_values(values[..., start:stop, :], rotation, value_boundaries, value_bits)
             positions = _important_positions(keys, query, start, stop, count)
             gather_index = positions.unsqueeze(-1).expand(-1, -1, -1, keys.size(-1))
             exact = tuple(
@@ -175,18 +198,23 @@ class KVCompressor:
 
         key_bits, value_bits, start, stop, layers = compressed
         params = self._rotations({layer[0][0].device for layer in layers}, start, stop)
+        levels = {
+            device: (self._levels[key_bits].to(device), self._levels[value_bits].to(device))
+            for device in params
+        }
         result = []
         for key_payload, value_payload, positions, (exact_keys, exact_values) in layers:
             device = positions.device
             cos, sin, rotation = params[device]
-            keys = _decode_keys(key_payload, cos, sin, self._levels[key_bits].to(device), key_bits)
-            values = _decode_values(value_payload, rotation, self._levels[value_bits].to(device), value_bits)
+            key_levels, value_levels = levels[device]
             boundary = exact_keys.size(-2) - positions.size(-1)
-            index = positions.long().unsqueeze(-1).expand(-1, -1, -1, keys.size(-1))
-            restored = []
-            for tensor, exact in ((keys, exact_keys), (values, exact_values)):
-                tensor = torch.cat((exact[..., :start, :], tensor, exact[..., start:boundary, :]), dim=-2)
-                tensor.scatter_(-2, index, exact[..., boundary:, :])
-                restored.append(tensor)
-            result.append(tuple(restored))
+            index = positions.long().unsqueeze(-1).expand(-1, -1, -1, exact_keys.size(-1))
+            keys = _restore_positions(
+                _decode_keys(key_payload, cos, sin, key_levels, key_bits), exact_keys, start, boundary, index,
+            )
+            values = _restore_positions(
+                _decode_values(value_payload, rotation, value_levels, value_bits),
+                exact_values, start, boundary, index,
+            )
+            result.append((keys, values))
         return result

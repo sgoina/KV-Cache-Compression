@@ -1,0 +1,24 @@
+ 4096 tokens, K3 V2: 5.267x, 114675443 bytes, compression=1.061s, extra CUDA peak=151.6 MiB
+  fresh process: decompression=0.378s, extra CUDA peak=642.3 MiB, BF16 anchors exact
+ 4096 tokens, K2 V2: 6.284x, 96114419 bytes, compression=0.192s, extra CUDA peak=124.3 MiB
+  fresh process: decompression=0.344s, extra CUDA peak=641.9 MiB, BF16 anchors exact
+ 4096 tokens, K3 V3: 4.533x, 133236467 bytes, compression=0.194s, extra CUDA peak=162.2 MiB
+  fresh process: decompression=0.379s, extra CUDA peak=642.4 MiB, BF16 anchors exact
+ 4096 tokens, K4 V3: 3.979x, 151797491 bytes, compression=0.221s, extra CUDA peak=198.4 MiB
+  fresh process: decompression=0.370s, extra CUDA peak=642.3 MiB, BF16 anchors exact
+ 8193 tokens, K3 V2: 5.589x, 216150835 bytes, compression=0.368s, extra CUDA peak=273.8 MiB
+  fresh process: decompression=0.493s, extra CUDA peak=1276.1 MiB, BF16 anchors exact
+ 8193 tokens, K2 V2: 6.760x, 178710835 bytes, compression=0.364s, extra CUDA peak=237.2 MiB
+  fresh process: decompression=0.441s, extra CUDA peak=1276.3 MiB, BF16 anchors exact
+ 8193 tokens, K3 V3: 4.764x, 253590835 bytes, compression=0.375s, extra CUDA peak=310.6 MiB
+  fresh process: decompression=0.505s, extra CUDA peak=1276.7 MiB, BF16 anchors exact
+ 8193 tokens, K4 V3: 4.151x, 291030835 bytes, compression=0.365s, extra CUDA peak=355.7 MiB
+  fresh process: decompression=0.490s, extra CUDA peak=1276.6 MiB, BF16 anchors exact
+16384 tokens, K3 V2: 5.766x, 419025075 bytes, compression=0.725s, extra CUDA peak=535.1 MiB
+  fresh process: decompression=0.707s, extra CUDA peak=2544.1 MiB, BF16 anchors exact
+16384 tokens, K2 V2: 7.026x, 343840947 bytes, compression=0.726s, extra CUDA peak=461.0 MiB
+  fresh process: decompression=0.654s, extra CUDA peak=2544.2 MiB, BF16 anchors exact
+16384 tokens, K3 V3: 4.888x, 494209203 bytes, compression=0.735s, extra CUDA peak=609.2 MiB
+  fresh process: decompression=0.731s, extra CUDA peak=2544.4 MiB, BF16 anchors exact
+16384 tokens, K4 V3: 4.243x, 569393331 bytes, compression=0.723s, extra CUDA peak=680.8 MiB
+  fresh process: decompression=0.708s, extra CUDA peak=2544.6 MiB, BF16 anchors exact

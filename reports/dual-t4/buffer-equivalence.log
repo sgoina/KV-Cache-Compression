@@ -1,0 +1,16 @@
+196 tokens K3 V2: payload tensors and decoded K/V bit-identical
+196 tokens K2 V2: payload tensors and decoded K/V bit-identical
+196 tokens K3 V3: payload tensors and decoded K/V bit-identical
+196 tokens K4 V3: payload tensors and decoded K/V bit-identical
+4096 tokens K3 V2: payload tensors and decoded K/V bit-identical
+4096 tokens K2 V2: payload tensors and decoded K/V bit-identical
+4096 tokens K3 V3: payload tensors and decoded K/V bit-identical
+4096 tokens K4 V3: payload tensors and decoded K/V bit-identical
+8193 tokens K3 V2: payload tensors and decoded K/V bit-identical
+8193 tokens K2 V2: payload tensors and decoded K/V bit-identical
+8193 tokens K3 V3: payload tensors and decoded K/V bit-identical
+8193 tokens K4 V3: payload tensors and decoded K/V bit-identical
+16384 tokens K3 V2: payload tensors and decoded K/V bit-identical
+16384 tokens K2 V2: payload tensors and decoded K/V bit-identical
+16384 tokens K3 V3: payload tensors and decoded K/V bit-identical
+16384 tokens K4 V3: payload tensors and decoded K/V bit-identical
