@@ -73,4 +73,4 @@ HF_HUB_OFFLINE=1 python benchmark.py --model "$KV_LOCAL_DIR/Qwen3-8B" \
 
 `--bits K V` 可重複指定，以同一份 prefill cache 比較位寬。壓縮程序結束後，新程序重新載入模型與序列化資料，再執行 greedy decode。上例約需 10 GB 暫存空間，可用 `TMPDIR` 指定目錄。測試使用自製的長文本查找題、`enable_thinking=False`，並記錄實際壓縮率、逐階段耗時、顯存峰值、正確題數及與未壓縮版本完全一致的 token 序列數。
 
-競賽 Performance 與 60 秒限制由主辦方評定。本機測試數據見 [雙 T4 開發報告](reports/2026-12-10-dual-t4.md) 與 [RTX 3060 初版開發報告](reports/2026-12-11.md)。
+競賽 Performance 與 60 秒限制由主辦方評定。本機測試數據見 [開發報告](reports/2026-12-11.md)。
