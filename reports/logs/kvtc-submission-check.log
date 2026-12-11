@@ -1,0 +1,11 @@
+compress.py bytes=37453 sha256=bbfb6e981a95c22dc5765a83f637c171f9356f2c2f8bca50e25a274b092dc646
+assets.pt bytes=67339089 sha256=1b9c551ea0527e8fdd0c92593acb81f19028493a06f4628494ce318bd3b61ee6
+Permitted imports: ['pathlib', 'torch', 'triton', 'zlib']; AST, byte limits and calibrated bit plans OK
+encode; Tesla T4, torch=2.11.0+cu128; model config only; warm median of 3 repeats
+4096 tokens raw=603979776 bytes payload=41683543 bytes 14.4896x encode cold=2.4368s warm=0.0969s
+8193 tokens raw=1208107008 bytes payload=76819543 bytes 15.7266x encode cold=0.2991s warm=0.2032s
+16384 tokens raw=2415919104 bytes payload=147065787 bytes 16.4275x encode cold=0.4510s warm=0.3811s
+decode; Tesla T4, torch=2.11.0+cu128; model config only; warm median of 3 repeats
+4096 tokens 36 layers, 100% of positions; all BF16 anchors exact; decode cold=2.0549s warm=0.0880s
+8193 tokens 36 layers, 100% of positions; all BF16 anchors exact; decode cold=0.1742s warm=0.1813s
+16384 tokens 36 layers, 100% of positions; all BF16 anchors exact; decode cold=0.3497s warm=0.3627s
