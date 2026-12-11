@@ -12,7 +12,7 @@ from types import SimpleNamespace
 
 import torch
 
-from compress import KVCompressor
+from compress import ScalarKVCompressor as KVCompressor
 
 
 def synchronize(*devices):
@@ -207,11 +207,24 @@ def prefill(model, input_ids, window, chunk_size):
     return kv, queries
 
 
+def cache_from_pairs(config, kv):
+    from transformers import DynamicCache
+    from transformers.cache_utils import DynamicLayer
+
+    cache = DynamicCache(config=config)
+    for layer, (keys, values) in zip(cache.layers, kv, strict=True):
+        if type(layer) is DynamicLayer:
+            # The full-attention layer can adopt the tensors without concatenating with empty buffers.
+            layer.lazy_initialization(keys)
+            layer.keys, layer.values = keys, values
+        else:
+            layer.update(keys, values)
+    return cache
+
+
 def greedy(model, seed, kv, limit):
     """Consume a layer list and generate tokens following the cache."""
-    from transformers import DynamicCache
-
-    cache = DynamicCache(ddp_cache_data=kv, config=model.config)
+    cache = cache_from_pairs(model.config, kv)
     kv.clear()
     eos = model.generation_config.eos_token_id
     stop_ids = {eos} if isinstance(eos, int) else set(eos or [])
@@ -227,15 +240,28 @@ def greedy(model, seed, kv, limit):
 
 
 def load_model(args):
-    from transformers import AutoModelForCausalLM, AutoTokenizer
+    from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
 
     start = time.perf_counter()
     tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True)
     gpu_count = torch.cuda.device_count() if args.device == "cuda" else 0
-    if gpu_count > 1 or args.gpu_memory:
+    first_gpu_layers = getattr(args, "first_gpu_layers", None)
+    if first_gpu_layers is not None:
+        config = AutoConfig.from_pretrained(args.model, local_files_only=True)
+        if gpu_count != 2 or not 0 < first_gpu_layers < config.num_hidden_layers:
+            raise ValueError("The layer split requires two visible CUDA devices and a nonempty split")
+        device_map = {"model.embed_tokens": 0, "model.rotary_emb": 0, "model.norm": 0, "lm_head": 0}
+        device_map.update({f"model.layers.{i}": int(i >= first_gpu_layers) for i in range(config.num_hidden_layers)})
+        placement = {"device_map": device_map}
+    elif gpu_count > 1 or args.gpu_memory:
         placement = {"device_map": "balanced"}
         if args.gpu_memory:
-            max_memory = {index: args.gpu_memory for index in range(gpu_count)}
+            budgets = args.gpu_memory.split(",")
+            if len(budgets) == 1:
+                budgets *= gpu_count
+            if len(budgets) != gpu_count:
+                raise ValueError("Supply one GPU budget or one budget per visible CUDA device")
+            max_memory = dict(enumerate(budgets))
             placement["max_memory"] = {**max_memory, "cpu": args.cpu_memory}
     else:
         placement = {"device_map": {"": args.device}}

@@ -1,0 +1,79 @@
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:19<01:16, 19.16s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:25<00:35, 11.73s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:31<00:17,  8.94s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:36<00:07,  7.30s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:39<00:00,  6.05s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:39<00:00,  7.99s/it]
+Loaded torch.float16 model in 42.12s
+Decoder layers by device: {'cuda:0': 16, 'cuda:1': 20}
+4096 tokens case 2: reference NLL=0.08603
+  scalar K3V2: 5.266x, KL=0.00027, top1=0.9375, NLL=0.08466, codec=1.047s
+  PCA K384/4 V256/3: 6.319x, KL=0.00365, top1=0.9375, NLL=0.09856, codec=0.346s
+  PCA K288/4 V176/3: 8.487x, KL=0.00189, top1=0.9375, NLL=0.09951, codec=0.143s
+  PCA K256/4 V160/3: 9.395x, KL=0.00485, top1=0.9375, NLL=0.11447, codec=0.132s
+  PCA K224/3 V128/3: 12.761x, KL=0.02541, top1=0.9375, NLL=0.15662, codec=0.132s
+  PCA K128/2 V80/2: 26.705x, KL=0.00321, top1=0.9375, NLL=0.08233, codec=0.104s
+4096 tokens case 3: reference NLL=0.05459
+  scalar K3V2: 5.266x, KL=0.03303, top1=0.9375, NLL=0.07696, codec=0.247s
+  PCA K384/4 V256/3: 6.319x, KL=0.02911, top1=0.9375, NLL=0.09743, codec=0.106s
+  PCA K288/4 V176/3: 8.487x, KL=0.11196, top1=0.9375, NLL=0.14512, codec=0.096s
+  PCA K256/4 V160/3: 9.395x, KL=0.16191, top1=0.9375, NLL=0.18816, codec=0.091s
+  PCA K224/3 V128/3: 12.761x, KL=0.23180, top1=0.9375, NLL=0.20124, codec=0.091s
+  PCA K128/2 V80/2: 26.705x, KL=0.60543, top1=0.8125, NLL=0.47543, codec=0.078s
+4096 tokens case 5: reference NLL=0.13424
+  scalar K3V2: 5.266x, KL=0.03760, top1=0.9375, NLL=0.20068, codec=0.239s
+  PCA K384/4 V256/3: 6.319x, KL=0.03156, top1=0.9375, NLL=0.18951, codec=0.107s
+  PCA K288/4 V176/3: 8.487x, KL=0.09306, top1=0.8750, NLL=0.24006, codec=0.095s
+  PCA K256/4 V160/3: 9.395x, KL=0.10354, top1=0.8750, NLL=0.23607, codec=0.092s
+  PCA K224/3 V128/3: 12.761x, KL=0.27566, top1=0.8125, NLL=0.39713, codec=0.092s
+  PCA K128/2 V80/2: 26.705x, KL=0.88455, top1=0.6875, NLL=0.95991, codec=0.078s
+8193 tokens case 2: reference NLL=0.07334
+  scalar K3V2: 5.589x, KL=0.00224, top1=1.0000, NLL=0.05752, codec=0.425s
+  PCA K384/4 V256/3: 6.480x, KL=0.00405, top1=0.9375, NLL=0.07637, codec=0.208s
+  PCA K288/4 V176/3: 8.794x, KL=0.00299, top1=1.0000, NLL=0.07579, codec=0.184s
+  PCA K256/4 V160/3: 9.776x, KL=0.00309, top1=1.0000, NLL=0.08201, codec=0.176s
+  PCA K224/3 V128/3: 13.497x, KL=0.00541, top1=1.0000, NLL=0.09050, codec=0.177s
+  PCA K128/2 V80/2: 30.299x, KL=0.01495, top1=1.0000, NLL=0.07499, codec=0.150s
+8193 tokens case 3: reference NLL=0.04637
+  scalar K3V2: 5.589x, KL=0.07954, top1=0.9375, NLL=0.12474, codec=0.421s
+  PCA K384/4 V256/3: 6.480x, KL=0.02257, top1=0.9375, NLL=0.06159, codec=0.205s
+  PCA K288/4 V176/3: 8.794x, KL=0.06814, top1=0.8750, NLL=0.15991, codec=0.184s
+  PCA K256/4 V160/3: 9.776x, KL=0.08746, top1=0.8750, NLL=0.17404, codec=0.178s
+  PCA K224/3 V128/3: 13.497x, KL=0.20310, top1=0.8750, NLL=0.34367, codec=0.176s
+  PCA K128/2 V80/2: 30.299x, KL=0.79941, top1=0.8750, NLL=1.11873, codec=0.149s
+8193 tokens case 5: reference NLL=0.25531
+  scalar K3V2: 5.589x, KL=0.08739, top1=0.8750, NLL=0.27623, codec=0.419s
+  PCA K384/4 V256/3: 6.480x, KL=0.23070, top1=0.8125, NLL=0.41374, codec=0.206s
+  PCA K288/4 V176/3: 8.794x, KL=0.29739, top1=0.8125, NLL=0.34804, codec=0.184s
+  PCA K256/4 V160/3: 9.776x, KL=0.29079, top1=0.8125, NLL=0.30812, codec=0.177s
+  PCA K224/3 V128/3: 13.497x, KL=0.29729, top1=0.8750, NLL=0.34484, codec=0.175s
+  PCA K128/2 V80/2: 30.299x, KL=0.40167, top1=0.8750, NLL=0.37880, codec=0.148s
+16384 tokens case 2: reference NLL=0.05859
+  scalar K3V2: 5.765x, KL=0.00791, top1=1.0000, NLL=0.03374, codec=0.769s
+  PCA K384/4 V256/3: 6.563x, KL=0.00712, top1=1.0000, NLL=0.04939, codec=0.403s
+  PCA K288/4 V176/3: 8.955x, KL=0.00549, top1=1.0000, NLL=0.08363, codec=0.360s
+  PCA K256/4 V160/3: 9.978x, KL=0.00431, top1=1.0000, NLL=0.07817, codec=0.345s
+  PCA K224/3 V128/3: 13.897x, KL=0.01170, top1=0.9375, NLL=0.10114, codec=0.343s
+  PCA K128/2 V80/2: 32.484x, KL=0.00759, top1=1.0000, NLL=0.07467, codec=0.290s
+16384 tokens case 3: reference NLL=0.08028
+  scalar K3V2: 5.765x, KL=0.05043, top1=0.9375, NLL=0.05842, codec=0.769s
+  PCA K384/4 V256/3: 6.563x, KL=0.07175, top1=1.0000, NLL=0.05832, codec=0.403s
+  PCA K288/4 V176/3: 8.955x, KL=0.10575, top1=1.0000, NLL=0.03916, codec=0.361s
+  PCA K256/4 V160/3: 9.978x, KL=0.14506, top1=1.0000, NLL=0.04434, codec=0.348s
+  PCA K224/3 V128/3: 13.897x, KL=0.25705, top1=0.9375, NLL=0.07151, codec=0.344s
+  PCA K128/2 V80/2: 32.484x, KL=0.65660, top1=0.9375, NLL=0.51963, codec=0.294s
+16384 tokens case 5: reference NLL=0.14502
+  scalar K3V2: 5.765x, KL=0.01098, top1=1.0000, NLL=0.13521, codec=0.773s
+  PCA K384/4 V256/3: 6.563x, KL=0.04291, top1=0.9375, NLL=0.20490, codec=0.403s
+  PCA K288/4 V176/3: 8.955x, KL=0.06210, top1=0.9375, NLL=0.21837, codec=0.359s
+  PCA K256/4 V160/3: 9.978x, KL=0.06624, top1=0.9375, NLL=0.21745, codec=0.345s
+  PCA K224/3 V128/3: 13.897x, KL=0.07871, top1=0.9375, NLL=0.24671, codec=0.342s
+  PCA K128/2 V80/2: 32.484x, KL=0.10240, top1=0.9375, NLL=0.21249, codec=0.290s
+scalar K3V2: 5.638x, KL=0.03438, top1=0.9514, NLL=0.11646, codec=0.568s
+PCA K384/4 V256/3: 6.504x, KL=0.04927, top1=0.9375, NLL=0.13887, codec=0.265s
+PCA K288/4 V176/3: 8.839x, KL=0.08320, top1=0.9306, NLL=0.15662, codec=0.219s
+PCA K256/4 V160/3: 9.833x, KL=0.09636, top1=0.9306, NLL=0.16031, codec=0.209s
+PCA K224/3 V128/3: 13.609x, KL=0.15401, top1=0.9167, NLL=0.21704, codec=0.208s
+PCA K128/2 V80/2: 30.892x, KL=0.38620, top1=0.8958, NLL=0.43300, codec=0.176s

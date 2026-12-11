@@ -1,0 +1,13 @@
+test_grouped_attention_matches_full_causal_scores (test_compress.CompressorTests.test_grouped_attention_matches_full_causal_scores) ... ok
+test_two_bit_codes_match_existing_byte_layout (test_compress.CompressorTests.test_two_bit_codes_match_existing_byte_layout) ... ok
+test_all_positions_and_exact_anchors_with_residual_svd (test_svd.SVDCodecTests.test_all_positions_and_exact_anchors_with_residual_svd) ... ok
+test_bit_allocation_preserves_rank_and_budget (test_svd.SVDCodecTests.test_bit_allocation_preserves_rank_and_budget) ... ok
+test_block_centers_preserve_constant_and_partial_blocks (test_svd.SVDCodecTests.test_block_centers_preserve_constant_and_partial_blocks) ... ok
+test_generation_cache_uses_restored_tensor_storage (test_svd.SVDCodecTests.test_generation_cache_uses_restored_tensor_storage) ... ok
+test_all_positions_survive_serialization (test_transform.TransformCodecTests.test_all_positions_survive_serialization) ... ok
+test_constant_and_partial_coefficient_groups (test_transform.TransformCodecTests.test_constant_and_partial_coefficient_groups) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.857s
+
+OK

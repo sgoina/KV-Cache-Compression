@@ -1,0 +1,6 @@
+4096: 9.879x
+4096: fresh process, all 36 BF16 layers restored at full length with exact anchors
+8193: 10.303x
+8193: fresh process, all 36 BF16 layers restored at full length with exact anchors
+16384: 10.529x
+16384: fresh process, all 36 BF16 layers restored at full length with exact anchors

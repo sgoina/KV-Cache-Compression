@@ -1,14 +1,19 @@
+from pathlib import Path
+
 import torch
 import torch.nn.functional as F
 
 
 # Positive Lloyd–Max reconstruction levels for a standard normal distribution.
 _LEVELS = {
+    1: (0.7979,),
     2: (0.4528, 1.5104),
     3: (0.2451, 0.7560, 1.3440, 2.1519),
     4: (0.1284, 0.3880, 0.6568, 0.9423, 1.2562, 1.6180, 2.0690, 2.7326),
 }
 _KEY_GROUP = 128
+_COEFFICIENT_GROUP = 128
+_CENTER_BLOCK = 256
 
 
 def _pack(codes, bits):
@@ -121,7 +126,7 @@ def _restore_positions(middle, exact, start, boundary, index):
     return restored.scatter_(-2, index, exact[..., boundary:, :])
 
 
-class KVCompressor:
+class ScalarKVCompressor:
     """Pack Qwen3 KV states and store BF16 copies of selected positions."""
 
     query_window = 64
@@ -218,3 +223,397 @@ class KVCompressor:
             )
             result.append((keys, values))
         return result
+
+
+def _pack_coefficients(coefficients, bits):
+    length = coefficients.size(-2)
+    padding = -length % _COEFFICIENT_GROUP
+    grouped = F.pad(coefficients, (0, 0, 0, padding)).unflatten(-2, (-1, _COEFFICIENT_GROUP))
+    low, high = torch.aminmax(grouped, dim=-2, keepdim=True)
+    levels = (1 << bits) - 1
+    scale = (high - low).div_(levels).clamp_min_(1e-6)
+    grouped.sub_(low).div_(scale).round_().clamp_(0, levels)
+    codes = grouped.flatten(-3, -2)[..., :length, :].to(torch.uint8)
+    return _pack(codes, bits), low, scale
+
+
+def _unpack_coefficients(payload, bits):
+    packed, low, scale = payload
+    length = packed.size(-2)
+    codes = _unpack(packed, bits).to(torch.float16)
+    padding = -length % _COEFFICIENT_GROUP
+    grouped = F.pad(codes, (0, 0, 0, padding)).unflatten(-2, (-1, _COEFFICIENT_GROUP))
+    return grouped.mul_(scale).add_(low).flatten(-3, -2)[..., :length, :]
+
+
+def _center_blocks(features):
+    length = features.size(-2)
+    grouped = F.pad(features, (0, 0, 0, -length % _CENTER_BLOCK)).unflatten(-2, (-1, _CENTER_BLOCK))
+    means = grouped.mean(dim=-2, keepdim=True, dtype=torch.float32)
+    if length % _CENTER_BLOCK:
+        means[..., -1:, :, :].mul_(_CENTER_BLOCK / (length % _CENTER_BLOCK))
+    means = means.half()
+    return grouped.sub_(means).flatten(-3, -2)[..., :length, :], means
+
+
+def _pack_basis(basis):
+    step = basis.abs().amax(dim=-2, keepdim=True).div_(127).clamp_min_(1e-8).half()
+    indices = basis.div(step.float().clamp_min(1e-8)).round_().clamp_(-127, 127).to(torch.int8)
+    return indices, step
+
+
+def _unpack_basis(indices, step):
+    return indices.to(torch.float16).mul_(step)
+
+
+def _pack_centers(means):
+    means = means.squeeze(-2).float()
+    origin = means.mean(dim=-2, keepdim=True).half()
+    return origin, *_pack_basis(means.sub_(origin))
+
+
+def _unpack_centers(payload):
+    origin, indices, step = payload
+    return _unpack_basis(indices, step).add_(origin).unsqueeze(-2)
+
+
+class TransformKVCompressor:
+    """Store all positions in calibrated low-rank bases shared across adjacent layers."""
+
+    assets_path = Path(__file__).with_name("assets.pt")
+    profile = (248, 144, 4, 3)  # Key rank, Value rank, Key bits, Value bits.
+    prefix_tokens = 4
+    recent_tokens = 32
+    query_window = 1
+
+    def __init__(self, model, tokenizer, *, assets_path=None):
+        config = model.config
+        data = torch.load(assets_path or self.assets_path, map_location="cpu", weights_only=True)
+        expected = (config.head_dim, config.num_hidden_layers, config.num_key_value_heads)
+        dimensions = tuple(data[name] for name in ("head_dim", "num_layers", "num_heads"))
+        if data["version"] != 1 or dimensions != expected:
+            raise ValueError("assets.pt does not match the Qwen3 cache dimensions")
+        self._width = config.head_dim
+        self._group_size = data["group_size"]
+        self._groups = data["groups"]
+        self._parameters = {}
+        self._inv_freq = config.rope_theta ** (
+            -torch.arange(0, self._width, 2, dtype=torch.float32, device="cpu") / self._width
+        )
+
+    def _projection(self, index, component, device, rank):
+        key = index, component, device, rank
+        if key not in self._parameters:
+            scale, basis = self._groups[index][component]
+            if rank > basis.size(-1) or rank <= 0 or rank % 8:
+                raise ValueError(f"Rank {rank} is incompatible with the projection asset")
+            self._parameters[key] = scale.to(device).unsqueeze(-2), basis[..., :rank].to(device).contiguous()
+        return self._parameters[key]
+
+    def _rotations(self, devices, start, stop):
+        table = {}
+        for device in devices:
+            positions = torch.arange(start, stop, device=device, dtype=torch.float32)
+            angles = positions[:, None] * self._inv_freq.to(device)
+            table[device] = angles.cos(), angles.sin()
+        return table
+
+    def _encode_group(self, layers, component, start, stop, matrix, bits, rotation):
+        channel_scale, basis = matrix
+        device = basis.device
+        shape = (*layers[0][component].shape[:-2], stop - start, len(layers) * self._width)
+        features = torch.empty(shape, device=device, dtype=torch.float16)
+        for index, layer in enumerate(layers):
+            tensor = layer[component][..., start:stop, :].to(device)
+            if component == 0:
+                cos, sin = rotation
+                tensor = _rotate_keys(tensor, cos, -sin)
+            features[..., index * self._width:(index + 1) * self._width].copy_(tensor)
+        mean = features.mean(dim=-2, keepdim=True, dtype=torch.float32).half()
+        features.sub_(mean).div_(channel_scale)
+        coefficients = features @ basis
+        del features
+        return _pack_coefficients(coefficients, bits), mean
+
+    def _decode_group(self, payload, matrix, bits):
+        channel_scale, basis = matrix
+        packed, mean = payload
+        coefficients = _unpack_coefficients(packed, bits)
+        return (coefficients @ basis.mT).mul_(channel_scale).add_(mean)
+
+    @torch.no_grad()
+    def compress(self, kv, queries, info):
+        length = kv[0][0].size(-2)
+        start, stop = self.prefix_tokens, length - self.recent_tokens
+        if stop <= start:
+            return 0, [(keys.clone(), values.clone()) for keys, values in kv]
+        key_rank, value_rank, key_bits, value_bits = self.profile
+        if key_bits not in (2, 3, 4) or value_bits not in (2, 3, 4):
+            raise ValueError("Projection coefficients need 2, 3, or 4 bits")
+        devices = {kv[index][0].device for index in range(0, len(kv), self._group_size)}
+        rotations = self._rotations(devices, start, stop)
+        groups = []
+        for group, first in enumerate(range(0, len(kv), self._group_size)):
+            layers = kv[first:first + self._group_size]
+            device = layers[0][0].device
+            key_matrix = self._projection(group, 0, device, key_rank)
+            value_matrix = self._projection(group, 1, device, value_rank)
+            rotation = rotations[device]
+            keys = self._encode_group(layers, 0, start, stop, key_matrix, key_bits, rotation)
+            values = self._encode_group(layers, 1, start, stop, value_matrix, value_bits, rotation)
+            exact = [
+                tuple(torch.cat((tensor[..., :start, :], tensor[..., stop:, :]), dim=-2) for tensor in layer)
+                for layer in layers
+            ]
+            groups.append((keys, values, exact))
+        return 1, start, stop, self.profile, groups
+
+    @torch.no_grad()
+    def decompress(self, compressed):
+        if compressed[0] == 0:
+            return compressed[1]
+        _, start, stop, profile, groups = compressed
+        key_rank, value_rank, key_bits, value_bits = profile
+        devices = {keys[0][0].device for keys, _, _ in groups}
+        rotations = self._rotations(devices, start, stop)
+        restored = []
+        for group, (keys, values, exact) in enumerate(groups):
+            device = keys[0][0].device
+            key_matrix = self._projection(group, 0, device, key_rank)
+            value_matrix = self._projection(group, 1, device, value_rank)
+            cos, sin = rotations[device]
+            key_middle = self._decode_group(keys, key_matrix, key_bits)
+            value_middle = self._decode_group(values, value_matrix, value_bits)
+            for (exact_keys, exact_values), key, value in zip(
+                exact, key_middle.split(self._width, dim=-1), value_middle.split(self._width, dim=-1), strict=True,
+            ):
+                key = _rotate_keys(key, cos, sin).to(device=exact_keys.device, dtype=torch.bfloat16)
+                value = value.to(device=exact_values.device, dtype=torch.bfloat16)
+                restored.append((
+                    torch.cat((exact_keys[..., :start, :], key, exact_keys[..., start:, :]), dim=-2),
+                    torch.cat((exact_values[..., :start, :], value, exact_values[..., start:, :]), dim=-2),
+                ))
+        return restored
+
+
+def _bit_bands(rank, bits, mixed):
+    # Move bits from the lowest-energy channels to the leading principal components.
+    quarter = rank // 32 * 8
+    if mixed and quarter and bits < 4:
+        return ((quarter, bits + 1), (rank - 2 * quarter, bits), (quarter, bits - 1))
+    return ((rank, bits),)
+
+
+def _encode_latents(latent, bits, boundaries):
+    length = latent.size(-2)
+    blocks = _key_groups(latent.float())
+    variance, mean = torch.var_mean(blocks, dim=-2, keepdim=True, correction=0)
+    remainder = length % _KEY_GROUP
+    if remainder:
+        variance[..., -1:, :, :], mean[..., -1:, :, :] = torch.var_mean(
+            blocks[..., -1:, :remainder, :], dim=-2, keepdim=True, correction=0,
+        )
+    step = variance.sqrt_().clamp_min_(1e-6).half()
+    mean = mean.half()
+    normalized = blocks.sub_(mean).div_(step).flatten(-3, -2)[..., :length, :].contiguous()
+    codes = torch.bucketize(normalized, boundaries, out_int32=True)
+    return _pack(codes, bits), mean, step
+
+
+def _decode_latents(payload, bits, levels):
+    packed, mean, step = payload
+    length = packed.size(-2)
+    values = _key_groups(levels[_unpack(packed, bits)])
+    return values.mul_(step).add_(mean).flatten(-3, -2)[..., :length, :]
+
+
+def _recent_attention(keys, query, start, stop):
+    _, heads, length, width = keys.shape
+    window = query.size(-2)
+    query = query.reshape(heads, -1, width).half()
+    logits = (query @ keys[0].half().mT).float().mul_(width ** -0.5)
+    causal = torch.ones((window, window), dtype=torch.bool, device=keys.device).triu(1)
+    logits[..., -window:].unflatten(-2, (-1, window)).masked_fill_(causal, -torch.inf)
+    attention = logits.softmax(dim=-1).view(heads, -1, length)[..., start:stop]
+    return attention.mean(dim=-2), attention.amax(dim=-2)
+
+
+def _residual_basis(features, base, weights, rank):
+    # The small sample Gram matrix yields the right singular vectors in feature space.
+    length = features.size(-2)
+    sample_count = min(length, max(64, 2 * rank))
+    positions = torch.linspace(0, length - 1, sample_count, device=features.device).long()
+    sample = features[:, positions].float()
+    projection = base.float()
+    sample.sub_((sample @ projection) @ projection.mT)
+    if weights is not None:
+        relative_mass = weights[:, positions] / weights.mean(dim=-1, keepdim=True).clamp_min(1e-8)
+        sample.mul_((0.5 + relative_mass.clamp_max_(8)).sqrt_().unsqueeze(-1))
+    eigenvalues, left = torch.linalg.eigh(sample @ sample.mT)
+    rank = min(rank, sample_count // 8 * 8)
+    basis = (sample.mT @ left[..., -rank:]) / eigenvalues[..., None, -rank:].clamp_min(1e-8).sqrt()
+    return _pack_basis(basis.flip(-1).contiguous())
+
+
+class KVCompressor(TransformKVCompressor):
+    """Keep all tokens in calibrated PCA coordinates with an optional residual SVD."""
+
+    query_window = 16
+    # Key rank, Value rank, Key bits, Value bits, mixed bits, Value residual rank, BF16 anchors.
+    profile = (672, 896, 3, 3, 1, 0, 8)
+
+    def __init__(self, model, tokenizer, *, assets_path=None):
+        config = model.config
+        data = torch.load(assets_path or self.assets_path, map_location="cpu", weights_only=True)
+        expected = (config.head_dim, config.num_hidden_layers, config.num_key_value_heads)
+        dimensions = tuple(data[name] for name in ("head_dim", "num_layers", "num_heads"))
+        if data["version"] != 2 or dimensions != expected:
+            raise ValueError("assets.pt does not match the joint PCA codec or cache dimensions")
+        self._width = config.head_dim
+        self._heads = config.num_key_value_heads
+        self._group_size = data["layer_group"]
+        self._head_group = data["head_group"]
+        self._groups = data["groups"]
+        self._parameters = {}
+        self._inv_freq = config.rope_theta ** (-torch.arange(0, self._width, 2, dtype=torch.float32) / self._width)
+        self._levels = {
+            bits: torch.tensor(tuple(-x for x in reversed(positive)) + positive, dtype=torch.float16)
+            for bits, positive in _LEVELS.items()
+        }
+
+    def _projection(self, index, component, device, rank):
+        key = index, component, device, rank
+        if key not in self._parameters:
+            scale, packed, step = self._groups[index][component]
+            if rank > packed.size(-1) or rank <= 0 or rank % 8:
+                raise ValueError(f"Rank {rank} is incompatible with the joint PCA asset")
+            basis = _unpack_basis(packed[..., :rank].to(device), step[..., :rank].to(device)).contiguous()
+            self._parameters[key] = scale.to(device).unsqueeze(-2), basis
+        return self._parameters[key]
+
+    def _join(self, layers, component, start, stop, device, rotation):
+        shape = (self._heads // self._head_group, stop - start, len(layers), self._head_group, self._width)
+        features = torch.empty(shape, dtype=torch.float16, device=device)
+        for index, layer in enumerate(layers):
+            tensor = layer[component][0, :, start:stop, :].to(device)
+            if component == 0:
+                cos, sin = rotation
+                tensor = _rotate_keys(tensor, cos, -sin)
+            features[:, :, index].copy_(tensor.unflatten(0, (-1, self._head_group)).transpose(1, 2))
+        return features.flatten(-3)
+
+    def _encode_component(self, features, projection, bands, boundaries, residual_rank, weights):
+        centered, means = _center_blocks(features)
+        scale, basis = projection
+        centered.div_(scale)
+        latent = centered @ basis
+        parts = latent.split([width for width, _ in bands], dim=-1)
+        packed = [_encode_latents(part, bits, boundaries[bits])
+                  for part, (_, bits) in zip(parts, bands, strict=True)]
+        extra = None
+        if residual_rank and centered.size(-2) >= 8:
+            residual = _residual_basis(centered, basis, weights, residual_rank)
+            coefficients = centered @ _unpack_basis(*residual)
+            extra = (*residual, _encode_latents(coefficients, 3, boundaries[3]))
+        return _pack_centers(means), packed, extra
+
+    def _decode_component(self, payload, projection, bands, levels):
+        means, payloads, extra = payload
+        coefficients = [_decode_latents(data, bits, levels[bits])
+                        for data, (_, bits) in zip(payloads, bands, strict=True)]
+        scale, basis = projection
+        middle = torch.cat(coefficients, dim=-1) @ basis.mT
+        if extra:
+            indices, step, data = extra
+            correction = _decode_latents(data, 3, levels[3])
+            middle.baddbmm_(correction, _unpack_basis(indices, step).mT)
+        length = middle.size(-2)
+        middle.mul_(scale)
+        padding = -length % _CENTER_BLOCK
+        middle = F.pad(middle, (0, 0, 0, padding)).unflatten(-2, (-1, _CENTER_BLOCK))
+        return middle.add_(_unpack_centers(means)).flatten(-3, -2)[..., :length, :]
+
+    def _split(self, features, layers):
+        for tensor in features.unflatten(-1, (layers, self._head_group, self._width)).unbind(dim=-3):
+            yield tensor.transpose(1, 2).flatten(0, 1).unsqueeze(0)
+
+    @torch.no_grad()
+    def compress(self, kv, queries, info):
+        length = kv[0][0].size(-2)
+        start, stop = self.prefix_tokens, length - self.recent_tokens
+        if stop <= start:
+            return 0, [(keys.clone(), values.clone()) for keys, values in kv]
+        key_rank, value_rank, key_bits, value_bits, mixed, residual_rank, anchors = self.profile
+        devices = {kv[index][0].device for index in range(0, len(kv), self._group_size)}
+        rotations = self._rotations(devices, start, stop)
+        boundaries = {
+            device: {bits: (levels[:-1] + levels[1:]).mul_(0.5).float().to(device)
+                     for bits, levels in self._levels.items()}
+            for device in devices
+        }
+        bands = (_bit_bands(key_rank, key_bits, mixed), _bit_bands(value_rank, value_bits, mixed))
+        groups = []
+        for group, first in enumerate(range(0, len(kv), self._group_size)):
+            layers = kv[first:first + self._group_size]
+            device = layers[0][0].device
+            weights = []
+            exact = []
+            for index, layer in enumerate(layers, first):
+                positions = None
+                pieces = [[tensor[..., :start, :], tensor[..., stop:, :]] for tensor in layer]
+                if anchors or residual_rank:
+                    query = queries[index][..., -self.query_window:, :]
+                    mass, peaks = _recent_attention(layer[0], query, start, stop)
+                    if residual_rank:
+                        weights.append(mass.to(device).unflatten(0, (-1, self._head_group)).mean(dim=1))
+                    if anchors:
+                        positions = peaks.topk(min(anchors, stop - start), sorted=False).indices + start
+                        gather = positions[None, ..., None].expand(-1, -1, -1, self._width)
+                        for piece, tensor in zip(pieces, layer, strict=True):
+                            piece.append(tensor.gather(-2, gather))
+                        positions = positions.short()
+                exact.append((positions, *(torch.cat(piece, dim=-2) for piece in pieces)))
+            mass = torch.stack(weights).mean(dim=0) if weights else None
+            key_payload = self._encode_component(
+                self._join(layers, 0, start, stop, device, rotations[device]),
+                self._projection(group, 0, device, key_rank), bands[0], boundaries[device], 0, None,
+            )
+            value_payload = self._encode_component(
+                self._join(layers, 1, start, stop, device, rotations[device]),
+                self._projection(group, 1, device, value_rank), bands[1], boundaries[device], residual_rank, mass,
+            )
+            groups.append((key_payload, value_payload, exact))
+        return 2, start, stop, self.profile, groups
+
+    @torch.no_grad()
+    def decompress(self, compressed):
+        if compressed[0] == 0:
+            return compressed[1]
+        _, start, stop, profile, groups = compressed
+        key_rank, value_rank, key_bits, value_bits, mixed, _, _ = profile
+        devices = {keys[0][0].device for keys, _, _ in groups}
+        rotations = self._rotations(devices, start, stop)
+        levels = {device: {bits: table.to(device) for bits, table in self._levels.items()} for device in devices}
+        bands = (_bit_bands(key_rank, key_bits, mixed), _bit_bands(value_rank, value_bits, mixed))
+        restored = []
+        for group, (keys, values, exact) in enumerate(groups):
+            device = keys[0][0].device
+            cos, sin = rotations[device]
+            key = self._decode_component(keys, self._projection(group, 0, device, key_rank), bands[0], levels[device])
+            value = self._decode_component(values, self._projection(group, 1, device, value_rank), bands[1], levels[device])
+            layer_count = len(exact)
+            for (positions, exact_key, exact_value), key_layer, value_layer in zip(
+                exact, self._split(key, layer_count), self._split(value, layer_count), strict=True,
+            ):
+                middle = (_rotate_keys(key_layer, cos, sin), value_layer)
+                pair = []
+                for tensor, anchors in zip(middle, (exact_key, exact_value), strict=True):
+                    tensor = tensor.to(device=anchors.device, dtype=torch.bfloat16)
+                    if positions is None:
+                        pair.append(torch.cat((anchors[..., :start, :], tensor, anchors[..., start:, :]), dim=-2))
+                    else:
+                        index = positions.long()[None, ..., None].expand(-1, -1, -1, self._width)
+                        boundary = anchors.size(-2) - positions.size(-1)
+                        pair.append(_restore_positions(tensor, anchors, start, boundary, index))
+                restored.append(tuple(pair))
+        return restored

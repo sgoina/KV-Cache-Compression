@@ -1,0 +1,84 @@
+longbench.zip: sha256=cb45b11a4133c6bc1d6a44b0f8e701335ff1e543195db1103472e575857f7f64 https://huggingface.co/datasets/zai-org/LongBench/resolve/main/data.zip
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:07<00:28,  7.15s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:13<00:20,  6.84s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:19<00:12,  6.21s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:23<00:05,  5.56s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:25<00:00,  4.19s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:25<00:00,  5.11s/it]
+Loaded torch.float16 model in 27.80s
+Decoder layers by device: {'cuda:0': 16, 'cuda:1': 20}
+carroll.txt: sha256=01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e https://www.gutenberg.org/cache/epub/11/pg11.txt
+ast.py.txt: sha256=7514eb7df98b1b76eab160ca2a83e6e9a9f3219a4659808cd9fd278b524ede1b https://raw.githubusercontent.com/python/cpython/v3.13.5/Lib/ast.py
+shelley.txt: sha256=2b97b7f8aad508649481d8dd4f6b54f9b965ddb3ba634e9151c815f537b49e42 https://www.gutenberg.org/cache/epub/84/pg84.txt
+qasper/2, 4335 tokens: reference={'f1': 0.2608695652173913}, prefill=5.182s
+hotpotqa/9, 9225 tokens: reference={'f1': 0.0}, prefill=10.402s
+multifieldqa_en/9, 14894 tokens: reference={'f1': 0.5555555555555556}, prefill=19.253s
+multifieldqa_en/22, 5681 tokens: reference={'f1': 0.0}, prefill=6.352s
+qasper/13, 8655 tokens: reference={'f1': 0.12903225806451613}, prefill=9.916s
+musique/8, 15729 tokens: reference={'f1': 0.0}, prefill=21.045s
+carroll.txt, 4096 tokens: reference={'nll': 1.1639635562896729}, prefill=4.684s
+ast.py.txt, 8193 tokens: reference={'nll': 1.4476792812347412}, prefill=9.636s
+shelley.txt, 16384 tokens: reference={'nll': 2.1104624271392822}, prefill=22.455s
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:05<00:23,  5.99s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:12<00:18,  6.22s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:18<00:12,  6.12s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:22<00:05,  5.45s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:24<00:00,  4.08s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:24<00:00,  4.89s/it]
+Loaded torch.float16 model in 26.80s
+Decoder layers by device: {'cuda:0': 16, 'cuda:1': 20}
+qasper/2, 4335 tokens, scalar K3V2: 5.300x, f1=0.2609, codec=0.819s, save+load=0.452s, total=11.18s
+qasper/2, 4335 tokens, PCA K384/4 V256/3: 6.335x, f1=0.2609, codec=0.276s, save+load=0.357s, total=9.82s
+qasper/2, 4335 tokens, PCA K288/4 V176/3: 8.519x, f1=0.2609, codec=0.198s, save+load=0.271s, total=9.66s
+qasper/2, 4335 tokens, PCA K248/4 V144/3: 9.922x, f1=0.2609, codec=0.182s, save+load=0.274s, total=9.66s
+qasper/2, 4335 tokens, PCA K224/3 V128/3: 12.837x, f1=0.2609, codec=0.180s, save+load=0.200s, total=9.57s
+hotpotqa/9, 9225 tokens, scalar K3V2: 5.628x, f1=0.0000, codec=0.434s, save+load=0.687s, total=18.28s
+hotpotqa/9, 9225 tokens, PCA K384/4 V256/3: 6.499x, f1=0.0000, codec=0.232s, save+load=0.572s, total=17.97s
+hotpotqa/9, 9225 tokens, PCA K288/4 V176/3: 8.830x, f1=0.0000, codec=0.207s, save+load=0.487s, total=17.87s
+hotpotqa/9, 9225 tokens, PCA K248/4 V144/3: 10.353x, f1=0.0000, codec=0.196s, save+load=0.405s, total=17.77s
+hotpotqa/9, 9225 tokens, PCA K224/3 V128/3: 13.586x, f1=0.0000, codec=0.197s, save+load=0.316s, total=17.70s
+multifieldqa_en/9, 14894 tokens, scalar K3V2: 5.748x, f1=0.5882, codec=0.725s, save+load=0.967s, total=29.21s
+multifieldqa_en/9, 14894 tokens, PCA K384/4 V256/3: 6.553x, f1=0.5882, codec=0.372s, save+load=0.924s, total=28.81s
+multifieldqa_en/9, 14894 tokens, PCA K288/4 V176/3: 8.936x, f1=0.5882, codec=0.331s, save+load=0.850s, total=28.70s
+multifieldqa_en/9, 14894 tokens, PCA K248/4 V144/3: 10.502x, f1=0.5882, codec=0.314s, save+load=0.789s, total=28.63s
+multifieldqa_en/9, 14894 tokens, PCA K224/3 V128/3: 13.851x, f1=0.5882, codec=0.319s, save+load=0.544s, total=28.39s
+multifieldqa_en/22, 5681 tokens, scalar K3V2: 5.444x, f1=0.0000, codec=0.274s, save+load=0.492s, total=9.73s
+multifieldqa_en/22, 5681 tokens, PCA K384/4 V256/3: 6.403x, f1=1.0000, codec=0.143s, save+load=0.356s, total=7.26s
+multifieldqa_en/22, 5681 tokens, PCA K288/4 V176/3: 8.649x, f1=1.0000, codec=0.128s, save+load=0.263s, total=7.15s
+multifieldqa_en/22, 5681 tokens, PCA K248/4 V144/3: 10.103x, f1=1.0000, codec=0.121s, save+load=0.233s, total=7.12s
+multifieldqa_en/22, 5681 tokens, PCA K224/3 V128/3: 13.150x, f1=1.0000, codec=0.122s, save+load=0.186s, total=7.07s
+qasper/13, 8655 tokens, scalar K3V2: 5.606x, f1=0.1290, codec=0.414s, save+load=0.664s, total=17.45s
+qasper/13, 8655 tokens, PCA K384/4 V256/3: 6.487x, f1=0.1176, codec=0.220s, save+load=0.601s, total=17.20s
+qasper/13, 8655 tokens, PCA K288/4 V176/3: 8.808x, f1=0.1212, codec=0.199s, save+load=0.417s, total=16.99s
+qasper/13, 8655 tokens, PCA K248/4 V144/3: 10.323x, f1=0.1212, codec=0.192s, save+load=0.414s, total=16.97s
+qasper/13, 8655 tokens, PCA K224/3 V128/3: 13.534x, f1=0.0000, codec=0.191s, save+load=0.317s, total=16.88s
+musique/8, 15729 tokens, scalar K3V2: 5.758x, f1=0.0000, codec=0.773s, save+load=1.393s, total=33.59s
+musique/8, 15729 tokens, PCA K384/4 V256/3: 6.560x, f1=0.0000, codec=0.393s, save+load=1.067s, total=32.87s
+musique/8, 15729 tokens, PCA K288/4 V176/3: 8.948x, f1=0.0000, codec=0.355s, save+load=0.892s, total=30.93s
+musique/8, 15729 tokens, PCA K248/4 V144/3: 10.519x, f1=0.0000, codec=0.338s, save+load=0.712s, total=32.46s
+musique/8, 15729 tokens, PCA K224/3 V128/3: 13.879x, f1=0.0000, codec=0.338s, save+load=0.567s, total=30.60s
+carroll.txt, 4096 tokens, scalar K3V2: 5.267x, nll=1.1909, kl=0.0170, top1=0.9688, codec=0.210s, save+load=0.409s, total=5.52s
+carroll.txt, 4096 tokens, PCA K384/4 V256/3: 6.319x, nll=1.3987, kl=0.1602, top1=0.9688, codec=0.105s, save+load=0.299s, total=5.25s
+carroll.txt, 4096 tokens, PCA K288/4 V176/3: 8.488x, nll=1.5672, kl=0.2354, top1=0.9219, codec=0.094s, save+load=0.214s, total=5.16s
+carroll.txt, 4096 tokens, PCA K248/4 V144/3: 9.879x, nll=1.6599, kl=0.2643, top1=0.9062, codec=0.090s, save+load=0.182s, total=5.12s
+carroll.txt, 4096 tokens, PCA K224/3 V128/3: 12.764x, nll=1.6880, kl=0.3142, top1=0.8750, codec=0.090s, save+load=0.168s, total=5.11s
+ast.py.txt, 8193 tokens, scalar K3V2: 5.589x, nll=1.4325, kl=0.0048, top1=0.9688, codec=0.391s, save+load=0.851s, total=11.11s
+ast.py.txt, 8193 tokens, PCA K384/4 V256/3: 6.480x, nll=1.4850, kl=0.0391, top1=0.8906, codec=0.209s, save+load=0.491s, total=10.57s
+ast.py.txt, 8193 tokens, PCA K288/4 V176/3: 8.794x, nll=1.4729, kl=0.0276, top1=0.8906, codec=0.185s, save+load=0.361s, total=10.42s
+ast.py.txt, 8193 tokens, PCA K248/4 V144/3: 10.303x, nll=1.4631, kl=0.0264, top1=0.9062, codec=0.175s, save+load=0.309s, total=10.36s
+ast.py.txt, 8193 tokens, PCA K224/3 V128/3: 13.498x, nll=1.4693, kl=0.0316, top1=0.9062, codec=0.176s, save+load=0.237s, total=10.28s
+shelley.txt, 16384 tokens, scalar K3V2: 5.766x, nll=2.1076, kl=0.0210, top1=0.9531, codec=0.803s, save+load=1.072s, total=24.69s
+shelley.txt, 16384 tokens, PCA K384/4 V256/3: 6.564x, nll=2.1577, kl=0.1656, top1=0.8125, codec=0.410s, save+load=1.048s, total=24.28s
+shelley.txt, 16384 tokens, PCA K288/4 V176/3: 8.955x, nll=2.1377, kl=0.1269, top1=0.8438, codec=0.369s, save+load=0.779s, total=23.97s
+shelley.txt, 16384 tokens, PCA K248/4 V144/3: 10.529x, nll=2.1666, kl=0.1546, top1=0.8281, codec=0.348s, save+load=0.743s, total=23.91s
+shelley.txt, 16384 tokens, PCA K224/3 V128/3: 13.898x, nll=2.1661, kl=0.1560, top1=0.8438, codec=0.351s, save+load=0.505s, total=23.68s
+Uncompressed: QA F1=0.1576 over 6, NLL=1.5740 over 3
+scalar K3V2: 5.643x, QA F1=0.1630, NLL=1.5770, KL=0.0143, top1=0.9635, mean codec=0.538s, mean save+load=0.776s
+PCA K384/4 V256/3: 6.505x, QA F1=0.3278, NLL=1.6805, KL=0.1216, top1=0.8906, mean codec=0.262s, mean save+load=0.635s
+PCA K288/4 V176/3: 8.842x, QA F1=0.3284, NLL=1.7259, KL=0.1300, top1=0.8854, mean codec=0.230s, mean save+load=0.504s
+PCA K248/4 V144/3: 10.370x, QA F1=0.3284, NLL=1.7632, KL=0.1485, top1=0.8802, mean codec=0.217s, mean save+load=0.451s
+PCA K224/3 V128/3: 13.616x, QA F1=0.3082, NLL=1.7745, KL=0.1673, top1=0.8750, mean codec=0.218s, mean save+load=0.338s
