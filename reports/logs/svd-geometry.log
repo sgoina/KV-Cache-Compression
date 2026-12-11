@@ -1,0 +1,8 @@
+K3V2 ratio=5.266 bytes=114693887 key_rse=0.00513 value_rse=0.11290 codec=1.093
+PCA-247 ratio=9.878 bytes=61144415 key_rse=0.01133 value_rse=0.33009 codec=0.319
+(576, 832, 2, 3, 0, 0, 8) ratio=13.282 bytes=45473495 key_rse=0.02838 value_rse=0.13615 codec=0.230
+(576, 832, 2, 3, 1, 0, 8) ratio=13.273 bytes=45504191 key_rse=0.02127 value_rse=0.12437 codec=0.231
+(576, 768, 2, 3, 1, 64, 8) ratio=12.615 bytes=47879525 key_rse=0.02127 value_rse=0.06727 codec=0.409
+(640, 896, 3, 2, 1, 0, 8) ratio=13.021 bytes=46384191 key_rse=0.01440 value_rse=0.15423 codec=0.238
+(672, 896, 3, 3, 1, 0, 8) ratio=10.879 bytes=55519743 key_rse=0.01364 value_rse=0.11339 codec=0.245
+(768, 1024, 3, 3, 1, 0, 8) ratio=9.714 bytes=62175295 key_rse=0.01163 value_rse=0.09401 codec=0.260

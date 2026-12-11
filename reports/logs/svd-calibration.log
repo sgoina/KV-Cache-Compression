@@ -1,0 +1,28 @@
+Layers 0–3
+  Key normalized energy r256=78.34% r384=85.15% r512=89.69% r640=92.84% r768=95.04% r896=96.60%
+  Value normalized energy r256=77.81% r384=84.96% r512=89.38% r640=92.35% r768=94.44% r896=95.96% r1024=97.09%
+Layers 4–7
+  Key normalized energy r256=81.59% r384=87.41% r512=91.09% r640=93.60% r768=95.38% r896=96.68%
+  Value normalized energy r256=72.04% r384=80.33% r512=85.72% r640=89.48% r768=92.22% r896=94.26% r1024=95.80%
+Layers 8–11
+  Key normalized energy r256=80.28% r384=86.12% r512=89.89% r640=92.54% r768=94.49% r896=95.95%
+  Value normalized energy r256=62.76% r384=71.97% r512=78.51% r640=83.41% r768=87.20% r896=90.19% r1024=92.56%
+Layers 12–15
+  Key normalized energy r256=82.49% r384=87.82% r512=91.26% r640=93.65% r768=95.37% r896=96.64%
+  Value normalized energy r256=70.48% r384=78.32% r512=83.69% r640=87.62% r768=90.60% r896=92.89% r1024=94.68%
+Layers 16–19
+  Key normalized energy r256=83.57% r384=88.59% r512=91.80% r640=94.03% r768=95.64% r896=96.84%
+  Value normalized energy r256=66.86% r384=75.46% r512=81.42% r640=85.82% r768=89.17% r896=91.77% r1024=93.81%
+Layers 20–23
+  Key normalized energy r256=84.98% r384=89.45% r512=92.31% r640=94.31% r768=95.78% r896=96.89%
+  Value normalized energy r256=64.83% r384=73.97% r512=80.37% r640=85.09% r768=88.68% r896=91.45% r1024=93.61%
+Layers 24–27
+  Key normalized energy r256=81.29% r384=86.61% r512=90.15% r640=92.70% r768=94.59% r896=96.02%
+  Value normalized energy r256=63.93% r384=73.81% r512=80.51% r640=85.33% r768=88.93% r896=91.66% r1024=93.76%
+Layers 28–31
+  Key normalized energy r256=80.79% r384=86.17% r512=89.84% r640=92.49% r768=94.46% r896=95.96%
+  Value normalized energy r256=67.46% r384=76.45% r512=82.56% r640=87.00% r768=90.33% r896=92.86% r1024=94.79%
+Layers 32–35
+  Key normalized energy r256=80.89% r384=86.32% r512=89.99% r640=92.63% r768=94.60% r896=96.07%
+  Value normalized energy r256=69.30% r384=77.50% r512=83.11% r640=87.24% r768=90.38% r896=92.81% r1024=94.69%
+.cache/svd-assets.pt: 71011253 bytes, 9626 public-text samples per layer

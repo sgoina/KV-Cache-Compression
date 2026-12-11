@@ -1,0 +1,24 @@
+e80b4c3993ec9cb36383e64799f5282858fec7ad019145c69502ec2af2be5f2b  KV Cache Compression Hackathon · Qwen3-8B.pdf
+compress.py bytes=29785 sha256=6768a03a70fd7715d692e3f5c7155f7c875b43178261e2514d952790627b5683
+assets.pt bytes=58022993 sha256=96023ec2bb6b8c44c385e51d2972eca49f519d1c5c571ba3d9d83b3d495da81d
+Permitted imports: ['pathlib', 'torch']; AST and two-file package OK
+Python=3.13.5 PyTorch=2.11.0+cu128 GPU=Tesla T4
+Qwen3 metadata only; profile=(672, 896, 3, 3, 1, 0, 8); repetitions=3
+4096 K3V2 raw=603979776 bytes=114695051 ratio=5.2660 encode_first=1.5037s encode_median=0.1799s
+4096 PCA-247 raw=603979776 bytes=61145741 ratio=9.8777 encode_first=0.3741s encode_median=0.0701s
+4096 SVD raw=603979776 bytes=54646081 ratio=11.0526 encode_first=0.1391s encode_median=0.1244s
+8193 K3V2 raw=1208107008 bytes=216168139 ratio=5.5887 encode_first=0.4228s encode_median=0.3605s
+8193 PCA-247 raw=1208107008 bytes=117264973 ratio=10.3024 encode_first=0.1432s encode_median=0.1438s
+8193 SVD raw=1208107008 bytes=102800833 ratio=11.7519 encode_first=0.2616s encode_median=0.2585s
+16384 K3V2 raw=2415919104 bytes=419044977 ratio=5.7653 encode_first=0.7780s encode_median=0.7151s
+16384 PCA-247 raw=2415919104 bytes=229467043 ratio=10.5284 encode_first=0.2852s encode_median=0.2865s
+16384 SVD raw=2415919104 bytes=199079691 ratio=12.1354 encode_first=0.4864s encode_median=0.4913s
+4096 K3V2 decode_first=0.4010s decode_median=0.1230s 36 original-length BF16 K/V pairs and exact anchors verified
+4096 PCA-247 decode_first=0.1953s decode_median=0.0734s 36 original-length BF16 K/V pairs and exact anchors verified
+4096 SVD decode_first=0.1211s decode_median=0.1080s 36 original-length BF16 K/V pairs and exact anchors verified
+8193 K3V2 decode_first=0.2470s decode_median=0.2477s 36 original-length BF16 K/V pairs and exact anchors verified
+8193 PCA-247 decode_first=0.1500s decode_median=0.1518s 36 original-length BF16 K/V pairs and exact anchors verified
+8193 SVD decode_first=0.2179s decode_median=0.2205s 36 original-length BF16 K/V pairs and exact anchors verified
+16384 K3V2 decode_first=0.4921s decode_median=0.4937s 36 original-length BF16 K/V pairs and exact anchors verified
+16384 PCA-247 decode_first=0.3013s decode_median=0.3035s 36 original-length BF16 K/V pairs and exact anchors verified
+16384 SVD decode_first=0.4372s decode_median=0.4404s 36 original-length BF16 K/V pairs and exact anchors verified

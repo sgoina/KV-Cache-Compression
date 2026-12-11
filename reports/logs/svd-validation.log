@@ -1,0 +1,219 @@
+longbench.zip: sha256=cb45b11a4133c6bc1d6a44b0f8e701335ff1e543195db1103472e575857f7f64 https://huggingface.co/datasets/zai-org/LongBench/resolve/main/data.zip
+Profiles: ['scalar K3V2', 'PCA K248/4 V144/3', 'SVD K512/2 V768/3 mix=1 residual=0 anchors=8', 'SVD K448/2 V704/3 mix=1 residual=0 anchors=8', 'SVD K512/2 V704/3 mix=1 residual=32 anchors=8', 'SVD K672/3 V896/3 mix=1 residual=0 anchors=8']
+
+Loaded torch.float16 model in 24.47s
+Decoder layers by device: {'cuda:0': 24, 'cuda:1': 12}
+retrieval/4096/0 scalar K3V2 bytes=114674855 encode=0.518s save=0.223s
+retrieval/4096/0 PCA K248/4 V144/3 bytes=61135175 encode=0.169s save=0.094s
+retrieval/4096/0 SVD K512/2 V768/3 mix=1 residual=0 anchors=8 bytes=41391183 encode=0.204s save=0.091s
+retrieval/4096/0 SVD K448/2 V704/3 mix=1 residual=0 anchors=8 bytes=38174223 encode=0.196s save=0.092s
+retrieval/4096/0 SVD K512/2 V704/3 mix=1 residual=32 anchors=8 bytes=41632449 encode=0.340s save=0.120s
+retrieval/4096/0 SVD K672/3 V896/3 mix=1 residual=0 anchors=8 bytes=54625423 encode=0.151s save=0.140s
+retrieval/4096/0, 4096 tokens: reference={'f1': 1.0, 'match': True, 'text': '80622', 'tokens': [23, 15, 21, 17, 17]}, prefill=4.992s, generate=1.472s targets=['80622']
+retrieval/4096/1 scalar K3V2 bytes=114674855 encode=0.216s save=0.173s
+retrieval/4096/1 PCA K248/4 V144/3 bytes=61135175 encode=0.045s save=0.091s
+retrieval/4096/1 SVD K512/2 V768/3 mix=1 residual=0 anchors=8 bytes=41391183 encode=0.076s save=0.089s
+retrieval/4096/1 SVD K448/2 V704/3 mix=1 residual=0 anchors=8 bytes=38174223 encode=0.074s save=0.085s
+retrieval/4096/1 SVD K512/2 V704/3 mix=1 residual=32 anchors=8 bytes=41632449 encode=0.317s save=0.098s
+retrieval/4096/1 SVD K672/3 V896/3 mix=1 residual=0 anchors=8 bytes=54625423 encode=0.142s save=0.129s
+retrieval/4096/1, 4096 tokens: reference={'f1': 1.0, 'match': True, 'text': '11764', 'tokens': [16, 16, 22, 21, 19]}, prefill=5.813s, generate=1.984s targets=['11764']
+retrieval/4096/2 scalar K3V2 bytes=114674855 encode=0.130s save=0.181s
+retrieval/4096/2 PCA K248/4 V144/3 bytes=61135175 encode=0.046s save=0.090s
+retrieval/4096/2 SVD K512/2 V768/3 mix=1 residual=0 anchors=8 bytes=41391183 encode=0.077s save=0.091s
+retrieval/4096/2 SVD K448/2 V704/3 mix=1 residual=0 anchors=8 bytes=38174223 encode=0.075s save=0.088s
+retrieval/4096/2 SVD K512/2 V704/3 mix=1 residual=32 anchors=8 bytes=41632449 encode=0.338s save=0.102s
+retrieval/4096/2 SVD K672/3 V896/3 mix=1 residual=0 anchors=8 bytes=54625423 encode=0.137s save=0.118s
+retrieval/4096/2, 4096 tokens: reference={'f1': 1.0, 'match': True, 'text': 'QUARTZ-X', 'tokens': [5757, 2992, 57, 30550]}, prefill=5.463s, generate=1.660s targets=['QUARTZ-X']
+retrieval/8193/0 scalar K3V2 bytes=216150247 encode=0.422s save=0.288s
+retrieval/8193/0 PCA K248/4 V144/3 bytes=117255559 encode=0.130s save=0.187s
+retrieval/8193/0 SVD K512/2 V768/3 mix=1 residual=0 anchors=8 bytes=76199503 encode=0.272s save=0.148s
+retrieval/8193/0 SVD K448/2 V704/3 mix=1 residual=0 anchors=8 bytes=69736655 encode=0.267s save=0.139s
+retrieval/8193/0 SVD K512/2 V704/3 mix=1 residual=32 anchors=8 bytes=75481153 encode=0.534s save=0.138s
+retrieval/8193/0 SVD K672/3 V896/3 mix=1 residual=0 anchors=8 bytes=102781903 encode=0.286s save=0.205s
+retrieval/8193/0, 8193 tokens: reference={'f1': 1.0, 'match': True, 'text': '30831', 'tokens': [18, 15, 23, 18, 16]}, prefill=11.406s, generate=2.796s targets=['30831']
+retrieval/8193/1 scalar K3V2 bytes=216150247 encode=0.403s save=0.573s
+retrieval/8193/1 PCA K248/4 V144/3 bytes=117255559 encode=0.123s save=0.155s
+retrieval/8193/1 SVD K512/2 V768/3 mix=1 residual=0 anchors=8 bytes=76199503 encode=0.255s save=0.135s
+retrieval/8193/1 SVD K448/2 V704/3 mix=1 residual=0 anchors=8 bytes=69736655 encode=0.249s save=0.139s
+retrieval/8193/1 SVD K512/2 V704/3 mix=1 residual=32 anchors=8 bytes=75481153 encode=0.507s save=0.190s
+retrieval/8193/1 SVD K672/3 V896/3 mix=1 residual=0 anchors=8 bytes=102781903 encode=0.274s save=0.219s
+retrieval/8193/1, 8193 tokens: reference={'f1': 1.0, 'match': True, 'text': '74438', 'tokens': [22, 19, 19, 18, 23]}, prefill=10.718s, generate=2.757s targets=['74438']
+retrieval/8193/2 scalar K3V2 bytes=216150247 encode=0.425s save=0.282s
+retrieval/8193/2 PCA K248/4 V144/3 bytes=117255559 encode=0.135s save=0.151s
+retrieval/8193/2 SVD K512/2 V768/3 mix=1 residual=0 anchors=8 bytes=76199503 encode=0.271s save=0.133s
+retrieval/8193/2 SVD K448/2 V704/3 mix=1 residual=0 anchors=8 bytes=69736655 encode=0.266s save=0.126s
+retrieval/8193/2 SVD K512/2 V704/3 mix=1 residual=32 anchors=8 bytes=75481153 encode=0.528s save=0.161s
+retrieval/8193/2 SVD K672/3 V896/3 mix=1 residual=0 anchors=8 bytes=102781903 encode=0.183s save=0.187s
+retrieval/8193/2, 8193 tokens: reference={'f1': 0.0, 'match': False, 'text': 'QUARTZ-X', 'tokens': [5757, 2992, 57, 30550]}, prefill=11.950s, generate=2.110s targets=['ORCHID-X']
+longbench.zip: sha256=cb45b11a4133c6bc1d6a44b0f8e701335ff1e543195db1103472e575857f7f64 https://huggingface.co/datasets/zai-org/LongBench/resolve/main/data.zip
+Profiles: ['scalar K3V2', 'PCA K248/4 V144/3', 'SVD K512/2 V768/3 mix=1 residual=0 anchors=8', 'SVD K448/2 V704/3 mix=1 residual=0 anchors=8', 'SVD K512/2 V704/3 mix=1 residual=32 anchors=8', 'SVD K672/3 V896/3 mix=1 residual=0 anchors=8']
+
+Loaded torch.float16 model in 25.99s
+Decoder layers by device: {'cuda:0': 24, 'cuda:1': 12}
+retrieval/16384/0 scalar K3V2 bytes=419024487 encode=1.303s save=0.587s
+retrieval/16384/0 PCA K248/4 V144/3 bytes=229456327 encode=0.411s save=0.328s
+retrieval/16384/0 SVD K512/2 V768/3 mix=1 residual=0 anchors=8 bytes=145790159 encode=0.484s save=0.232s
+retrieval/16384/0 SVD K448/2 V704/3 mix=1 residual=0 anchors=8 bytes=132841039 encode=0.662s save=0.243s
+retrieval/16384/0 SVD K512/2 V704/3 mix=1 residual=32 anchors=8 bytes=143156097 encode=0.939s save=0.363s
+retrieval/16384/0 SVD K672/3 V896/3 mix=1 residual=0 anchors=8 bytes=199058639 encode=0.757s save=0.317s
+retrieval/16384/0, 16384 tokens: reference={'f1': 1.0, 'match': True, 'text': '83557', 'tokens': [23, 18, 20, 20, 22]}, prefill=28.907s, generate=4.291s targets=['83557']
+retrieval/16384/1 scalar K3V2 bytes=419024487 encode=0.885s save=0.499s
+retrieval/16384/1 PCA K248/4 V144/3 bytes=229456327 encode=0.254s save=0.419s
+retrieval/16384/1 SVD K512/2 V768/3 mix=1 residual=0 anchors=8 bytes=145790159 encode=0.383s save=0.240s
+retrieval/16384/1 SVD K448/2 V704/3 mix=1 residual=0 anchors=8 bytes=132841039 encode=0.482s save=0.228s
+retrieval/16384/1 SVD K512/2 V704/3 mix=1 residual=32 anchors=8 bytes=143156097 encode=0.866s save=0.242s
+retrieval/16384/1 SVD K672/3 V896/3 mix=1 residual=0 anchors=8 bytes=199058639 encode=0.543s save=0.352s
+retrieval/16384/1, 16384 tokens: reference={'f1': 1.0, 'match': True, 'text': '60715', 'tokens': [21, 15, 22, 16, 20]}, prefill=28.698s, generate=3.860s targets=['60715']
+retrieval/16384/2 scalar K3V2 bytes=419024487 encode=0.726s save=0.506s
+retrieval/16384/2 PCA K248/4 V144/3 bytes=229456327 encode=0.193s save=0.360s
+retrieval/16384/2 SVD K512/2 V768/3 mix=1 residual=0 anchors=8 bytes=145790159 encode=0.479s save=0.270s
+retrieval/16384/2 SVD K448/2 V704/3 mix=1 residual=0 anchors=8 bytes=132841039 encode=0.455s save=0.473s
+retrieval/16384/2 SVD K512/2 V704/3 mix=1 residual=32 anchors=8 bytes=143156097 encode=0.834s save=0.251s
+retrieval/16384/2 SVD K672/3 V896/3 mix=1 residual=0 anchors=8 bytes=199058639 encode=0.510s save=0.315s
+retrieval/16384/2, 16384 tokens: reference={'f1': 0.0, 'match': False, 'text': 'ORCHID-X', 'tokens': [868, 2149, 915, 30550]}, prefill=28.698s, generate=3.495s targets=['QUARTZ-X']
+2wikimqa/11 scalar K3V2 bytes=154921127 encode=0.186s save=0.223s
+2wikimqa/11 PCA K248/4 V144/3 bytes=83403975 encode=0.065s save=0.121s
+2wikimqa/11 SVD K512/2 V768/3 mix=1 residual=0 anchors=8 bytes=55259599 encode=0.114s save=0.109s
+2wikimqa/11 SVD K448/2 V704/3 mix=1 residual=0 anchors=8 bytes=50754063 encode=0.110s save=0.104s
+2wikimqa/11 SVD K512/2 V704/3 mix=1 residual=32 anchors=8 bytes=55120705 encode=0.218s save=0.143s
+2wikimqa/11 SVD K672/3 V896/3 mix=1 residual=0 anchors=8 bytes=73788367 encode=0.123s save=0.164s
+2wikimqa/11, 5719 tokens: reference={'f1': 0.375, 'match': True, 'text': 'The paternal grandmother of Marie of Brabant, Queen of France, is Marie of Hohenstaufen.', 'tokens': [785, 92267, 38184, 315, 32016, 315, 3240, 79283, 11, 16259, 315, 9625, 11, 374, 32016, 315, 472, 26440, 20491, 28421, 13]}, prefill=7.875s, generate=7.854s targets=['Marie of Hohenstaufen']
+2wikimqa/3 scalar K3V2 bytes=300159117 encode=0.541s save=0.361s
+2wikimqa/3 PCA K248/4 V144/3 bytes=163813789 encode=0.137s save=0.194s
+2wikimqa/3 SVD K512/2 V768/3 mix=1 residual=0 anchors=8 bytes=105141017 encode=0.338s save=0.217s
+2wikimqa/3 SVD K448/2 V704/3 mix=1 residual=0 anchors=8 bytes=95984793 encode=0.339s save=0.239s
+2wikimqa/3 SVD K512/2 V704/3 mix=1 residual=32 anchors=8 bytes=103627192 encode=0.621s save=0.268s
+2wikimqa/3 SVD K672/3 V896/3 mix=1 residual=0 anchors=8 bytes=142794137 encode=0.237s save=0.354s
+2wikimqa/3, 11588 tokens: reference={'f1': 0.09523809523809523, 'match': True, 'text': 'No, "Beauty and the Bad Man" is directed by William Worthington (American), while "Wild Child" is directed by Nick Moore (British).', 'tokens': [2753, 11, 330, 93809, 323, 279, 11461, 2363, 1, 374, 15540, 553, 12375, 35536, 1596, 777, 320, 28418, 701, 1393, 330, 40603, 9391, 1, 374, 15540, 553, 14991, 20219, 320, 51861, 568]}, prefill=18.908s, generate=17.096s targets=['no']
+hotpotqa/4 scalar K3V2 bytes=387699597 encode=0.494s save=0.449s
+hotpotqa/4 PCA K248/4 V144/3 bytes=212128093 encode=0.179s save=0.251s
+hotpotqa/4 SVD K512/2 V768/3 mix=1 residual=0 anchors=8 bytes=135035417 encode=0.436s save=0.228s
+hotpotqa/4 SVD K448/2 V704/3 mix=1 residual=0 anchors=8 bytes=123088537 encode=0.444s save=0.245s
+hotpotqa/4 SVD K512/2 V704/3 mix=1 residual=32 anchors=8 bytes=132697400 encode=0.773s save=0.224s
+hotpotqa/4 SVD K672/3 V896/3 mix=1 residual=0 anchors=8 bytes=184183193 encode=0.476s save=0.257s
+hotpotqa/4, 15120 tokens: reference={'f1': 0.375, 'match': False, 'text': 'Atom Egoyan\'s biggest commercial success was on film with the erotic thriller "Chloe" (2009).', 'tokens': [35836, 38075, 2253, 276, 594, 8538, 8353, 2393, 572, 389, 4531, 448, 279, 33316, 53361, 330, 1143, 34498, 1, 320, 17, 15, 15, 24, 568]}, prefill=25.533s, generate=17.547s targets=['erotic thriller film']
+triviaqa/0 scalar K3V2 bytes=153852365 encode=0.279s save=0.214s
+triviaqa/0 PCA K248/4 V144/3 bytes=82903581 encode=0.075s save=0.111s
+triviaqa/0 SVD K512/2 V768/3 mix=1 residual=0 anchors=8 bytes=54966745 encode=0.115s save=0.107s
+triviaqa/0 SVD K448/2 V704/3 mix=1 residual=0 anchors=8 bytes=50489433 encode=0.104s save=0.101s
+triviaqa/0 SVD K512/2 V704/3 mix=1 residual=32 anchors=8 bytes=54835960 encode=0.208s save=0.111s
+triviaqa/0 SVD K672/3 V896/3 mix=1 residual=0 anchors=8 bytes=73375705 encode=0.171s save=0.126s
+triviaqa/0, 5680 tokens: reference={'f1': 1.0, 'match': True, 'text': 'United States of America', 'tokens': [22372, 4180, 315, 5159]}, prefill=8.130s, generate=1.533s targets=['The United States of America', 'United States Of Amerca', 'Us of a', 'U.–S.–A.', 'Americaland', 'United States (U.S.A.)', 'Amurika', 'Unite states of america', 'United States of America (redirect)', 'The U S A', 'Unietd States', 'EE UU', 'The U.S.A.', 'U.-S.-A.', 'Usa', 'United Staets of America', 'Unites States', "États-Unis d'Amérique", 'Verenigde State', 'U.–S.', 'The United States of America.', 'The U-S-A', 'EEUU', 'U. S. A.', 'Nagkaisang mga Estado', 'The U. S. of America', 'The USA', 'America (United States)', 'The U. S. A.', 'U S of America', 'UNITED STATES', 'Estados Unidos', 'The U–S', 'American United States', 'US and A', 'Unitd states', 'The US of A', 'EE.UU.', 'U-S', 'The U-S', 'Etymology of the United States', 'U.S.A.)', 'EE. UU.', 'United states of america', 'US of america', 'Verenigde State van Amerika', 'Nited States', 'United-States', 'Unite States', 'Estados Unidos de América', 'UnitedStates', 'Estaos Unios', 'US of America', 'The Usa', 'United states of America', 'Untied States of America', 'The U S of America', 'THE AMERICAN UNITED STATES', 'The United-States', 'U S A', 'AmericA', 'Estados Unidos de America', 'United states', 'The U.S. of America', 'Amerka', 'United–States', 'U.s.a.', 'United States of America', 'United State of America', 'United States (US)', 'The U.S. of A', 'America', 'Amercia', "Stati Uniti d'America", 'Los Estados Unidos de America', 'United Stated', 'U.S.', 'United States (of America)', 'United States', 'States of America', 'America-class', 'Los Estados Unidos', 'U,S,', 'United States (country)', 'Federal United States', 'ISO 3166-1:US', 'Untied States', 'The U.–S.–A.', 'VS America', 'Amurica', "Etats-Unis d'Amerique", 'US', 'U.S. OF A', 'USofA', 'Etats-Unis', 'U.S. of A', 'United States of America (U.S.A.)', 'Amarica', 'The United States', 'U-S-A', 'United States/Introduction', 'The Us', 'Unitesd states', 'The U S of A', 'America class', 'America magazine', 'الولايات المتحدة الأمريكية', 'The U. S. of A', 'U S', '(USA)', 'The United–States', 'United States (U.S.)', 'U.-S.', 'United States of America (USA)', "'merica", 'The US', 'United States of America.', 'UNited States', 'The U.S.', 'AMERICA', 'United States of America/OldPage', 'United+States', 'The U S', 'United Sates', 'THE UNITED STATES OF AMERICA', 'U–S–A', 'United States Of America', 'U.S. of America', 'U–S', 'Los Estados Unidos de América', 'The U.-S.', 'United sates', 'The United States Of America', 'America (country)', 'United States of American', 'United state of america', 'The U.–S.', 'Amurka', 'U. S. of A', 'The U. S.', 'United States America', 'US of A', 'États-Unis', 'USoA', 'USA', 'Estaos Uníos', 'America, United States of', 'U. S. of America', 'U.S.American', '(US)', 'The U–S–A', 'U. S.', 'U.S. America', 'U.S. A', 'Yankee land', 'America (US)', 'U.S', 'America (United States of)', 'US (country)', 'UNITED STATES OF AMERICA', 'U.S.A', 'Estados unidos', 'Americia', 'The US of america', 'Vereinigte Staaten', 'US America', 'These United States of America', 'VS Amerika', 'Name of the United States', 'The united states of america', 'Estatos Unitos', 'America (USA)', 'The U.-S.-A.', 'United States of America/Introduction', 'The US of America', 'Americophile', 'V.S. America', 'U.S.A.', 'U S of A', 'V.S. Amerika', 'United+States+of+America', 'The Unites States of America']
+multifieldqa_en/1 scalar K3V2 bytes=296304525 encode=0.379s save=0.382s
+multifieldqa_en/1 PCA K248/4 V144/3 bytes=161689501 encode=0.169s save=0.213s
+multifieldqa_en/1 SVD K512/2 V768/3 mix=1 residual=0 anchors=8 bytes=103800665 encode=0.357s save=0.192s
+multifieldqa_en/1 SVD K448/2 V704/3 mix=1 residual=0 anchors=8 bytes=94767705 encode=0.345s save=0.215s
+multifieldqa_en/1 SVD K512/2 V704/3 mix=1 residual=32 anchors=8 bytes=102324280 encode=0.651s save=0.264s
+multifieldqa_en/1 SVD K672/3 V896/3 mix=1 residual=0 anchors=8 bytes=140945753 encode=0.390s save=0.287s
+multifieldqa_en/1, 11431 tokens: reference={'f1': 0.4, 'match': False, 'text': 'No, the ISR is neither sufficient nor necessary for transgene reactivation.', 'tokens': [2753, 11, 279, 77913, 374, 13866, 14016, 6329, 5871, 369, 1356, 42371, 312, 23002, 13]}, prefill=17.519s, generate=8.323s targets=['No, it is not necessary.']
+musique/8 scalar K3V2 bytes=402820749 encode=0.835s save=0.484s
+musique/8 PCA K248/4 V144/3 bytes=220497949 encode=0.216s save=0.290s
+musique/8 SVD K512/2 V768/3 mix=1 residual=0 anchors=8 bytes=140278745 encode=0.508s save=0.243s
+musique/8 SVD K448/2 V704/3 mix=1 residual=0 anchors=8 bytes=127846297 encode=0.498s save=0.298s
+musique/8 SVD K512/2 V704/3 mix=1 residual=32 anchors=8 bytes=137796728 encode=0.860s save=0.209s
+musique/8 SVD K672/3 V896/3 mix=1 residual=0 anchors=8 bytes=191417177 encode=0.563s save=0.261s
+musique/8, 15729 tokens: reference={'f1': 0.0, 'match': False, 'text': 'Larry Alcala was educated at the University of the Philippines, where military instruction started in 1922.', 'tokens': [88495, 1674, 93380, 572, 32042, 518, 279, 3822, 315, 279, 25296, 11, 1380, 6277, 7600, 3855, 304, 220, 16, 24, 17, 17, 13]}, prefill=27.428s, generate=15.585s targets=['1912']
+cuda:0 peak allocated=13.59 GiB, reserved=14.15 GiB
+cuda:1 peak allocated=6.08 GiB, reserved=6.43 GiB
+
+Loaded torch.float16 model in 27.11s
+Decoder layers by device: {'cuda:0': 24, 'cuda:1': 12}
+retrieval/4096/0, 4096 tokens, scalar K3V2: 5.267x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.882s, save+load=0.843s, generate=2.702s, total=9.42s answer='80622'
+retrieval/4096/0, 4096 tokens, PCA K248/4 V144/3: 9.879x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.305s, save+load=0.560s, generate=1.988s, total=7.85s answer='80622'
+retrieval/4096/0, 4096 tokens, SVD K512/2 V768/3 mix=1 residual=0 anchors=8: 14.592x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.403s, save+load=0.414s, generate=1.838s, total=7.65s answer='80622'
+retrieval/4096/0, 4096 tokens, SVD K448/2 V704/3 mix=1 residual=0 anchors=8: 15.822x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.395s, save+load=0.419s, generate=2.029s, total=7.83s answer='80622'
+retrieval/4096/0, 4096 tokens, SVD K512/2 V704/3 mix=1 residual=32 anchors=8: 14.507x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.544s, save+load=0.479s, generate=2.030s, total=8.05s answer='80622'
+retrieval/4096/0, 4096 tokens, SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 11.057x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.364s, save+load=0.521s, generate=2.031s, total=7.91s answer='80622'
+retrieval/4096/1, 4096 tokens, scalar K3V2: 5.267x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.341s, save+load=0.737s, generate=1.283s, total=8.18s answer='11764'
+retrieval/4096/1, 4096 tokens, PCA K248/4 V144/3: 9.879x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.110s, save+load=0.451s, generate=1.732s, total=8.11s answer='11764'
+retrieval/4096/1, 4096 tokens, SVD K512/2 V768/3 mix=1 residual=0 anchors=8: 14.592x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.142s, save+load=0.345s, generate=1.468s, total=7.77s answer='11764'
+retrieval/4096/1, 4096 tokens, SVD K448/2 V704/3 mix=1 residual=0 anchors=8: 15.822x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.157s, save+load=0.449s, generate=1.202s, total=7.62s answer='11764'
+retrieval/4096/1, 4096 tokens, SVD K512/2 V704/3 mix=1 residual=32 anchors=8: 14.507x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.411s, save+load=0.336s, generate=1.706s, total=8.27s answer='11764'
+retrieval/4096/1, 4096 tokens, SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 11.057x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.260s, save+load=0.514s, generate=2.031s, total=8.62s answer='11764'
+retrieval/4096/2, 4096 tokens, scalar K3V2: 5.267x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.259s, save+load=0.709s, generate=1.265s, total=7.70s answer='QUARTZ-X'
+retrieval/4096/2, 4096 tokens, PCA K248/4 V144/3: 9.879x, retrieval_f1=0.0000, retrieval_hits=0.0000, same=0.0000, preserved=0.0000, codec=0.108s, save+load=0.418s, generate=1.653s, total=7.64s answer='ORCHID-X'
+retrieval/4096/2, 4096 tokens, SVD K512/2 V768/3 mix=1 residual=0 anchors=8: 14.592x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.179s, save+load=0.316s, generate=1.697s, total=7.66s answer='QUARTZ-X'
+retrieval/4096/2, 4096 tokens, SVD K448/2 V704/3 mix=1 residual=0 anchors=8: 15.822x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.184s, save+load=0.378s, generate=1.694s, total=7.72s answer='QUARTZ-X'
+retrieval/4096/2, 4096 tokens, SVD K512/2 V704/3 mix=1 residual=32 anchors=8: 14.507x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.454s, save+load=0.441s, generate=1.501s, total=7.86s answer='QUARTZ-X'
+retrieval/4096/2, 4096 tokens, SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 11.057x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.209s, save+load=0.374s, generate=1.508s, total=7.55s answer='QUARTZ-X'
+retrieval/8193/0, 8193 tokens, scalar K3V2: 5.589x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.643s, save+load=1.391s, generate=2.759s, total=16.20s answer='30831'
+retrieval/8193/0, 8193 tokens, PCA K248/4 V144/3: 10.303x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.231s, save+load=0.427s, generate=2.406s, total=14.47s answer='30831'
+retrieval/8193/0, 8193 tokens, SVD K512/2 V768/3 mix=1 residual=0 anchors=8: 15.855x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.457s, save+load=0.424s, generate=2.763s, total=15.05s answer='30831'
+retrieval/8193/0, 8193 tokens, SVD K448/2 V704/3 mix=1 residual=0 anchors=8: 17.324x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.399s, save+load=0.390s, generate=2.802s, total=15.00s answer='30831'
+retrieval/8193/0, 8193 tokens, SVD K512/2 V704/3 mix=1 residual=32 anchors=8: 16.005x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.734s, save+load=0.447s, generate=2.798s, total=15.38s answer='30831'
+retrieval/8193/0, 8193 tokens, SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 11.754x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.497s, save+load=0.507s, generate=2.695s, total=15.11s answer='30831'
+retrieval/8193/1, 8193 tokens, scalar K3V2: 5.589x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.576s, save+load=0.959s, generate=1.707s, total=13.96s answer='74438'
+retrieval/8193/1, 8193 tokens, PCA K248/4 V144/3: 10.303x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.224s, save+load=0.347s, generate=2.756s, total=14.05s answer='74438'
+retrieval/8193/1, 8193 tokens, SVD K512/2 V768/3 mix=1 residual=0 anchors=8: 15.855x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.446s, save+load=0.396s, generate=2.750s, total=14.31s answer='74438'
+retrieval/8193/1, 8193 tokens, SVD K448/2 V704/3 mix=1 residual=0 anchors=8: 17.324x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.431s, save+load=0.388s, generate=2.746s, total=14.28s answer='74438'
+retrieval/8193/1, 8193 tokens, SVD K512/2 V704/3 mix=1 residual=32 anchors=8: 16.005x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.696s, save+load=0.472s, generate=2.749s, total=14.64s answer='74438'
+retrieval/8193/1, 8193 tokens, SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 11.754x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.473s, save+load=0.497s, generate=2.686s, total=14.37s answer='74438'
+retrieval/8193/2, 8193 tokens, scalar K3V2: 5.589x, retrieval_f1=0.0000, retrieval_hits=0.0000, same=1.0000, preserved=0.0000, codec=0.647s, save+load=0.707s, generate=2.332s, total=15.64s answer='QUARTZ-X'
+retrieval/8193/2, 8193 tokens, PCA K248/4 V144/3: 10.303x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=0.0000, preserved=0.0000, codec=0.274s, save+load=0.332s, generate=2.323s, total=14.88s answer='ORCHID-X'
+retrieval/8193/2, 8193 tokens, SVD K512/2 V768/3 mix=1 residual=0 anchors=8: 15.855x, retrieval_f1=0.0000, retrieval_hits=0.0000, same=1.0000, preserved=0.0000, codec=0.475s, save+load=0.401s, generate=2.338s, total=15.16s answer='QUARTZ-X'
+retrieval/8193/2, 8193 tokens, SVD K448/2 V704/3 mix=1 residual=0 anchors=8: 17.324x, retrieval_f1=0.0000, retrieval_hits=0.0000, same=1.0000, preserved=0.0000, codec=0.458s, save+load=0.385s, generate=1.971s, total=14.76s answer='QUARTZ-X'
+retrieval/8193/2, 8193 tokens, SVD K512/2 V704/3 mix=1 residual=32 anchors=8: 16.005x, retrieval_f1=0.0000, retrieval_hits=0.0000, same=1.0000, preserved=0.0000, codec=0.667s, save+load=0.345s, generate=2.137s, total=15.10s answer='QUARTZ-X'
+retrieval/8193/2, 8193 tokens, SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 11.754x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=0.0000, preserved=0.0000, codec=0.331s, save+load=0.396s, generate=1.838s, total=14.52s answer='ORCHID-X'
+retrieval/16384/0, 16384 tokens, scalar K3V2: 5.766x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=1.633s, save+load=1.267s, generate=4.297s, total=36.10s answer='83557'
+retrieval/16384/0, 16384 tokens, PCA K248/4 V144/3: 10.529x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.674s, save+load=0.724s, generate=3.853s, total=34.16s answer='83557'
+retrieval/16384/0, 16384 tokens, SVD K512/2 V768/3 mix=1 residual=0 anchors=8: 16.571x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.826s, save+load=0.592s, generate=4.343s, total=34.67s answer='83557'
+retrieval/16384/0, 16384 tokens, SVD K448/2 V704/3 mix=1 residual=0 anchors=8: 18.187x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=1.020s, save+load=0.564s, generate=3.829s, total=34.32s answer='83557'
+retrieval/16384/0, 16384 tokens, SVD K512/2 V704/3 mix=1 residual=32 anchors=8: 16.876x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=1.287s, save+load=0.694s, generate=3.929s, total=34.82s answer='83557'
+retrieval/16384/0, 16384 tokens, SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 12.137x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=1.121s, save+load=0.678s, generate=4.273s, total=34.98s answer='83557'
+retrieval/16384/1, 16384 tokens, scalar K3V2: 5.766x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=1.300s, save+load=1.152s, generate=4.302s, total=35.45s answer='60715'
+retrieval/16384/1, 16384 tokens, PCA K248/4 V144/3: 10.529x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.517s, save+load=0.741s, generate=4.173s, total=34.13s answer='60715'
+retrieval/16384/1, 16384 tokens, SVD K512/2 V768/3 mix=1 residual=0 anchors=8: 16.571x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.658s, save+load=0.531s, generate=3.375s, total=33.26s answer='60715'
+retrieval/16384/1, 16384 tokens, SVD K448/2 V704/3 mix=1 residual=0 anchors=8: 18.187x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.820s, save+load=0.508s, generate=4.246s, total=34.27s answer='60715'
+retrieval/16384/1, 16384 tokens, SVD K512/2 V704/3 mix=1 residual=32 anchors=8: 16.876x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=1.215s, save+load=0.573s, generate=4.246s, total=34.73s answer='60715'
+retrieval/16384/1, 16384 tokens, SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 12.137x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.917s, save+load=0.689s, generate=4.251s, total=34.55s answer='60715'
+retrieval/16384/2, 16384 tokens, scalar K3V2: 5.766x, retrieval_f1=0.0000, retrieval_hits=0.0000, same=1.0000, preserved=0.0000, codec=1.142s, save+load=1.147s, generate=3.528s, total=34.52s answer='ORCHID-X'
+retrieval/16384/2, 16384 tokens, PCA K248/4 V144/3: 10.529x, retrieval_f1=0.0000, retrieval_hits=0.0000, same=1.0000, preserved=0.0000, codec=0.453s, save+load=0.685s, generate=3.594s, total=33.43s answer='ORCHID-X'
+retrieval/16384/2, 16384 tokens, SVD K512/2 V768/3 mix=1 residual=0 anchors=8: 16.571x, retrieval_f1=0.0000, retrieval_hits=0.0000, same=1.0000, preserved=0.0000, codec=0.844s, save+load=0.605s, generate=3.148s, total=33.30s answer='ORCHID-X'
+retrieval/16384/2, 16384 tokens, SVD K448/2 V704/3 mix=1 residual=0 anchors=8: 18.187x, retrieval_f1=0.0000, retrieval_hits=0.0000, same=1.0000, preserved=0.0000, codec=0.720s, save+load=0.718s, generate=2.880s, total=33.02s answer='ORCHID-X'
+retrieval/16384/2, 16384 tokens, SVD K512/2 V704/3 mix=1 residual=32 anchors=8: 16.876x, retrieval_f1=0.0000, retrieval_hits=0.0000, same=1.0000, preserved=0.0000, codec=1.156s, save+load=0.514s, generate=3.511s, total=33.88s answer='ORCHID-X'
+retrieval/16384/2, 16384 tokens, SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 12.137x, retrieval_f1=0.0000, retrieval_hits=0.0000, same=1.0000, preserved=0.0000, codec=0.904s, save+load=0.654s, generate=3.199s, total=33.45s answer='ORCHID-X'
+2wikimqa/11, 5719 tokens, scalar K3V2: 5.443x, qa_f1=0.3750, qa_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.344s, save+load=0.485s, generate=7.670s, total=16.37s answer='The paternal grandmother of Marie of Brabant, Queen of France, is Marie of Hohenstaufen.'
+2wikimqa/11, 5719 tokens, PCA K248/4 V144/3: 10.111x, qa_f1=0.2500, qa_hits=0.0000, same=0.0000, preserved=0.0000, codec=0.155s, save+load=0.248s, generate=6.797s, total=15.08s answer='The paternal grandmother of Marie of Brabant, Queen of France, was Margaret of Flanders.'
+2wikimqa/11, 5719 tokens, SVD K512/2 V768/3 mix=1 residual=0 anchors=8: 15.261x, qa_f1=0.2500, qa_hits=0.0000, same=0.0000, preserved=0.0000, codec=0.250s, save+load=0.334s, generate=7.244s, total=15.70s answer='The paternal grandmother of Marie of Brabant, Queen of France, is Margaret of Brabant.'
+2wikimqa/11, 5719 tokens, SVD K448/2 V704/3 mix=1 residual=0 anchors=8: 16.615x, qa_f1=0.2500, qa_hits=0.0000, same=0.0000, preserved=0.0000, codec=0.252s, save+load=0.337s, generate=6.903s, total=15.37s answer='The paternal grandmother of Marie of Brabant, Queen of France, is Margaret of Brabant.'
+2wikimqa/11, 5719 tokens, SVD K512/2 V704/3 mix=1 residual=32 anchors=8: 15.299x, qa_f1=0.2500, qa_hits=0.0000, same=0.0000, preserved=0.0000, codec=0.313s, save+load=0.290s, generate=6.468s, total=14.95s answer='The paternal grandmother of Marie of Brabant, Queen of France, is Margaret of Brabant.'
+2wikimqa/11, 5719 tokens, SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 11.429x, qa_f1=0.2500, qa_hits=0.0000, same=0.0000, preserved=0.0000, codec=0.266s, save+load=0.401s, generate=7.356s, total=15.90s answer='The paternal grandmother of Marie of Brabant, Queen of France, is Margaret of Brabant.'
+2wikimqa/3, 11588 tokens, scalar K3V2: 5.693x, qa_f1=0.0952, qa_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.815s, save+load=0.843s, generate=16.937s, total=37.50s answer='No, "Beauty and the Bad Man" is directed by William Worthington (American), while "Wild Child" is directed by Nick Moore (British).'
+2wikimqa/3, 11588 tokens, PCA K248/4 V144/3: 10.431x, qa_f1=0.0952, qa_hits=1.0000, same=0.0000, preserved=1.0000, codec=0.280s, save+load=0.451s, generate=16.731s, total=36.37s answer='No, the directors of *Beauty and the Bad Man* and *Wild Child* are not from the same country. *Beauty and the Bad Man* was'
+2wikimqa/3, 11588 tokens, SVD K512/2 V768/3 mix=1 residual=0 anchors=8: 16.252x, qa_f1=0.0952, qa_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.584s, save+load=0.675s, generate=17.574s, total=37.74s answer='No, "Beauty and the Bad Man" is directed by William Worthington (American), while "Wild Child" is directed by Nick Moore (British).'
+2wikimqa/3, 11588 tokens, SVD K448/2 V704/3 mix=1 residual=0 anchors=8: 17.802x, qa_f1=0.0952, qa_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.595s, save+load=0.506s, generate=16.810s, total=36.82s answer='No, "Beauty and the Bad Man" is directed by William Worthington (American), while "Wild Child" is directed by Nick Moore (British).'
+2wikimqa/3, 11588 tokens, SVD K512/2 V704/3 mix=1 residual=32 anchors=8: 16.489x, qa_f1=0.0833, qa_hits=1.0000, same=0.0000, preserved=1.0000, codec=0.878s, save+load=0.579s, generate=16.865s, total=37.23s answer='No, Beauty and the Bad Man is directed by William Worthington (American), while Wild Child is directed by Nick Moore (British). Therefore, they do'
+2wikimqa/3, 11588 tokens, SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 11.966x, qa_f1=0.0833, qa_hits=1.0000, same=0.0000, preserved=1.0000, codec=0.484s, save+load=0.615s, generate=17.044s, total=37.05s answer='No, Beauty and the Bad Man was directed by William Worthington (American), while Wild Child was directed by Nick Moore (British). Therefore, they do'
+hotpotqa/4, 15120 tokens, scalar K3V2: 5.751x, qa_f1=0.3750, qa_hits=0.0000, same=1.0000, preserved=0.0000, codec=0.863s, save+load=1.046s, generate=17.117s, total=44.56s answer='Atom Egoyan\'s biggest commercial success was on film with the erotic thriller "Chloe" (2009).'
+hotpotqa/4, 15120 tokens, PCA K248/4 V144/3: 10.510x, qa_f1=0.5000, qa_hits=0.0000, same=0.0000, preserved=0.0000, codec=0.419s, save+load=0.613s, generate=1.394s, total=27.96s answer='film'
+hotpotqa/4, 15120 tokens, SVD K512/2 V768/3 mix=1 residual=0 anchors=8: 16.511x, qa_f1=0.5000, qa_hits=0.0000, same=0.0000, preserved=0.0000, codec=0.771s, save+load=0.536s, generate=1.358s, total=28.20s answer='film'
+hotpotqa/4, 15120 tokens, SVD K448/2 V704/3 mix=1 residual=0 anchors=8: 18.113x, qa_f1=0.5000, qa_hits=0.0000, same=0.0000, preserved=0.0000, codec=0.746s, save+load=0.473s, generate=0.922s, total=27.67s answer='film'
+hotpotqa/4, 15120 tokens, SVD K512/2 V704/3 mix=1 residual=32 anchors=8: 16.802x, qa_f1=0.5000, qa_hits=0.0000, same=0.0000, preserved=0.0000, codec=1.030s, save+load=0.476s, generate=0.922s, total=27.96s answer='film'
+hotpotqa/4, 15120 tokens, SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 12.105x, qa_f1=0.5000, qa_hits=0.0000, same=0.0000, preserved=0.0000, codec=0.824s, save+load=0.617s, generate=1.378s, total=28.35s answer='film'
+triviaqa/0, 5680 tokens, scalar K3V2: 5.444x, qa_f1=1.0000, qa_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.433s, save+load=0.484s, generate=1.851s, total=10.90s answer='United States of America'
+triviaqa/0, 5680 tokens, PCA K248/4 V144/3: 10.103x, qa_f1=1.0000, qa_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.164s, save+load=0.247s, generate=1.851s, total=10.39s answer='United States of America'
+triviaqa/0, 5680 tokens, SVD K512/2 V768/3 mix=1 residual=0 anchors=8: 15.237x, qa_f1=1.0000, qa_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.252s, save+load=0.333s, generate=1.856s, total=10.57s answer='United States of America'
+triviaqa/0, 5680 tokens, SVD K448/2 V704/3 mix=1 residual=0 anchors=8: 16.589x, qa_f1=1.0000, qa_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.235s, save+load=0.333s, generate=1.853s, total=10.55s answer='United States of America'
+triviaqa/0, 5680 tokens, SVD K512/2 V704/3 mix=1 residual=32 anchors=8: 15.274x, qa_f1=1.0000, qa_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.348s, save+load=0.378s, generate=1.858s, total=10.71s answer='United States of America'
+triviaqa/0, 5680 tokens, SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 11.415x, qa_f1=1.0000, qa_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.314s, save+load=0.383s, generate=1.685s, total=10.51s answer='United States of America'
+multifieldqa_en/1, 11431 tokens, scalar K3V2: 5.689x, qa_f1=0.4000, qa_hits=0.0000, same=1.0000, preserved=0.0000, codec=0.675s, save+load=0.850s, generate=9.105s, total=28.15s answer='No, the ISR is neither sufficient nor necessary for transgene reactivation.'
+multifieldqa_en/1, 11431 tokens, PCA K248/4 V144/3: 10.425x, qa_f1=0.4000, qa_hits=0.0000, same=1.0000, preserved=0.0000, codec=0.312s, save+load=0.474s, generate=7.575s, total=25.88s answer='No, the ISR is neither sufficient nor necessary for transgene reactivation.'
+multifieldqa_en/1, 11431 tokens, SVD K512/2 V768/3 mix=1 residual=0 anchors=8: 16.239x, qa_f1=0.4000, qa_hits=0.0000, same=1.0000, preserved=0.0000, codec=0.623s, save+load=0.459s, generate=8.515s, total=27.12s answer='No, the ISR is neither sufficient nor necessary for transgene reactivation.'
+multifieldqa_en/1, 11431 tokens, SVD K448/2 V704/3 mix=1 residual=0 anchors=8: 17.786x, qa_f1=0.4000, qa_hits=0.0000, same=1.0000, preserved=0.0000, codec=0.600s, save+load=0.491s, generate=8.636s, total=27.25s answer='No, the ISR is neither sufficient nor necessary for transgene reactivation.'
+multifieldqa_en/1, 11431 tokens, SVD K512/2 V704/3 mix=1 residual=32 anchors=8: 16.473x, qa_f1=0.4000, qa_hits=0.0000, same=1.0000, preserved=0.0000, codec=0.902s, save+load=0.572s, generate=8.147s, total=27.14s answer='No, the ISR is neither sufficient nor necessary for transgene reactivation.'
+multifieldqa_en/1, 11431 tokens, SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 11.959x, qa_f1=0.4000, qa_hits=0.0000, same=1.0000, preserved=0.0000, codec=0.677s, save+load=0.599s, generate=8.806s, total=27.60s answer='No, the ISR is neither sufficient nor necessary for transgene reactivation.'
+musique/8, 15729 tokens, scalar K3V2: 5.758x, qa_f1=0.0000, qa_hits=0.0000, same=1.0000, preserved=0.0000, codec=1.152s, save+load=1.149s, generate=16.122s, total=45.85s answer='Larry Alcala was educated at the University of the Philippines, where military instruction started in 1922.'
+musique/8, 15729 tokens, PCA K248/4 V144/3: 10.519x, qa_f1=0.0000, qa_hits=0.0000, same=0.0000, preserved=0.0000, codec=0.413s, save+load=0.649s, generate=20.831s, total=49.32s answer='Larry Alcala was educated at the University of the Philippines, where he obtained a degree of Bachelor of Fine Arts. Military instruction at the University of the Philippines began'
+musique/8, 15729 tokens, SVD K512/2 V768/3 mix=1 residual=0 anchors=8: 16.534x, qa_f1=0.0000, qa_hits=0.0000, same=0.0000, preserved=0.0000, codec=0.860s, save+load=0.570s, generate=20.941s, total=49.80s answer='Larry Alcala was educated at the University of the Philippines, where he obtained a degree in Bachelor of Fine Arts. Military instruction at the University of the Philippines started'
+musique/8, 15729 tokens, SVD K448/2 V704/3 mix=1 residual=0 anchors=8: 18.142x, qa_f1=0.0000, qa_hits=0.0000, same=0.0000, preserved=0.0000, codec=0.814s, save+load=0.586s, generate=20.179s, total=49.01s answer='Larry Alcala was educated at the University of the Philippines, where he obtained a degree in Bachelor of Fine Arts. Military instruction at the University of the Philippines started'
+musique/8, 15729 tokens, SVD K512/2 V704/3 mix=1 residual=32 anchors=8: 16.832x, qa_f1=0.0000, qa_hits=0.0000, same=0.0000, preserved=0.0000, codec=1.127s, save+load=0.473s, generate=13.899s, total=42.93s answer='Larry Alcala was educated at the University of the Philippines, where he obtained a degree in Bachelor of Fine Arts. Military instruction at the University of the Philippines started'
+musique/8, 15729 tokens, SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 12.117x, qa_f1=0.0000, qa_hits=0.0000, same=1.0000, preserved=0.0000, codec=0.848s, save+load=0.583s, generate=10.384s, total=39.24s answer='Larry Alcala was educated at the University of the Philippines, where military instruction started in 1922.'
+Uncompressed: QA hits=3/6, QA F1=0.3742, retrieval hits=7/9, NLL=0.0000 over 0
+scalar K3V2: 5.654x, QA F1=0.3742, QA hits=3/6, retrieval=7/9, relative=100.00, preserved=10/10, same=15,  codec=0.773s, save+load=0.923s, total=25.076s, warm=14
+PCA K248/4 V144/3: 10.386x, QA F1=0.3742, QA hits=2/6, retrieval=7/9, relative=90.00, preserved=8/10, same=9,  codec=0.310s, save+load=0.486s, total=23.276s, warm=14
+SVD K512/2 V768/3 mix=1 residual=0 anchors=8: 16.111x, QA F1=0.3742, QA hits=2/6, retrieval=7/9, relative=90.00, preserved=9/10, same=12,  codec=0.526s, save+load=0.466s, total=23.593s, warm=14
+SVD K448/2 V704/3 mix=1 residual=0 anchors=8: 17.632x, QA F1=0.3742, QA hits=2/6, retrieval=7/9, relative=90.00, preserved=9/10, same=12,  codec=0.531s, save+load=0.465s, total=23.404s, warm=14
+SVD K512/2 V704/3 mix=1 residual=32 anchors=8: 16.316x, QA F1=0.3722, QA hits=2/6, retrieval=7/9, relative=90.00, preserved=9/10, same=11,  codec=0.801s, save+load=0.471s, total=23.256s, warm=14
+SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 11.892x, QA F1=0.3722, QA hits=2/6, retrieval=8/9, relative=100.00, preserved=9/10, same=11,  codec=0.580s, save+load=0.536s, total=22.986s, warm=14
+cuda:0 peak allocated=13.59 GiB, reserved=14.42 GiB
+cuda:1 peak allocated=6.08 GiB, reserved=6.59 GiB

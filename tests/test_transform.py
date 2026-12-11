@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 import torch
 
-from compress import KVCompressor, _pack_coefficients, _unpack_coefficients
+from compress import TransformKVCompressor, _pack_coefficients, _unpack_coefficients
 
 
 class TransformCodecTests(unittest.TestCase):
@@ -36,13 +36,13 @@ class TransformCodecTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             asset_path = Path(directory) / "assets.pt"
             torch.save(assets, asset_path)
-            with patch.object(KVCompressor, "assets_path", asset_path):
-                encoder = KVCompressor(model, None)
+            with patch.object(TransformKVCompressor, "assets_path", asset_path):
+                encoder = TransformKVCompressor(model, None)
                 encoder.profile = (16, 16, 4, 4)
                 stream = io.BytesIO()
                 torch.save(encoder.compress(cache, [], {}), stream)
                 stream.seek(0)
-                decoder = KVCompressor(model, None)
+                decoder = TransformKVCompressor(model, None)
                 restored = decoder.decompress(torch.load(stream, weights_only=True))
         self.assertEqual(len(restored), len(cache))
         for layer, expected_layer in zip(restored, cache, strict=True):
