@@ -18,7 +18,7 @@ import torch
 from benchmark import (
     cache_from_pairs, cast_cache, greedy, load_model, make_prompt, prefill, report_cuda_peaks, run_worker, synchronize,
 )
-from compress import KVCompressor, ScalarKVCompressor, TransformKVCompressor
+from compress import JointPCAKVCompressor, KVCompressor, ScalarKVCompressor, TransformKVCompressor
 
 
 QA_RANGES = (
@@ -135,6 +135,9 @@ def run_continuation(model, cache, inputs, targets, reference=None):
 def profile_name(profile):
     if profile is None:
         return "scalar K3V2"
+    if profile[0] == "KVTC":
+        _, path, mode = profile
+        return f"KVTC+TurboQuant+ {Path(path).stem} ({mode})"
     kind, key_rank, value_rank, key_bits, value_bits, *extras = profile
     label = f"{kind} K{key_rank}/{key_bits} V{value_rank}/{value_bits}"
     if extras:
@@ -147,10 +150,13 @@ def codec_for(profile, model, tokenizer, args):
     if profile is None:
         return ScalarKVCompressor(model, tokenizer)
     kind, *settings = profile
+    if kind == "KVTC":
+        path, mode = settings
+        return KVCompressor(model, tokenizer, assets_path=path, gqa_anchors=mode != "global", deflate=mode == "deflate")
     if kind == "PCA":
         codec = TransformKVCompressor(model, tokenizer, assets_path=args.pca_assets)
     else:
-        codec = KVCompressor(model, tokenizer, assets_path=args.svd_assets)
+        codec = JointPCAKVCompressor(model, tokenizer, assets_path=args.svd_assets)
     codec.profile = tuple(settings)
     return codec
 
@@ -318,7 +324,10 @@ if __name__ == "__main__":
     parser.add_argument("--decode-only", action="store_true", help="Decode the cases saved by a previous run")
     parser.add_argument("--resume-encode", action="store_true", help="Continue encoding after the cases in the saved manifest")
     parser.add_argument("--pca-assets", type=Path, help="Original #247 PCA asset")
-    parser.add_argument("--svd-assets", type=Path, help="Override the joint PCA asset at assets.pt")
+    parser.add_argument("--svd-assets", type=Path, help="Joint PCA projection asset for the #503 codec")
+    parser.add_argument("--kvtc-assets", type=Path, action="append", help="KVTC projection and learned bit plan")
+    parser.add_argument("--kvtc-ablation", nargs=2, action="append", metavar=("MODE", "ASSETS"),
+                        help="Test a KVTC asset in global or deflate mode")
     parser.add_argument("--profile", nargs=4, type=int, action="append",
                         metavar=("KEY_RANK", "VALUE_RANK", "KEY_BITS", "VALUE_BITS"))
     parser.add_argument("--svd-profile", nargs=7, type=int, action="append",
@@ -331,13 +340,20 @@ if __name__ == "__main__":
     if args.profile and args.pca_assets is None:
         parser.error("Provide --pca-assets for the original PCA profiles")
     pca = args.profile or ([TransformKVCompressor.profile] if args.pca_assets else [])
-    svd = args.svd_profile or [KVCompressor.profile]
+    if args.svd_profile and args.svd_assets is None:
+        parser.error("Provide --svd-assets for the joint PCA profiles")
+    svd = args.svd_profile or ([JointPCAKVCompressor.profile] if args.svd_assets else [])
+    kvtc = args.kvtc_assets or ([] if args.svd_assets else [KVCompressor.assets_path])
     for key, value, key_bits, value_bits, mixed, residual, anchors in svd:
         if min(key, value) <= 0 or any(rank % 8 for rank in (key, value, residual)) or min(residual, anchors) < 0:
             parser.error("Ranks must be multiples of eight and anchor counts non-negative")
         if key_bits not in (2, 3, 4) or value_bits not in (2, 3, 4) or mixed not in (0, 1):
             parser.error("Use two to four bits and a mixed precision flag of zero or one")
-    profiles = [None, *(("PCA", *p) for p in pca), *(("SVD", *p) for p in svd)]
+    ablations = args.kvtc_ablation or []
+    if any(mode not in ("global", "deflate") for mode, _ in ablations):
+        parser.error("Use global or deflate for the KVTC ablation mode")
+    profiles = [None, *(("PCA", *p) for p in pca), *(("SVD", *p) for p in svd),
+                *(("KVTC", str(path), "gqa") for path in kvtc), *(("KVTC", path, mode) for mode, path in ablations)]
     context = multiprocessing.get_context("spawn")
     if args.decode_only:
         if args.payload_directory is None:

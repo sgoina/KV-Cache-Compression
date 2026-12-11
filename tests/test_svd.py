@@ -7,7 +7,7 @@ import unittest
 import torch
 
 from benchmark import cache_from_pairs
-from compress import KVCompressor, _bit_bands, _center_blocks, _pack_basis, _pack_centers, _unpack_centers
+from compress import JointPCAKVCompressor, _bit_bands, _center_blocks, _pack_basis, _pack_centers, _unpack_centers
 
 
 class SVDCodecTests(unittest.TestCase):
@@ -52,13 +52,13 @@ class SVDCodecTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "assets.pt"
             torch.save(assets, path)
-            encoder = KVCompressor(model, None, assets_path=path)
+            encoder = JointPCAKVCompressor(model, None, assets_path=path)
             encoder.profile = (32, 32, 2, 3, 1, 8, 4)
             stream = io.BytesIO()
             torch.save(encoder.compress(kv, queries, {}), stream)
             stream.seek(0)
             saved = torch.load(stream, weights_only=True)
-            decoder = KVCompressor(model, None, assets_path=path)
+            decoder = JointPCAKVCompressor(model, None, assets_path=path)
             restored = decoder.decompress(saved)
         self.assertEqual(len(restored), len(kv))
         for expected, actual, anchors in zip(kv, restored, saved[-1][0][-1], strict=True):

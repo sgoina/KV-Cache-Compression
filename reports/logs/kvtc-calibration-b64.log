@@ -1,0 +1,20 @@
+Using 1376 public-text samples per layer, block width 64, Hadamard=True
+layers=0-3 K budget=[232, 248] bits=(4, 3, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 0, 0) bytes/token=232 latent_mse_sum=1.66884
+layers=0-3 V budget=[232, 248] bits=(4, 3, 3, 3, 3, 2, 2, 2, 2, 2, 1, 1, 0, 0, 0, 0) bytes/token=248 latent_mse_sum=0.10839
+layers=4-7 K budget=[232, 248] bits=(4, 3, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 0, 0) bytes/token=232 latent_mse_sum=1.69232
+layers=4-7 V budget=[232, 248] bits=(4, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 0) bytes/token=246 latent_mse_sum=0.34542
+layers=8-11 K budget=[232, 248] bits=(4, 3, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 0, 0) bytes/token=232 latent_mse_sum=1.65402
+layers=8-11 V budget=[232, 248] bits=(4, 3, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1) bytes/token=248 latent_mse_sum=0.86324
+layers=12-15 K budget=[232, 248] bits=(4, 3, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 0, 0) bytes/token=232 latent_mse_sum=1.57957
+layers=12-15 V budget=[232, 248] bits=(4, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 0) bytes/token=246 latent_mse_sum=0.78629
+layers=16-19 K budget=[232, 248] bits=(4, 3, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 0, 0) bytes/token=232 latent_mse_sum=1.49874
+layers=16-19 V budget=[232, 248] bits=(4, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 0) bytes/token=246 latent_mse_sum=1.35173
+layers=20-23 K budget=[232, 248] bits=(4, 3, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 0, 0) bytes/token=232 latent_mse_sum=1.41269
+layers=20-23 V budget=[232, 248] bits=(4, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 0) bytes/token=246 latent_mse_sum=2.19196
+layers=24-27 K budget=[232, 248] bits=(4, 3, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 0, 0) bytes/token=232 latent_mse_sum=1.63591
+layers=24-27 V budget=[232, 248] bits=(4, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 0) bytes/token=246 latent_mse_sum=4.00035
+layers=28-31 K budget=[232, 248] bits=(4, 3, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 0, 0) bytes/token=232 latent_mse_sum=1.64412
+layers=28-31 V budget=[232, 248] bits=(4, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 0) bytes/token=246 latent_mse_sum=7.10275
+layers=32-35 K budget=[232, 248] bits=(4, 3, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 0, 0) bytes/token=232 latent_mse_sum=1.55563
+layers=32-35 V budget=[232, 248] bits=(4, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 0) bytes/token=246 latent_mse_sum=11.72763
+.cache/kvtc-assets/kvtc-k232-v248-b64.pt: 63403157 bytes

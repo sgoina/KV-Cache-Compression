@@ -1,13 +1,13 @@
 # Qwen3-8B KV Cache 壓縮黑客松
 
-`compress.py` 的 `KVCompressor` 使用跨層、跨 KV head 的 PCA 與混合位寬量化，保留各層全部 token 位置並還原 BF16 K/V。上傳時需要同一版的 **`compress.py` 和 `assets.pt`**。原始 K3V2 量化與 #247 的 PCA 可用於本機比較。
+`compress.py` 的 `KVCompressor` 以 KVTC 的校準式 PCA 與位寬分配搭配 TurboQuant+，保留各層全部 token 位置並還原 BF16 K/V。上傳時需要同一版的 **`compress.py` 和 `assets.pt`**。K3V2、#247 與 #503 的 codec 可用於本機比較。
 
 ## 競賽規格
 
 - 輸入為 4k–16k tokens。Qwen3-8B 有 36 層，每層 K/V 的形狀各為 `[1, 8, L, 128]`，輸入 dtype 為 BF16。
 - 壓縮與解壓各自在獨立程序執行。壓縮率是全體原始 BF16 cache 的位元組總數除以 `torch.save` 序列化後的位元組總數。
 - PDF 所列排名門檻為 Performance 95，通過門檻後依壓縮率排序。官方 RTX 5090 的單筆時限為 60 秒，涵蓋 prefill、壓縮、序列化、解壓及生成。
-- `assets.pt` 以公開文本校準，包含固定投影和正規化係數。解壓依賴序列化資料、固定參數與模型設定。PDF 的上限為 `compress.py` 1 MiB、`assets.pt` 100 MiB。
+- `assets.pt` 以公開文本校準，包含固定投影、正規化係數和位寬表。解壓依賴序列化資料、固定參數與模型設定。PDF 的上限為 `compress.py` 1 MiB、`assets.pt` 100 MiB。
 
 ## 安裝環境
 
@@ -75,19 +75,19 @@ HF_HUB_OFFLINE=1 python benchmark.py --model "$KV_LOCAL_DIR/Qwen3-8B" \
 
 競賽 Performance 與 60 秒限制由主辦方評定。本機測試數據見 [開發報告](reports/2026-12-11.md)。
 
-## 全長 PCA 與 SVD 殘差
+## 全長 KVTC 與 TurboQuant+
 
-固定基底聯合四層及四個 KV head 的同一位置，每組 Key 與 Value 各有 2,048 維。預設 Key 秩 672、Value 秩 896，兩者係數均使用平均 3-bit 的混合量化。Key 在投影前逆轉 RoPE。SVD 殘差試驗另外壓縮當筆 Value 的部分投影誤差。校準使用公開文本，LongBench 問答和續寫使用獨立測例。各版共用同一筆 prefill，並在新程序載入實際的 `torch.save` 資料。
+固定基底聯合四層及四個 KV head，每組 Key 與 Value 各有 2,048 維。Key 在投影前逆轉 RoPE。校準用動態規劃在不同的 Key 和 Value 預算內挑選主成分位寬。TurboQuant+ 使用帶符號的 Hadamard 旋轉、區塊尺度與 Lloyd–Max 碼表。Qwen3-8B 共用同一 KV head 的四個 query head 都可影響 BF16 錨點。各版共用同一筆 prefill，並在新程序載入實際的 `torch.save` 資料。
 
 ```bash
 python -m unittest discover -s tests -v
 mkdir -p .cache
-git show 7b62030:assets.pt > .cache/pca-247-assets.pt
+git show a8fbbe7:assets.pt > .cache/svd-503-assets.pt
 HF_HUB_OFFLINE=1 python evaluate_transform.py --model "$KV_LOCAL_DIR/Qwen3-8B" \
-  --pca-assets .cache/pca-247-assets.pt --holdout --retrieval 3 --no-continuation --max-new-tokens 32
-HF_HUB_OFFLINE=1 python calibrate_svd.py --model "$KV_LOCAL_DIR/Qwen3-8B"
+  --kvtc-assets assets.pt --svd-assets .cache/svd-503-assets.pt \
+  --holdout --retrieval 3 --no-continuation --max-new-tokens 32
 ```
 
-用 `--svd-profile KEY_RANK VALUE_RANK KEY_BITS VALUE_BITS MIXED RESIDUAL ANCHORS` 指定比較設定。`MIXED` 為 0 或 1，`RESIDUAL` 是額外的 Value SVD 秩，`ANCHORS` 是每層每 head 的中段 BF16 錨點數。使用 `--svd-assets .cache/svd-assets.pt` 比較 `calibrate_svd.py` 產生的較寬基底，使用 `--profile` 比較 #247 的不同秩和位寬。輸出包含答案字串命中率、LongBench F1、續寫 NLL 和 KL、實際壓縮率及分階段耗時。
+用 `calibrate_svd.py` 取得公開文本樣本和聯合 PCA 基底，再以 `calibrate_kvtc.py` 設定每 token 的 Key 和 Value 位元組預算。重複指定 `--kvtc-assets` 可比較多個預算，`--kvtc-ablation global assets.pt` 可測試合併各 query head 的注意力峰值。輸出包含答案字串命中率、LongBench F1、續寫 NLL 和 KL、實際壓縮率及分階段耗時。校準與對照命令見開發報告。[本輪紀錄](reports/2026-12-11.md#kvtc--turboquant-與-gqa-錨點)
 
 可用 `--payload-directory` 保存逐題壓縮檔。重用相同模型、GPU 排列和投影資產後，`--resume-encode` 可繼續前填，`--decode-only` 可從記錄中的資料重跑還原與生成。雙卡可用 `--first-gpu-layers` 指定首卡放置的模型層數。
