@@ -1,0 +1,50 @@
+austen.txt: sha256=3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75 https://www.gutenberg.org/cache/epub/1342/pg1342.txt
+darwin.txt: sha256=362142cb7c6f90850477520cfe2a62fe423ae92ea8eb6d9cd8b30ddb39de60b9 https://www.gutenberg.org/cache/epub/1228/pg1228.txt
+melville.txt: sha256=b5e88b71a1cda068e9ab1d94344c9d932338ba6da1a66def97a1aecd9cfcc87d https://www.gutenberg.org/cache/epub/2701/pg2701.txt
+argparse.py.txt: sha256=3f9d1478513251602ca62b935f9f8c8513ac8ec9508a827b29d1aedaac19ffe5 https://raw.githubusercontent.com/python/cpython/v3.13.5/Lib/argparse.py
+han.txt: sha256=ed422e10c16c19af7ca7b09ca0320012e60776b3d7cb054769b8f7d9a19aea7d https://www.gutenberg.org/cache/epub/23950/pg23950.txt
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:10<00:40, 10.21s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:26<00:41, 13.70s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:33<00:21, 10.70s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:39<00:08,  8.81s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:45<00:00,  7.78s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:45<00:00,  9.07s/it]
+Loaded torch.float16 model in 47.58s
+Decoder layers by device: {'cuda:0': 16, 'cuda:1': 20}
+Token indices sequence length is longer than the specified maximum sequence length for this model (177456 > 131072). Running this sequence through the model will result in indexing errors
+austen.txt offset=2048, 4096 tokens: 7.14s
+darwin.txt offset=4096, 8192 tokens: 9.26s
+melville.txt offset=8192, 6144 tokens: 6.78s
+argparse.py.txt offset=2048, 6144 tokens: 6.73s
+han.txt offset=8192, 6144 tokens: 6.86s
+darwin.txt offset=24576, 8192 tokens: 9.27s
+PCA for layers 0–3
+  standardized energy retained r96=71.3%, r192=86.4%, r256=92.4%, r512=100.0%
+  standardized energy retained r96=67.4%, r192=83.7%, r256=89.7%, r384=96.7%
+PCA for layers 4–7
+  standardized energy retained r96=74.9%, r192=88.6%, r256=93.4%, r512=100.0%
+  standardized energy retained r96=61.1%, r192=79.4%, r256=86.8%, r384=95.8%
+PCA for layers 8–11
+  standardized energy retained r96=74.3%, r192=87.7%, r256=92.7%, r512=100.0%
+  standardized energy retained r96=52.9%, r192=72.4%, r256=81.1%, r384=93.1%
+PCA for layers 12–15
+  standardized energy retained r96=77.0%, r192=89.4%, r256=93.9%, r512=100.0%
+  standardized energy retained r96=60.4%, r192=77.9%, r256=85.2%, r384=94.9%
+PCA for layers 16–19
+  standardized energy retained r96=78.8%, r192=90.5%, r256=94.6%, r512=100.0%
+  standardized energy retained r96=56.7%, r192=75.2%, r256=83.4%, r384=94.2%
+PCA for layers 20–23
+  standardized energy retained r96=80.7%, r192=91.0%, r256=94.7%, r512=100.0%
+  standardized energy retained r96=55.2%, r192=74.9%, r256=83.5%, r384=94.5%
+PCA for layers 24–27
+  standardized energy retained r96=76.0%, r192=88.3%, r256=93.1%, r512=100.0%
+  standardized energy retained r96=52.3%, r192=73.2%, r256=82.2%, r384=93.9%
+PCA for layers 28–31
+  standardized energy retained r96=74.9%, r192=87.5%, r256=92.5%, r512=100.0%
+  standardized energy retained r96=51.6%, r192=73.6%, r256=82.8%, r384=94.4%
+PCA for layers 32–35
+  standardized energy retained r96=74.7%, r192=87.3%, r256=92.3%, r512=100.0%
+  standardized energy retained r96=53.0%, r192=74.0%, r256=82.7%, r384=94.2%
+assets.pt: 66216077 bytes, 38624 observations

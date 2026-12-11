@@ -12,7 +12,7 @@ from types import SimpleNamespace
 
 import torch
 
-from compress import KVCompressor
+from compress import ScalarKVCompressor as KVCompressor
 
 
 def synchronize(*devices):
