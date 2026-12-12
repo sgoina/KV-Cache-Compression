@@ -1,0 +1,6 @@
+*.md text eol=lf
+*.py text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+/submission/*/compress.py -text !eol
+/submission/*/assets.pt -text
