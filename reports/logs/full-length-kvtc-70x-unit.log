@@ -22,6 +22,6 @@ test_all_positions_survive_serialization (test_transform.TransformCodecTests.tes
 test_constant_and_partial_coefficient_groups (test_transform.TransformCodecTests.test_constant_and_partial_coefficient_groups) ... ok
 
 ----------------------------------------------------------------------
-Ran 22 tests in 3.096s
+Ran 22 tests in 16.428s
 
 OK

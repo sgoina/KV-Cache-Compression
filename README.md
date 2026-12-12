@@ -11,16 +11,16 @@
 
 ## 70× 全長候選
 
-候選位於 [submissions/full-length-70x](submissions/full-length-70x)。它把 Key 逆轉 RoPE 後投影到聯合 PCA 基底，將 Key 與 Value 係數均勻量化並以 DEFLATE 壓縮，精確保留前四個 sink token。解壓僅使用模型設定與投影資產，按原位置還原完整長度的 BF16 K/V。
+候選把 Key 逆轉 RoPE 後投影到聯合 PCA 基底，將 Key 與 Value 係數均勻量化並以 DEFLATE 壓縮，精確保留前四個 sink token。解壓僅使用模型設定與投影資產，按原位置還原完整長度的 BF16 K/V。 [繳交檔案](submissions/full-length-70x) · [評測報告](reports/full-length-kvtc-70x.md)
 
 `evaluate_ruler.py` 先對文件做 prefill，再用解壓後的 cache 接上問題。RULER 是主測，LongBench QA 是輔測。用根目錄的 #783 套件做同批對照。
 
 ```sh
-python ruler_cases.py .cache/document-cases.json
-CUDA_VISIBLE_DEVICES=0,1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 PYTORCH_ALLOC_CONF=expandable_segments:True \
-  python evaluate_ruler.py .cache/document-run --ruler-data .cache/document-cases.json \
-  --longbench .cache/transform-data/longbench.zip --package . --package submissions/full-length-70x
+CUDA_VISIBLE_DEVICES=0,1 HF_HUB_OFFLINE=1 PYTORCH_ALLOC_CONF=expandable_segments:True \
+  sh benchmark_full_length.sh run .cache/document-run submissions/full-length-70x
 ```
+
+腳本準備樣本、跑完整評測與單元測試，並將詳細日誌儲存在執行目錄。以 `KV_RULER_DATA` 指定既有 RULER 清單，或用 `sh benchmark_full_length.sh verify .cache/document-run` 驗證已完成的執行。
 
 ## 安裝環境
 
