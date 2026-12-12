@@ -1,0 +1,119 @@
+longbench.zip: sha256=cb45b11a4133c6bc1d6a44b0f8e701335ff1e543195db1103472e575857f7f64 https://huggingface.co/datasets/zai-org/LongBench/resolve/main/data.zip
+Profiles: ['scalar K3V2', 'SVD K672/3 V896/3 mix=1 residual=0 anchors=8', 'KVTC+TurboQuant+ kvtc-k256-v280-b128 (gqa)', 'KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa)', 'KVTC+TurboQuant+ kvtc-k210-v220-b128 (gqa)', 'KVTC+TurboQuant+ kvtc-k232-v248-b128 (global)']
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:29<01:56, 29.13s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:53<01:19, 26.57s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [01:16<00:49, 24.89s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [01:29<00:20, 20.16s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [01:34<00:00, 14.80s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [01:34<00:00, 19.00s/it]
+Some parameters are on the meta device because they were offloaded to the cpu.
+Loaded torch.float16 model in 96.60s
+Decoder layers by device: {'cuda:0': 22, 'meta': 14}
+retrieval/4096/0 scalar K3V2 bytes=114674855 encode=0.838s save=0.199s
+retrieval/4096/0 SVD K672/3 V896/3 mix=1 residual=0 anchors=8 bytes=54625423 encode=0.227s save=0.144s
+retrieval/4096/0 KVTC+TurboQuant+ kvtc-k256-v280-b128 (gqa) bytes=46479099 encode=2.157s save=0.442s
+retrieval/4096/0 KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa) bytes=41683251 encode=0.124s save=0.088s
+retrieval/4096/0 KVTC+TurboQuant+ kvtc-k210-v220-b128 (gqa) bytes=39100479 encode=0.109s save=0.084s
+retrieval/4096/0 KVTC+TurboQuant+ kvtc-k232-v248-b128 (global) bytes=41683251 encode=0.112s save=0.087s
+retrieval/4096/0, 4096 tokens: reference={'f1': 1.0, 'match': True, 'text': '80622', 'tokens': [23, 15, 21, 17, 17]}, prefill=10.395s, generate=14.991s targets=['80622']
+retrieval/4096/1 scalar K3V2 bytes=114674855 encode=0.180s save=0.174s
+retrieval/4096/1 SVD K672/3 V896/3 mix=1 residual=0 anchors=8 bytes=54625423 encode=0.125s save=0.104s
+retrieval/4096/1 KVTC+TurboQuant+ kvtc-k256-v280-b128 (gqa) bytes=46479099 encode=0.092s save=0.094s
+retrieval/4096/1 KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa) bytes=41683251 encode=0.090s save=0.087s
+retrieval/4096/1 KVTC+TurboQuant+ kvtc-k210-v220-b128 (gqa) bytes=39100479 encode=0.088s save=0.103s
+retrieval/4096/1 KVTC+TurboQuant+ kvtc-k232-v248-b128 (global) bytes=41683251 encode=0.090s save=0.105s
+retrieval/4096/1, 4096 tokens: reference={'f1': 1.0, 'match': True, 'text': '11764', 'tokens': [16, 16, 22, 21, 19]}, prefill=9.801s, generate=15.624s targets=['11764']
+retrieval/4096/2 scalar K3V2 bytes=114674855 encode=0.180s save=0.208s
+retrieval/4096/2 SVD K672/3 V896/3 mix=1 residual=0 anchors=8 bytes=54625423 encode=0.125s save=0.109s
+retrieval/4096/2 KVTC+TurboQuant+ kvtc-k256-v280-b128 (gqa) bytes=46479099 encode=0.092s save=0.095s
+retrieval/4096/2 KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa) bytes=41683251 encode=0.090s save=0.108s
+retrieval/4096/2 KVTC+TurboQuant+ kvtc-k210-v220-b128 (gqa) bytes=39100479 encode=0.089s save=0.094s
+retrieval/4096/2 KVTC+TurboQuant+ kvtc-k232-v248-b128 (global) bytes=41683251 encode=0.089s save=0.089s
+retrieval/4096/2, 4096 tokens: reference={'f1': 1.0, 'match': True, 'text': 'QUARTZ-X', 'tokens': [5757, 2992, 57, 30550]}, prefill=9.812s, generate=13.176s targets=['QUARTZ-X']
+retrieval/8193/0 scalar K3V2 bytes=216150247 encode=0.364s save=0.281s
+retrieval/8193/0 SVD K672/3 V896/3 mix=1 residual=0 anchors=8 bytes=102781903 encode=0.266s save=0.158s
+retrieval/8193/0 KVTC+TurboQuant+ kvtc-k256-v280-b128 (gqa) bytes=86449467 encode=0.201s save=0.167s
+retrieval/8193/0 KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa) bytes=76819251 encode=0.196s save=0.164s
+retrieval/8193/0 KVTC+TurboQuant+ kvtc-k210-v220-b128 (gqa) bytes=71630527 encode=0.193s save=0.154s
+retrieval/8193/0 KVTC+TurboQuant+ kvtc-k232-v248-b128 (global) bytes=76819251 encode=0.195s save=0.163s
+retrieval/8193/0, 8193 tokens: reference={'f1': 1.0, 'match': True, 'text': '30831', 'tokens': [18, 15, 23, 18, 16]}, prefill=19.349s, generate=16.060s targets=['30831']
+retrieval/8193/1 scalar K3V2 bytes=216150247 encode=0.366s save=0.290s
+retrieval/8193/1 SVD K672/3 V896/3 mix=1 residual=0 anchors=8 bytes=102781903 encode=0.263s save=0.168s
+retrieval/8193/1 KVTC+TurboQuant+ kvtc-k256-v280-b128 (gqa) bytes=86449467 encode=0.201s save=0.141s
+retrieval/8193/1 KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa) bytes=76819251 encode=0.199s save=0.128s
+retrieval/8193/1 KVTC+TurboQuant+ kvtc-k210-v220-b128 (gqa) bytes=71630527 encode=0.192s save=0.121s
+retrieval/8193/1 KVTC+TurboQuant+ kvtc-k232-v248-b128 (global) bytes=76819251 encode=0.197s save=0.132s
+retrieval/8193/1, 8193 tokens: reference={'f1': 1.0, 'match': True, 'text': '74438', 'tokens': [22, 19, 19, 18, 23]}, prefill=18.431s, generate=17.067s targets=['74438']
+retrieval/8193/2 scalar K3V2 bytes=216150247 encode=0.367s save=0.277s
+retrieval/8193/2 SVD K672/3 V896/3 mix=1 residual=0 anchors=8 bytes=102781903 encode=0.262s save=0.158s
+retrieval/8193/2 KVTC+TurboQuant+ kvtc-k256-v280-b128 (gqa) bytes=86449467 encode=0.202s save=0.142s
+retrieval/8193/2 KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa) bytes=76819251 encode=0.198s save=0.128s
+retrieval/8193/2 KVTC+TurboQuant+ kvtc-k210-v220-b128 (gqa) bytes=71630527 encode=0.193s save=0.122s
+retrieval/8193/2 KVTC+TurboQuant+ kvtc-k232-v248-b128 (global) bytes=76819251 encode=0.198s save=0.160s
+retrieval/8193/2, 8193 tokens: reference={'f1': 0.0, 'match': False, 'text': 'QUARTZ-X', 'tokens': [5757, 2992, 57, 30550]}, prefill=19.382s, generate=14.085s targets=['ORCHID-X']
+retrieval/16384/0 scalar K3V2 bytes=419024487 encode=0.731s save=0.504s
+retrieval/16384/0 SVD K672/3 V896/3 mix=1 residual=0 anchors=8 bytes=199058639 encode=0.501s save=0.264s
+retrieval/16384/0 KVTC+TurboQuant+ kvtc-k256-v280-b128 (gqa) bytes=166360891 encode=0.394s save=0.352s
+retrieval/16384/0 KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa) bytes=147065203 encode=0.379s save=0.438s
+retrieval/16384/0 KVTC+TurboQuant+ kvtc-k210-v220-b128 (gqa) bytes=136667199 encode=0.367s save=0.223s
+retrieval/16384/0 KVTC+TurboQuant+ kvtc-k232-v248-b128 (global) bytes=147065203 encode=0.375s save=0.207s
+retrieval/16384/0, 16384 tokens: reference={'f1': 1.0, 'match': True, 'text': '83557', 'tokens': [23, 18, 20, 20, 22]}, prefill=40.217s, generate=18.792s targets=['83557']
+retrieval/16384/1 scalar K3V2 bytes=419024487 encode=0.725s save=0.482s
+retrieval/16384/1 SVD K672/3 V896/3 mix=1 residual=0 anchors=8 bytes=199058639 encode=0.502s save=0.260s
+retrieval/16384/1 KVTC+TurboQuant+ kvtc-k256-v280-b128 (gqa) bytes=166360891 encode=0.388s save=0.225s
+retrieval/16384/1 KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa) bytes=147065203 encode=0.380s save=0.351s
+retrieval/16384/1 KVTC+TurboQuant+ kvtc-k210-v220-b128 (gqa) bytes=136667199 encode=0.367s save=0.193s
+retrieval/16384/1 KVTC+TurboQuant+ kvtc-k232-v248-b128 (global) bytes=147065203 encode=0.377s save=0.202s
+retrieval/16384/1, 16384 tokens: reference={'f1': 1.0, 'match': True, 'text': '60715', 'tokens': [21, 15, 22, 16, 20]}, prefill=40.325s, generate=18.217s targets=['60715']
+retrieval/16384/2 scalar K3V2 bytes=419024487 encode=0.728s save=0.482s
+retrieval/16384/2 SVD K672/3 V896/3 mix=1 residual=0 anchors=8 bytes=199058639 encode=0.505s save=0.262s
+retrieval/16384/2 KVTC+TurboQuant+ kvtc-k256-v280-b128 (gqa) bytes=166360891 encode=0.390s save=0.262s
+retrieval/16384/2 KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa) bytes=147065203 encode=0.384s save=0.230s
+retrieval/16384/2 KVTC+TurboQuant+ kvtc-k210-v220-b128 (gqa) bytes=136667199 encode=0.368s save=0.220s
+retrieval/16384/2 KVTC+TurboQuant+ kvtc-k232-v248-b128 (global) bytes=147065203 encode=0.377s save=0.236s
+retrieval/16384/2, 16384 tokens: reference={'f1': 0.0, 'match': False, 'text': 'ORCHID-X', 'tokens': [868, 2149, 915, 30550]}, prefill=39.457s, generate=15.047s targets=['QUARTZ-X']
+2wikimqa/11 scalar K3V2 bytes=154921127 encode=0.258s save=0.217s
+2wikimqa/11 SVD K672/3 V896/3 mix=1 residual=0 anchors=8 bytes=73788367 encode=0.187s save=0.127s
+2wikimqa/11 KVTC+TurboQuant+ kvtc-k256-v280-b128 (gqa) bytes=62363451 encode=0.140s save=0.115s
+2wikimqa/11 KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa) bytes=55652083 encode=0.139s save=0.104s
+2wikimqa/11 KVTC+TurboQuant+ kvtc-k210-v220-b128 (gqa) bytes=52037119 encode=0.137s save=0.099s
+2wikimqa/11 KVTC+TurboQuant+ kvtc-k232-v248-b128 (global) bytes=55652083 encode=0.137s save=0.104s
+2wikimqa/11, 5719 tokens: reference={'f1': 0.375, 'match': True, 'text': 'The paternal grandmother of Marie of Brabant, Queen of France, is Marie of Hohenstaufen.', 'tokens': [785, 92267, 38184, 315, 32016, 315, 3240, 79283, 11, 16259, 315, 9625, 11, 374, 32016, 315, 472, 26440, 20491, 28421, 13]}, prefill=13.242s, generate=57.949s targets=['Marie of Hohenstaufen']
+2wikimqa/3 scalar K3V2 bytes=300159117 encode=0.495s save=0.376s
+2wikimqa/3 SVD K672/3 V896/3 mix=1 residual=0 anchors=8 bytes=142794137 encode=0.364s save=0.224s
+2wikimqa/3 KVTC+TurboQuant+ kvtc-k256-v280-b128 (gqa) bytes=119623411 encode=0.276s save=0.202s
+2wikimqa/3 KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa) bytes=105987479 encode=0.271s save=0.174s
+2wikimqa/3 KVTC+TurboQuant+ kvtc-k210-v220-b128 (gqa) bytes=98639969 encode=0.266s save=0.165s
+2wikimqa/3 KVTC+TurboQuant+ kvtc-k232-v248-b128 (global) bytes=105987479 encode=0.271s save=0.200s
+2wikimqa/3, 11588 tokens: reference={'f1': 0.09523809523809523, 'match': True, 'text': 'No, "Beauty and the Bad Man" is directed by William Worthington (American), while "Wild Child" is directed by Nick Moore (British).', 'tokens': [2753, 11, 330, 93809, 323, 279, 11461, 2363, 1, 374, 15540, 553, 12375, 35536, 1596, 777, 320, 28418, 701, 1393, 330, 40603, 9391, 1, 374, 15540, 553, 14991, 20219, 320, 51861, 568]}, prefill=26.240s, generate=94.918s targets=['no']
+hotpotqa/4 scalar K3V2 bytes=387699597 encode=0.671s save=0.537s
+hotpotqa/4 SVD K672/3 V896/3 mix=1 residual=0 anchors=8 bytes=184183193 encode=0.463s save=0.363s
+hotpotqa/4 KVTC+TurboQuant+ kvtc-k256-v280-b128 (gqa) bytes=154025011 encode=0.357s save=0.286s
+hotpotqa/4 KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa) bytes=136220823 encode=0.349s save=0.339s
+hotpotqa/4 KVTC+TurboQuant+ kvtc-k210-v220-b128 (gqa) bytes=126626785 encode=0.342s save=0.238s
+hotpotqa/4 KVTC+TurboQuant+ kvtc-k232-v248-b128 (global) bytes=136220823 encode=0.343s save=0.211s
+hotpotqa/4, 15120 tokens: reference={'f1': 0.375, 'match': False, 'text': 'Atom Egoyan\'s biggest commercial success was on film with the erotic thriller "Chloe" (2009).', 'tokens': [35836, 38075, 2253, 276, 594, 8538, 8353, 2393, 572, 389, 4531, 448, 279, 33316, 53361, 330, 1143, 34498, 1, 320, 17, 15, 15, 24, 568]}, prefill=36.506s, generate=81.603s targets=['erotic thriller film']
+triviaqa/0 scalar K3V2 bytes=153852365 encode=0.252s save=0.229s
+triviaqa/0 SVD K672/3 V896/3 mix=1 residual=0 anchors=8 bytes=73375705 encode=0.175s save=0.136s
+triviaqa/0 KVTC+TurboQuant+ kvtc-k256-v280-b128 (gqa) bytes=61992819 encode=0.131s save=0.122s
+triviaqa/0 KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa) bytes=55327831 encode=0.130s save=0.114s
+triviaqa/0 KVTC+TurboQuant+ kvtc-k210-v220-b128 (gqa) bytes=51737633 encode=0.127s save=0.118s
+triviaqa/0 KVTC+TurboQuant+ kvtc-k232-v248-b128 (global) bytes=55327831 encode=0.128s save=0.123s
+triviaqa/0, 5680 tokens: reference={'f1': 1.0, 'match': True, 'text': 'United States of America', 'tokens': [22372, 4180, 315, 5159]}, prefill=13.165s, generate=13.584s targets=['The United States of America', 'United States Of Amerca', 'Us of a', 'U.–S.–A.', 'Americaland', 'United States (U.S.A.)', 'Amurika', 'Unite states of america', 'United States of America (redirect)', 'The U S A', 'Unietd States', 'EE UU', 'The U.S.A.', 'U.-S.-A.', 'Usa', 'United Staets of America', 'Unites States', "États-Unis d'Amérique", 'Verenigde State', 'U.–S.', 'The United States of America.', 'The U-S-A', 'EEUU', 'U. S. A.', 'Nagkaisang mga Estado', 'The U. S. of America', 'The USA', 'America (United States)', 'The U. S. A.', 'U S of America', 'UNITED STATES', 'Estados Unidos', 'The U–S', 'American United States', 'US and A', 'Unitd states', 'The US of A', 'EE.UU.', 'U-S', 'The U-S', 'Etymology of the United States', 'U.S.A.)', 'EE. UU.', 'United states of america', 'US of america', 'Verenigde State van Amerika', 'Nited States', 'United-States', 'Unite States', 'Estados Unidos de América', 'UnitedStates', 'Estaos Unios', 'US of America', 'The Usa', 'United states of America', 'Untied States of America', 'The U S of America', 'THE AMERICAN UNITED STATES', 'The United-States', 'U S A', 'AmericA', 'Estados Unidos de America', 'United states', 'The U.S. of America', 'Amerka', 'United–States', 'U.s.a.', 'United States of America', 'United State of America', 'United States (US)', 'The U.S. of A', 'America', 'Amercia', "Stati Uniti d'America", 'Los Estados Unidos de America', 'United Stated', 'U.S.', 'United States (of America)', 'United States', 'States of America', 'America-class', 'Los Estados Unidos', 'U,S,', 'United States (country)', 'Federal United States', 'ISO 3166-1:US', 'Untied States', 'The U.–S.–A.', 'VS America', 'Amurica', "Etats-Unis d'Amerique", 'US', 'U.S. OF A', 'USofA', 'Etats-Unis', 'U.S. of A', 'United States of America (U.S.A.)', 'Amarica', 'The United States', 'U-S-A', 'United States/Introduction', 'The Us', 'Unitesd states', 'The U S of A', 'America class', 'America magazine', 'الولايات المتحدة الأمريكية', 'The U. S. of A', 'U S', '(USA)', 'The United–States', 'United States (U.S.)', 'U.-S.', 'United States of America (USA)', "'merica", 'The US', 'United States of America.', 'UNited States', 'The U.S.', 'AMERICA', 'United States of America/OldPage', 'United+States', 'The U S', 'United Sates', 'THE UNITED STATES OF AMERICA', 'U–S–A', 'United States Of America', 'U.S. of America', 'U–S', 'Los Estados Unidos de América', 'The U.-S.', 'United sates', 'The United States Of America', 'America (country)', 'United States of American', 'United state of america', 'The U.–S.', 'Amurka', 'U. S. of A', 'The U. S.', 'United States America', 'US of A', 'États-Unis', 'USoA', 'USA', 'Estaos Uníos', 'America, United States of', 'U. S. of America', 'U.S.American', '(US)', 'The U–S–A', 'U. S.', 'U.S. America', 'U.S. A', 'Yankee land', 'America (US)', 'U.S', 'America (United States of)', 'US (country)', 'UNITED STATES OF AMERICA', 'U.S.A', 'Estados unidos', 'Americia', 'The US of america', 'Vereinigte Staaten', 'US America', 'These United States of America', 'VS Amerika', 'Name of the United States', 'The united states of america', 'Estatos Unitos', 'America (USA)', 'The U.-S.-A.', 'United States of America/Introduction', 'The US of America', 'Americophile', 'V.S. America', 'U.S.A.', 'U S of A', 'V.S. Amerika', 'United+States+of+America', 'The Unites States of America']
+multifieldqa_en/1 scalar K3V2 bytes=296304525 encode=0.511s save=0.364s
+multifieldqa_en/1 SVD K672/3 V896/3 mix=1 residual=0 anchors=8 bytes=140945753 encode=0.368s save=0.198s
+multifieldqa_en/1 KVTC+TurboQuant+ kvtc-k256-v280-b128 (gqa) bytes=118067059 encode=0.285s save=0.176s
+multifieldqa_en/1 KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa) bytes=104615511 encode=0.281s save=0.164s
+multifieldqa_en/1 KVTC+TurboQuant+ kvtc-k210-v220-b128 (gqa) bytes=97367713 encode=0.272s save=0.208s
+multifieldqa_en/1 KVTC+TurboQuant+ kvtc-k232-v248-b128 (global) bytes=104615511 encode=0.278s save=0.239s
+multifieldqa_en/1, 11431 tokens: reference={'f1': 0.4, 'match': False, 'text': 'No, the ISR is neither sufficient nor necessary for transgene reactivation.', 'tokens': [2753, 11, 279, 77913, 374, 13866, 14016, 6329, 5871, 369, 1356, 42371, 312, 23002, 13]}, prefill=27.305s, generate=47.249s targets=['No, it is not necessary.']
+musique/8 scalar K3V2 bytes=402820749 encode=0.705s save=0.504s
+musique/8 SVD K672/3 V896/3 mix=1 residual=0 anchors=8 bytes=191417177 encode=0.508s save=0.267s
+musique/8 KVTC+TurboQuant+ kvtc-k256-v280-b128 (gqa) bytes=160012531 encode=0.395s save=0.263s
+musique/8 KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa) bytes=141489815 encode=0.391s save=0.303s
+musique/8 KVTC+TurboQuant+ kvtc-k210-v220-b128 (gqa) bytes=131508193 encode=0.378s save=0.233s
+musique/8 KVTC+TurboQuant+ kvtc-k232-v248-b128 (global) bytes=141489815 encode=0.386s save=0.246s
+musique/8, 15729 tokens: reference={'f1': 0.0, 'match': False, 'text': 'Larry Alcala was educated at the University of the Philippines, where military instruction started in 1922.', 'tokens': [88495, 1674, 93380, 572, 32042, 518, 279, 3822, 315, 279, 25296, 11, 1380, 6277, 7600, 3855, 304, 220, 16, 24, 17, 17, 13]}, prefill=39.526s, generate=72.234s targets=['1912']
+cuda:0 peak allocated=13.08 GiB, reserved=13.45 GiB

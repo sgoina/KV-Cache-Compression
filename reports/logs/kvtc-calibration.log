@@ -1,0 +1,77 @@
+Using 1376 public-text samples per layer, block width 128, Hadamard=True
+layers=0-3 K budget=[256, 280] bits=(4, 3, 2, 2, 2, 1, 1) bytes/token=254 latent_mse_sum=0.60144
+layers=0-3 K budget=[232, 248] bits=(4, 2, 2, 2, 1, 1, 1) bytes/token=222 latent_mse_sum=0.85747
+layers=0-3 K budget=[256, 220] bits=(4, 3, 2, 2, 2, 1, 1) bytes/token=254 latent_mse_sum=0.60144
+layers=0-3 K budget=[210, 220] bits=(4, 2, 2, 2, 1, 1, 0) bytes/token=204 latent_mse_sum=1.00610
+layers=0-3 V budget=[256, 280] bits=(4, 3, 2, 2, 2, 1, 1, 1) bytes/token=272 latent_mse_sum=0.03944
+layers=0-3 V budget=[232, 248] bits=(4, 3, 2, 2, 1, 1, 1, 0) bytes/token=238 latent_mse_sum=0.05238
+layers=0-3 V budget=[256, 220] bits=(4, 3, 2, 2, 1, 1, 0, 0) bytes/token=220 latent_mse_sum=0.06105
+layers=0-3 V budget=[210, 220] bits=(4, 3, 2, 2, 1, 1, 0, 0) bytes/token=220 latent_mse_sum=0.06105
+layers=4-7 K budget=[256, 280] bits=(4, 3, 2, 2, 2, 1, 1) bytes/token=254 latent_mse_sum=0.61081
+layers=4-7 K budget=[232, 248] bits=(4, 3, 2, 2, 1, 1, 0) bytes/token=220 latent_mse_sum=0.86275
+layers=4-7 K budget=[256, 220] bits=(4, 3, 2, 2, 2, 1, 1) bytes/token=254 latent_mse_sum=0.61081
+layers=4-7 K budget=[210, 220] bits=(4, 2, 2, 2, 1, 1, 0) bytes/token=204 latent_mse_sum=1.01979
+layers=4-7 V budget=[256, 280] bits=(4, 3, 2, 2, 2, 1, 1, 1) bytes/token=272 latent_mse_sum=0.12337
+layers=4-7 V budget=[232, 248] bits=(4, 3, 2, 2, 1, 1, 1, 0) bytes/token=238 latent_mse_sum=0.16756
+layers=4-7 V budget=[256, 220] bits=(4, 3, 2, 2, 1, 1, 0, 0) bytes/token=220 latent_mse_sum=0.19779
+layers=4-7 V budget=[210, 220] bits=(4, 3, 2, 2, 1, 1, 0, 0) bytes/token=220 latent_mse_sum=0.19779
+layers=8-11 K budget=[256, 280] bits=(4, 3, 2, 2, 2, 1, 1) bytes/token=254 latent_mse_sum=0.59109
+layers=8-11 K budget=[232, 248] bits=(4, 2, 2, 2, 1, 1, 1) bytes/token=222 latent_mse_sum=0.84049
+layers=8-11 K budget=[256, 220] bits=(4, 3, 2, 2, 2, 1, 1) bytes/token=254 latent_mse_sum=0.59109
+layers=8-11 K budget=[210, 220] bits=(4, 2, 2, 1, 1, 1, 1) bytes/token=206 latent_mse_sum=0.99122
+layers=8-11 V budget=[256, 280] bits=(4, 3, 2, 2, 2, 1, 1, 1) bytes/token=272 latent_mse_sum=0.30953
+layers=8-11 V budget=[232, 248] bits=(3, 3, 2, 2, 1, 1, 1, 1) bytes/token=240 latent_mse_sum=0.42016
+layers=8-11 V budget=[256, 220] bits=(3, 3, 2, 2, 2, 1, 0, 0) bytes/token=220 latent_mse_sum=0.52314
+layers=8-11 V budget=[210, 220] bits=(3, 3, 2, 2, 2, 1, 0, 0) bytes/token=220 latent_mse_sum=0.52314
+layers=12-15 K budget=[256, 280] bits=(4, 3, 2, 2, 2, 1, 1) bytes/token=254 latent_mse_sum=0.56859
+layers=12-15 K budget=[232, 248] bits=(4, 3, 2, 2, 1, 1, 0) bytes/token=220 latent_mse_sum=0.80399
+layers=12-15 K budget=[256, 220] bits=(4, 3, 2, 2, 2, 1, 1) bytes/token=254 latent_mse_sum=0.56859
+layers=12-15 K budget=[210, 220] bits=(4, 2, 2, 2, 1, 1, 0) bytes/token=204 latent_mse_sum=0.94296
+layers=12-15 V budget=[256, 280] bits=(4, 3, 2, 2, 2, 1, 1, 1) bytes/token=272 latent_mse_sum=0.28165
+layers=12-15 V budget=[232, 248] bits=(4, 2, 2, 2, 1, 1, 1, 1) bytes/token=240 latent_mse_sum=0.38603
+layers=12-15 V budget=[256, 220] bits=(4, 3, 2, 2, 1, 1, 0, 0) bytes/token=220 latent_mse_sum=0.46357
+layers=12-15 V budget=[210, 220] bits=(4, 3, 2, 2, 1, 1, 0, 0) bytes/token=220 latent_mse_sum=0.46357
+layers=16-19 K budget=[256, 280] bits=(4, 3, 2, 2, 2, 1, 1) bytes/token=254 latent_mse_sum=0.54304
+layers=16-19 K budget=[232, 248] bits=(4, 3, 2, 2, 1, 1, 0) bytes/token=220 latent_mse_sum=0.76394
+layers=16-19 K budget=[256, 220] bits=(4, 3, 2, 2, 2, 1, 1) bytes/token=254 latent_mse_sum=0.54304
+layers=16-19 K budget=[210, 220] bits=(4, 2, 2, 2, 1, 1, 0) bytes/token=204 latent_mse_sum=0.89404
+layers=16-19 V budget=[256, 280] bits=(4, 3, 2, 2, 2, 1, 1, 1) bytes/token=272 latent_mse_sum=0.48314
+layers=16-19 V budget=[232, 248] bits=(4, 2, 2, 2, 1, 1, 1, 1) bytes/token=240 latent_mse_sum=0.66139
+layers=16-19 V budget=[256, 220] bits=(4, 3, 2, 2, 1, 1, 0, 0) bytes/token=220 latent_mse_sum=0.80564
+layers=16-19 V budget=[210, 220] bits=(4, 3, 2, 2, 1, 1, 0, 0) bytes/token=220 latent_mse_sum=0.80564
+layers=20-23 K budget=[256, 280] bits=(4, 3, 2, 2, 2, 1, 1) bytes/token=254 latent_mse_sum=0.51151
+layers=20-23 K budget=[232, 248] bits=(4, 3, 2, 1, 1, 1, 1) bytes/token=222 latent_mse_sum=0.71432
+layers=20-23 K budget=[256, 220] bits=(4, 3, 2, 2, 2, 1, 1) bytes/token=254 latent_mse_sum=0.51151
+layers=20-23 K budget=[210, 220] bits=(4, 2, 2, 1, 1, 1, 1) bytes/token=206 latent_mse_sum=0.83398
+layers=20-23 V budget=[256, 280] bits=(4, 3, 2, 2, 2, 1, 1, 1) bytes/token=272 latent_mse_sum=0.78244
+layers=20-23 V budget=[232, 248] bits=(4, 2, 2, 2, 1, 1, 1, 1) bytes/token=240 latent_mse_sum=1.07287
+layers=20-23 V budget=[256, 220] bits=(4, 3, 2, 2, 1, 1, 0, 0) bytes/token=220 latent_mse_sum=1.30983
+layers=20-23 V budget=[210, 220] bits=(4, 3, 2, 2, 1, 1, 0, 0) bytes/token=220 latent_mse_sum=1.30983
+layers=24-27 K budget=[256, 280] bits=(4, 3, 2, 2, 2, 1, 1) bytes/token=254 latent_mse_sum=0.58241
+layers=24-27 K budget=[232, 248] bits=(4, 2, 2, 2, 1, 1, 1) bytes/token=222 latent_mse_sum=0.81602
+layers=24-27 K budget=[256, 220] bits=(4, 3, 2, 2, 2, 1, 1) bytes/token=254 latent_mse_sum=0.58241
+layers=24-27 K budget=[210, 220] bits=(4, 2, 2, 1, 1, 1, 1) bytes/token=206 latent_mse_sum=0.95992
+layers=24-27 V budget=[256, 280] bits=(4, 3, 2, 2, 2, 1, 1, 1) bytes/token=272 latent_mse_sum=1.42545
+layers=24-27 V budget=[232, 248] bits=(3, 3, 2, 2, 1, 1, 1, 1) bytes/token=240 latent_mse_sum=1.93740
+layers=24-27 V budget=[256, 220] bits=(3, 3, 2, 2, 2, 1, 0, 0) bytes/token=220 latent_mse_sum=2.35595
+layers=24-27 V budget=[210, 220] bits=(3, 3, 2, 2, 2, 1, 0, 0) bytes/token=220 latent_mse_sum=2.35595
+layers=28-31 K budget=[256, 280] bits=(4, 3, 2, 2, 2, 1, 1) bytes/token=254 latent_mse_sum=0.58360
+layers=28-31 K budget=[232, 248] bits=(4, 2, 2, 2, 1, 1, 1) bytes/token=222 latent_mse_sum=0.81452
+layers=28-31 K budget=[256, 220] bits=(4, 3, 2, 2, 2, 1, 1) bytes/token=254 latent_mse_sum=0.58360
+layers=28-31 K budget=[210, 220] bits=(4, 2, 2, 1, 1, 1, 1) bytes/token=206 latent_mse_sum=0.96073
+layers=28-31 V budget=[256, 280] bits=(4, 3, 2, 2, 2, 1, 1, 1) bytes/token=272 latent_mse_sum=2.50963
+layers=28-31 V budget=[232, 248] bits=(4, 3, 2, 2, 1, 1, 1, 0) bytes/token=238 latent_mse_sum=3.46303
+layers=28-31 V budget=[256, 220] bits=(4, 3, 2, 2, 1, 1, 0, 0) bytes/token=220 latent_mse_sum=4.12667
+layers=28-31 V budget=[210, 220] bits=(4, 3, 2, 2, 1, 1, 0, 0) bytes/token=220 latent_mse_sum=4.12667
+layers=32-35 K budget=[256, 280] bits=(4, 3, 2, 2, 2, 1, 1) bytes/token=254 latent_mse_sum=0.55185
+layers=32-35 K budget=[232, 248] bits=(4, 2, 2, 2, 1, 1, 1) bytes/token=222 latent_mse_sum=0.77212
+layers=32-35 K budget=[256, 220] bits=(4, 3, 2, 2, 2, 1, 1) bytes/token=254 latent_mse_sum=0.55185
+layers=32-35 K budget=[210, 220] bits=(4, 2, 2, 1, 1, 1, 1) bytes/token=206 latent_mse_sum=0.91096
+layers=32-35 V budget=[256, 280] bits=(4, 3, 2, 2, 2, 1, 1, 1) bytes/token=272 latent_mse_sum=4.13345
+layers=32-35 V budget=[232, 248] bits=(4, 3, 2, 2, 1, 1, 1, 0) bytes/token=238 latent_mse_sum=5.70130
+layers=32-35 V budget=[256, 220] bits=(4, 3, 2, 2, 1, 1, 0, 0) bytes/token=220 latent_mse_sum=6.80305
+layers=32-35 V budget=[210, 220] bits=(4, 3, 2, 2, 1, 1, 0, 0) bytes/token=220 latent_mse_sum=6.80305
+.cache/kvtc-assets/kvtc-k256-v280-b128.pt: 71012817 bytes
+.cache/kvtc-assets/kvtc-k232-v248-b128.pt: 67339089 bytes
+.cache/kvtc-assets/kvtc-k256-v220-b128.pt: 61566353 bytes
+.cache/kvtc-assets/kvtc-k210-v220-b128.pt: 59467089 bytes

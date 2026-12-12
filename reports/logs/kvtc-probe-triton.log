@@ -1,0 +1,21 @@
+Tesla T4 torch=2.11.0+cu128 same Qwen3-8B KV/queries per profile.
+Real cache, one warmup then median of two runs per phase; torch.save size in bytes.
+ 4096 #503                        11.0527x bytes=54645303 encode=0.1283s decode=0.1073s codec=0.2355s K=1.364% V=11.339% attn_KL=0.04001 out_NMSE=0.250%
+ 4096 k256-v280-b128              12.9902x bytes=46494939 encode=0.1120s decode=0.0864s codec=0.1984s K=1.203% V=12.419% attn_KL=0.01593 out_NMSE=0.238%
+ 4096 k232-v248-b128              14.4844x bytes=41698755 encode=0.0917s decode=0.0855s codec=0.1772s K=1.400% V=14.407% attn_KL=0.01855 out_NMSE=0.256%
+ 4096 k256-v220-b128              14.1469x bytes=42693411 encode=0.0897s decode=0.0839s codec=0.1736s K=1.203% V=15.963% attn_KL=0.01593 out_NMSE=0.273%
+ 4096 k210-v220-b128              15.4408x bytes=39115847 encode=0.0895s decode=0.0831s codec=0.1726s K=1.518% V=15.963% attn_KL=0.02010 out_NMSE=0.294%
+ 4096 k232-v248-b128 pooled       14.4844x bytes=41698755 encode=0.0903s decode=0.0856s codec=0.1760s K=1.400% V=14.406% attn_KL=0.01859 out_NMSE=0.254%
+ 4096 k232-v248-b128 deflate      15.2027x bytes=39728515 encode=2.1874s decode=0.4243s codec=2.6117s K=1.400% V=14.407% attn_KL=0.01855 out_NMSE=0.256%
+ 8193 #503                        11.7520x bytes=102800055 encode=0.2605s decode=0.2191s codec=0.4796s K=1.342% V=11.482% attn_KL=0.06346 out_NMSE=0.341%
+ 8193 k256-v280-b128              13.9724x bytes=86463643 encode=0.1995s decode=0.1751s codec=0.3747s K=1.182% V=12.606% attn_KL=0.02024 out_NMSE=0.332%
+ 8193 k232-v248-b128              15.7237x bytes=76833347 encode=0.1979s decode=0.1749s codec=0.3728s K=1.376% V=14.633% attn_KL=0.02357 out_NMSE=0.358%
+ 8193 k256-v220-b128              15.3259x bytes=78827747 encode=0.1959s decode=0.1718s codec=0.3677s K=1.182% V=16.215% attn_KL=0.02024 out_NMSE=0.389%
+ 8193 k210-v220-b128              16.8624x bytes=71644999 encode=0.1921s decode=0.1698s codec=0.3618s K=1.492% V=16.215% attn_KL=0.02563 out_NMSE=0.415%
+ 8193 k232-v248-b128 pooled       15.7237x bytes=76833347 encode=0.1975s decode=0.1772s codec=0.3746s K=1.376% V=14.633% attn_KL=0.02369 out_NMSE=0.354%
+16384 #503                        12.1355x bytes=199078519 encode=0.4958s decode=0.4461s codec=0.9419s K=1.306% V=11.561% attn_KL=0.10205 out_NMSE=0.835%
+16384 k256-v280-b128              14.5208x bytes=166376731 encode=0.3779s decode=0.3634s codec=0.7413s K=1.148% V=12.709% attn_KL=0.02687 out_NMSE=0.805%
+16384 k232-v248-b128              16.4258x bytes=147080707 encode=0.3797s decode=0.3587s codec=0.7384s K=1.336% V=14.760% attn_KL=0.03171 out_NMSE=0.847%
+16384 k256-v220-b128              15.9917x bytes=151073635 encode=0.3736s decode=0.3527s codec=0.7263s K=1.148% V=16.357% attn_KL=0.02687 out_NMSE=0.885%
+16384 k210-v220-b128              17.6754x bytes=136682631 encode=0.3685s decode=0.3512s codec=0.7197s K=1.448% V=16.357% attn_KL=0.03465 out_NMSE=0.898%
+16384 k232-v248-b128 pooled       16.4258x bytes=147080707 encode=0.3741s decode=0.3626s codec=0.7367s K=1.336% V=14.760% attn_KL=0.03187 out_NMSE=0.847%

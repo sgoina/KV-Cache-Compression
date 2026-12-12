@@ -45,12 +45,16 @@ def collect_samples(args):
     return data
 
 
-@torch.inference_mode()
-def fit_component(samples, component, head_group, rank, device):
-    features = torch.cat([
+def join_samples(samples, component, head_group, device):
+    return torch.cat([
         layer[component].to(device).unflatten(0, (-1, head_group)).transpose(1, 2).flatten(-2)
         for layer in samples
     ], dim=-1).float()
+
+
+@torch.inference_mode()
+def fit_component(samples, component, head_group, rank, device):
+    features = join_samples(samples, component, head_group, device)
     features.sub_(features.mean(dim=-2, keepdim=True))
     cov = (features.mT @ features).div_(features.size(-2))
     del features

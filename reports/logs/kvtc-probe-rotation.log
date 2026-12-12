@@ -1,0 +1,7 @@
+Tesla T4 torch=2.11.0+cu128 same Qwen3-8B KV/queries per profile.
+Real cache, one warmup then median of two runs per phase; torch.save size in bytes.
+ 8193 #503                        11.7520x bytes=102800055 encode=0.2607s decode=0.2202s codec=0.4809s K=1.342% V=11.482% attn_KL=0.06346 out_NMSE=0.341%
+ 8193 k232-v248-b128              15.7237x bytes=76833347 encode=0.1967s decode=0.1754s codec=0.3721s K=1.376% V=14.633% attn_KL=0.02357 out_NMSE=0.358%
+ 8193 k232-v248-b64               15.1999x bytes=79481179 encode=0.1946s decode=0.1740s codec=0.3685s K=1.392% V=14.712% attn_KL=0.02412 out_NMSE=0.393%
+ 8193 k232-v248-b128-identity     15.7303x bytes=76801215 encode=0.1988s decode=0.1746s codec=0.3735s K=1.941% V=14.812% attn_KL=0.07784 out_NMSE=0.480%
+ 8193 k232-v248-b64 pooled        15.1999x bytes=79481179 encode=0.1942s decode=0.1768s codec=0.3710s K=1.392% V=14.712% attn_KL=0.02417 out_NMSE=0.390%

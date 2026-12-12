@@ -1,0 +1,106 @@
+import io
+from pathlib import Path
+import tempfile
+from types import SimpleNamespace
+import unittest
+
+import torch
+
+from calibrate_kvtc import choose_bits
+from compress import KVCompressor, _LEVELS, _decode_turbo_latents, _encode_turbo_latents, _pack_basis
+
+
+class KVTCCodecTests(unittest.TestCase):
+    def test_rate_distortion_dp_counts_the_scale_and_can_drop_a_block(self):
+        errors = [(12, 6, 3, 1, 0.4), (8, 2, 1.5, 0.9, 0.25), (1, 0.9, 0.8, 0.7, 0.6)]
+        self.assertEqual(choose_bits(errors, 32, 24, 3), (4, 1, 0))
+        self.assertEqual(choose_bits(errors, 32, 23, 3), (3, 1, 0))
+
+    def test_deflate_decodes_to_the_same_centroids(self):
+        data = torch.zeros(1, 30, 256, dtype=torch.float16)
+        levels = torch.arange(-7, 8, 2, dtype=torch.float16)
+        boundaries = (levels[:-1] + levels[1:]).float() / 2
+        compressed = _encode_turbo_latents(data, 128, 3, boundaries, True)
+        plain = _encode_turbo_latents(data, 128, 3, boundaries, False)
+        self.assertEqual(compressed[0].ndim, 1)
+        self.assertLess(compressed[0].nbytes, plain[0].nbytes)
+        torch.testing.assert_close(_decode_turbo_latents(compressed, 128, 3, levels),
+                                   _decode_turbo_latents(plain, 128, 3, levels), rtol=0, atol=0)
+
+    @unittest.skipUnless(torch.cuda.is_available(), "CUDA is required for the fused codec")
+    def test_cuda_packing_matches_cpu_for_strided_latent_bands(self):
+        generator = torch.Generator().manual_seed(319)
+        host = torch.randn(2, 7, 384, generator=generator).half()
+        device = host.cuda()
+        for bits, positive in _LEVELS.items():
+            levels = torch.tensor(tuple(-value for value in reversed(positive)) + positive, dtype=torch.float16)
+            boundaries = (levels[:-1] + levels[1:]).float() / 2
+            with self.subTest(bits=bits):
+                cpu = _encode_turbo_latents(host[..., 64:320], 128, bits, boundaries, False)
+                gpu = _encode_turbo_latents(device[..., 64:320], 128, bits, boundaries.cuda(), False)
+                for expected, actual in zip(cpu, gpu, strict=True):
+                    torch.testing.assert_close(actual.cpu(), expected, rtol=0, atol=0)
+                torch.testing.assert_close(_decode_turbo_latents(gpu, 128, bits, levels.cuda()).cpu(),
+                                           _decode_turbo_latents(cpu, 128, bits, levels), rtol=0, atol=0)
+
+    def test_shared_kv_head_reserves_positions_for_its_queries(self):
+        keys = torch.zeros(1, 1, 48, 8)
+        keys[0, 0, 4:8, 0] = 10
+        for index in range(1, 4):
+            keys[0, 0, 7 + index, index] = 1
+        queries = torch.eye(8)[:4].view(1, 4, 1, 8) * (8 ** 0.5)
+        settings = SimpleNamespace(_gqa_anchors=True)
+        _, positions = KVCompressor._attention_metadata(settings, keys, queries, 4, 16, 4)
+        self.assertTrue({8, 9, 10} <= set(positions[0].tolist()))
+        settings._gqa_anchors = False
+        _, pooled = KVCompressor._attention_metadata(settings, keys, queries, 4, 16, 4)
+        self.assertEqual(set(pooled[0].tolist()), {4, 5, 6, 7})
+
+    def test_fresh_decoder_restores_every_position_and_exact_tokens(self):
+        config = SimpleNamespace(head_dim=16, num_hidden_layers=2, num_key_value_heads=2, hidden_size=4, rope_theta=1e6)
+        model = SimpleNamespace(config=config)
+        projection = (torch.ones(1, 64).half(), *_pack_basis(torch.eye(64).unsqueeze(0)))
+        bands = (((32, 4), (32, 2)), ((64, 3),))
+        weight = torch.eye(2, config.hidden_size).half()
+        scorer = [(weight, torch.zeros(2).half()) for _ in range(config.num_hidden_layers)]
+        assets = dict(version=3, layer_group=2, head_group=2, head_dim=16, num_layers=2, num_heads=2,
+                      block_width=32, groups=[(projection, projection)], bit_plans=[bands], kvzap=scorer)
+        generator = torch.Generator().manual_seed(425)
+        kv = [tuple(torch.randn(1, 2, 309, 16, generator=generator).bfloat16() for _ in range(2)) for _ in range(2)]
+        queries = [torch.randn(1, 8, 16, 16, generator=generator).bfloat16() for _ in kv]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "assets.pt"
+            torch.save(assets, path)
+            encoder = KVCompressor(model, None, assets_path=path, deflate=True)
+            plain = encoder.compress(kv, queries, {})
+            spans = []
+            for layer, (positions, *_) in enumerate(plain[-1][0][-1]):
+                blocks = set(((positions - 4) // 8).flatten().tolist())
+                start = 4 + 8 * next(block for block in range(30) if block not in blocks)
+                spans.append(set(range(start, start + 8)))
+                hidden = torch.zeros((1, 309, config.hidden_size), dtype=torch.bfloat16)
+                hidden[:, start:start + 8] = 15
+                encoder.observe_prefill(layer, hidden[:, :140], None, None, None)
+                encoder.observe_prefill(layer, hidden[:, 140:], None, None, None)
+            stream = io.BytesIO()
+            torch.save(encoder.compress(kv, queries, {}), stream)
+            self.assertFalse(encoder._observed)
+            stream.seek(0)
+            saved = torch.load(stream, weights_only=True)
+            restored = KVCompressor(model, None, assets_path=path).decompress(saved)
+        self.assertEqual(len(restored), len(kv))
+        for layer, (original, actual, (positions, *_)) in enumerate(zip(kv, restored, saved[-1][0][-1], strict=True)):
+            for anchors, baseline in zip(positions, plain[-1][0][-1][layer][0], strict=True):
+                self.assertEqual(set(anchors.tolist()), spans[layer] | set(baseline.tolist()))
+            index = positions.long()[None, ..., None].expand(-1, -1, -1, config.head_dim)
+            for expected, tensor in zip(original, actual, strict=True):
+                self.assertEqual(tensor.shape, expected.shape)
+                self.assertEqual(tensor.dtype, torch.bfloat16)
+                self.assertTrue(torch.isfinite(tensor).all())
+                for span in (slice(0, 4), slice(-32, None)):
+                    self.assertTrue(torch.equal(tensor[..., span, :], expected[..., span, :]))
+                self.assertTrue(torch.equal(tensor.gather(-2, index), expected.gather(-2, index)))
+
+
+if __name__ == "__main__":
+    unittest.main()

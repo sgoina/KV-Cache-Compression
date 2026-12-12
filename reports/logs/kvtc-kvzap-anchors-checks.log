@@ -1,0 +1,36 @@
+test_decode_rejects_a_limit_that_differs_from_the_saved_baseline (test_benchmark.BenchmarkTests.test_decode_rejects_a_limit_that_differs_from_the_saved_baseline) ... ok
+test_first_answer_uses_restored_cache (test_benchmark.BenchmarkTests.test_first_answer_uses_restored_cache) ... ok
+test_hidden_only_observer_receives_prompt_in_order (test_benchmark.BenchmarkTests.test_hidden_only_observer_receives_prompt_in_order) ... ok
+test_match_rules_distinguish_exact_substring_and_partial (test_benchmark.BenchmarkTests.test_match_rules_distinguish_exact_substring_and_partial) ... ok
+test_prefill_observer_gets_full_prompt_copies_with_chunked_prefill (test_benchmark.BenchmarkTests.test_prefill_observer_gets_full_prompt_copies_with_chunked_prefill) ... ok
+test_ragged_masks_keep_repeats_and_the_original_rope_positions (test_benchmark.BenchmarkTests.test_ragged_masks_keep_repeats_and_the_original_rope_positions) ... ok
+test_grouped_attention_matches_full_causal_scores (test_compress.CompressorTests.test_grouped_attention_matches_full_causal_scores) ... ok
+test_two_bit_codes_match_existing_byte_layout (test_compress.CompressorTests.test_two_bit_codes_match_existing_byte_layout) ... ok
+test_cuda_packing_matches_cpu_for_strided_latent_bands (test_kvtc.KVTCCodecTests.test_cuda_packing_matches_cpu_for_strided_latent_bands) ... ok
+test_deflate_decodes_to_the_same_centroids (test_kvtc.KVTCCodecTests.test_deflate_decodes_to_the_same_centroids) ... ok
+test_fresh_decoder_restores_every_position_and_exact_tokens (test_kvtc.KVTCCodecTests.test_fresh_decoder_restores_every_position_and_exact_tokens) ... ok
+test_rate_distortion_dp_counts_the_scale_and_can_drop_a_block (test_kvtc.KVTCCodecTests.test_rate_distortion_dp_counts_the_scale_and_can_drop_a_block) ... ok
+test_shared_kv_head_reserves_positions_for_its_queries (test_kvtc.KVTCCodecTests.test_shared_kv_head_reserves_positions_for_its_queries) ... ok
+test_all_positions_and_exact_anchors_with_residual_svd (test_svd.SVDCodecTests.test_all_positions_and_exact_anchors_with_residual_svd) ... ok
+test_bit_allocation_preserves_rank_and_budget (test_svd.SVDCodecTests.test_bit_allocation_preserves_rank_and_budget) ... ok
+test_block_centers_preserve_constant_and_partial_blocks (test_svd.SVDCodecTests.test_block_centers_preserve_constant_and_partial_blocks) ... ok
+test_generation_cache_uses_restored_tensor_storage (test_svd.SVDCodecTests.test_generation_cache_uses_restored_tensor_storage) ... ok
+test_all_positions_survive_serialization (test_transform.TransformCodecTests.test_all_positions_survive_serialization) ... ok
+test_constant_and_partial_coefficient_groups (test_transform.TransformCodecTests.test_constant_and_partial_coefficient_groups) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 3.678s
+
+OK
+Allowed imports: ['pathlib', 'torch', 'triton', 'zlib']
+compress.py: 40393 bytes sha256=20d65ee5b60430ef8e46b1d56fdc3215b5b17821f6c1dcc17beec3522e51addb
+assets.pt: 69723391 bytes sha256=401f83366c7a37465dc9232b0551ac28cfb9fd382dc5da82320962e97128dcae
+Pinned KVzap assets and unchanged KVTC projections verified.
+encode using Tesla T4 and Qwen3 config only
+4096: 603979776 / 44052055 bytes = 13.7106x, synthetic observer=0.215s encode=2.666s
+8193: 1208107008 / 81556951 bytes = 14.8130x, synthetic observer=0.057s encode=0.269s
+16384: 2415919104 / 156540155 bytes = 15.4332x, synthetic observer=0.109s encode=0.422s
+decode using Tesla T4 and Qwen3 config only
+4096: 36 full-length BF16 layers, 24 exact middle rows per head, decode=1.903s
+8193: 36 full-length BF16 layers, 40 exact middle rows per head, decode=0.200s
+16384: 36 full-length BF16 layers, 72 exact middle rows per head, decode=0.349s

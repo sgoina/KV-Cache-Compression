@@ -7,6 +7,7 @@ import random
 import tempfile
 import time
 from collections import Counter
+from contextlib import ExitStack, contextmanager
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -147,7 +148,9 @@ def make_prompt(tokenizer, length, case):
     )
     filler = tokenizer.encode(records, add_special_tokens=False)
     inserts = [(fraction, tokenizer.encode(note, add_special_tokens=False)) for fraction, note in evidence]
-    filler_length = length + 1 - len(head) - len(tail) - sum(len(note) for _, note in inserts)
+    filler_length = length - len(head) - len(tail) - sum(len(note) for _, note in inserts)
+    if filler_length < 0:
+        raise ValueError(f"A catalogue prompt needs more than {length} tokens")
     body = []
     cursor = 0
     for fraction, note in inserts:
@@ -156,63 +159,90 @@ def make_prompt(tokenizer, length, case):
         body.extend(note)
         cursor = offset
     ids = head + body + filler[cursor:filler_length] + tail
-    assert len(ids) == length + 1
+    assert len(ids) == length
     return ids, answer
 
 
-def prefill(model, input_ids, window, chunk_size):
+def prefill(model, input_ids, window, chunk_size, *, observers=()):
     from transformers.models.qwen3.modeling_qwen3 import apply_rotary_pos_emb
 
     length = input_ids.size(-1)
-    window = min(window, length)
+    window = min(window, length) if window > 0 else length
     chunk_size = chunk_size or length
-    if chunk_size < window:
-        raise ValueError(f"Prefill chunk size must fit all {window} observed queries")
-
-    # Reserve the final chunk for query capture, including when length is not a multiple of chunk_size.
-    final_start = max(0, length - chunk_size)
-    cache = None
-    for start in range(0, final_start, chunk_size):
-        stop = min(start + chunk_size, final_start)
-        cache = model.model(
-            input_ids=input_ids[:, start:stop], past_key_values=cache, use_cache=True,
-        ).past_key_values
-
-    queries = [None] * len(model.model.layers)
-    rotary = []
+    layers = model.model.layers
+    streamed = tuple(observe for observe in observers
+                     if getattr(getattr(observe, "__self__", None), "observes_hidden_only", False))
+    complete = tuple(observe for observe in observers if observe not in streamed)
+    queries = [[] for _ in layers]
+    hidden = [[] for _ in layers] if complete else None
+    rotary_by_device = {}
+    rotary = None
+    query_start = 0
 
     def save_query(index):
         def hook(_module, _args, output):
-            queries[index] = output[:, -window:].transpose(1, 2).contiguous()
+            if query_start >= output.size(1):
+                return
+            if output.device not in rotary_by_device:
+                rotary_by_device[output.device] = tuple(t[:, query_start:].to(output.device) for t in rotary)
+            cos, sin = rotary_by_device[output.device]
+            query = output[:, query_start:].transpose(1, 2)
+            query, _ = apply_rotary_pos_emb(query, query, cos, sin)
+            # Stage full observations on CPU so all 36 layers can be retained on two T4s.
+            queries[index].append(query.cpu() if complete else query)
         return hook
 
     def save_rotary(_module, _args, output):
-        rotary.extend(tensor[:, -window:].contiguous() for tensor in output)
+        nonlocal rotary
+        rotary = output
 
-    hooks = [layer.self_attn.q_norm.register_forward_hook(save_query(index))
-             for index, layer in enumerate(model.model.layers)]
-    hooks.append(model.model.rotary_emb.register_forward_hook(save_rotary))
-    try:
-        cache = model.model(
-            input_ids=input_ids[:, final_start:], past_key_values=cache, use_cache=True,
-        ).past_key_values
-    finally:
-        for hook in hooks:
-            hook.remove()
+    def save_hidden(index):
+        def hook(_module, _args, kwargs):
+            states = kwargs["hidden_states"]
+            if complete:
+                hidden[index].append(states.to(device="cpu", copy=True))
+            for observe in streamed:
+                observe(index, states.to(dtype=torch.bfloat16, copy=True), None, None, None)
+        return hook
+
+    cache = None
+    final_start = max(0, length - chunk_size)
+    with ExitStack() as hooks:
+        hooks.callback(model.model.rotary_emb.register_forward_hook(save_rotary).remove)
+        for index, layer in enumerate(layers):
+            hooks.callback(layer.self_attn.q_norm.register_forward_hook(save_query(index)).remove)
+            if observers:
+                hooks.callback(layer.self_attn.register_forward_pre_hook(save_hidden(index), with_kwargs=True).remove)
+        for start in (*range(0, final_start, chunk_size), final_start):
+            stop = min(start + chunk_size, final_start) if start < final_start else length
+            query_start = 0 if complete else max(0, length - window - start)
+            rotary_by_device.clear()
+            cache = model.model(input_ids=input_ids[:, start:stop], past_key_values=cache, use_cache=True).past_key_values
     kv = [(layer.keys, layer.values) for layer in cache.layers]
-    for index, ((keys, _), query) in enumerate(zip(kv, queries, strict=True)):
-        cos, sin = (tensor.to(keys.device) for tensor in rotary)
-        query = query.to(keys.device)
-        queries[index], _ = apply_rotary_pos_emb(query, query, cos, sin)
-    return kv, queries
+    recent = []
+    for index, ((keys, values), chunks) in enumerate(zip(kv, queries, strict=True)):
+        query = (chunks[0] if len(chunks) == 1 else torch.cat(chunks, dim=-2)).to(keys.device)
+        if complete:
+            states = torch.cat(hidden[index], dim=1).to(device=keys.device, dtype=torch.bfloat16)
+            query = query.to(dtype=torch.bfloat16)
+            for observe in complete:
+                observe(index, states.clone(), query.clone(), keys.to(dtype=torch.bfloat16, copy=True),
+                        values.to(dtype=torch.bfloat16, copy=True))
+        recent.append(query[..., -window:, :].contiguous())
+    return kv, recent
 
 
-def cache_from_pairs(config, kv):
+def cache_from_pairs(config, kv, *, read_only=False):
     from transformers import DynamicCache
     from transformers.cache_utils import DynamicLayer
 
-    cache = DynamicCache(config=config)
-    for layer, (keys, values) in zip(cache.layers, kv, strict=True):
+    class ReadOnlyCache(DynamicCache):
+        def update(self, key_states, value_states, layer_idx, cache_kwargs=None):
+            layer = self.layers[layer_idx]
+            return layer.keys, layer.values
+
+    cache = (ReadOnlyCache if read_only else DynamicCache)(config=config)
+    for layer, (keys, values, *_) in zip(cache.layers, kv, strict=True):
         if type(layer) is DynamicLayer:
             # The full-attention layer can adopt the tensors without concatenating with empty buffers.
             layer.lazy_initialization(keys)
@@ -222,20 +252,89 @@ def cache_from_pairs(config, kv):
     return cache
 
 
-def greedy(model, seed, kv, limit):
-    """Consume a layer list and generate tokens following the cache."""
-    cache = cache_from_pairs(model.config, kv)
-    kv.clear()
+def measure_cache(kv, config, context_length):
+    """Validate the cache contract and report visible and allocated slot fractions."""
+    if len(kv) != config.num_hidden_layers:
+        raise ValueError(f"Expected {config.num_hidden_layers} restored layers, got {len(kv)}")
+    heads = config.num_key_value_heads
+    visible = physical = 0
+    for index, layer in enumerate(kv):
+        if len(layer) not in (2, 3):
+            raise ValueError(f"Layer {index} must return K/V and an optional mask")
+        keys, values, *masks = layer
+        length = keys.size(-2) if keys.ndim == 4 else 0
+        if (keys.shape != (1, heads, length, config.head_dim) or keys.shape != values.shape
+                or keys.dtype != torch.bfloat16 or values.dtype != torch.bfloat16
+                or keys.device != values.device or not 1 <= length <= context_length):
+            raise ValueError(f"Invalid restored K/V at layer {index}")
+        physical += heads * length
+        if masks:
+            mask = masks[0]
+            if mask.shape != keys.shape[:-1] or mask.dtype != torch.bool or mask.device != keys.device:
+                raise ValueError(f"Invalid restored attention mask at layer {index}")
+            visible += int(mask.sum().item())
+        else:
+            visible += heads * length
+    original = config.num_hidden_layers * heads * context_length
+    return visible / original, physical / original
+
+
+def _set_attention_mask(mask):
+    def hook(_module, args, kwargs):
+        kwargs["attention_mask"] = mask
+        return args, kwargs
+    return hook
+
+
+@contextmanager
+def decoding_cache(model, kv, append, *, query_length=1, read_only=False):
+    """Install per-layer attention masks when Qwen's shared causal mask cannot represent the cache."""
+    cache = cache_from_pairs(model.config, kv, read_only=read_only)
+    with ExitStack() as hooks:
+        for layer, (keys, _, *masks) in zip(model.model.layers, kv, strict=True):
+            if not masks and query_length == 1:
+                continue
+            attention = layer.self_attn
+            length = keys.size(-2)
+            # SDPA slices to the live length and its CUDA kernel requires an aligned row stride.
+            stride = (length + append + 7) // 8 * 8
+            heads = model.config.num_attention_heads if masks else 1
+            bias = torch.zeros((1, heads, query_length, stride), dtype=model.dtype, device=keys.device)
+            if masks:
+                visible = masks[0].repeat_interleave(attention.num_key_value_groups, dim=1).unsqueeze(2)
+                bias[..., :length].masked_fill_(~visible, -torch.inf)
+            if query_length > 1:
+                future = torch.ones((query_length, query_length), dtype=torch.bool, device=keys.device).triu_(1)
+                bias[..., length:length + query_length].masked_fill_(future, -torch.inf)
+            handle = attention.register_forward_pre_hook(_set_attention_mask(bias), with_kwargs=True)
+            hooks.callback(handle.remove)
+        yield cache
+
+
+def greedy(model, seed, kv, limit, *, position_start, replay_prompt=True):
+    """Generate from a restored prompt. position_start is the logical position of the first answer token."""
+    def predict(token, cache, position):
+        output = model(input_ids=token, position_ids=torch.full_like(token, position), past_key_values=cache,
+                       attention_mask={"full_attention": None}, use_cache=True, logits_to_keep=1)
+        return output.logits[:, -1:].argmax(dim=-1).to(token.device)
+
+    if replay_prompt:
+        # The restored cache already represents the whole prompt, including any repeated slots.
+        with decoding_cache(model, kv, 0, read_only=True) as cache:
+            seed = predict(seed, cache, position_start - 1)
+        del cache
     eos = model.generation_config.eos_token_id
     stop_ids = {eos} if isinstance(eos, int) else set(eos or [])
     tokens = []
-    for _ in range(limit):
-        output = model(input_ids=seed, past_key_values=cache, use_cache=True, logits_to_keep=1)
-        seed = output.logits[:, -1:].argmax(dim=-1).to(seed.device)
-        token = seed.item()
-        if token in stop_ids:
-            break
-        tokens.append(token)
+    with decoding_cache(model, kv, limit) as cache:
+        kv.clear()
+        for step in range(limit):
+            if step or not replay_prompt:
+                seed = predict(seed, cache, position_start + step - int(replay_prompt))
+            token = seed.item()
+            if token in stop_ids:
+                break
+            tokens.append(token)
     return tokens
 
 
@@ -289,8 +388,8 @@ def load_model(args):
 
 def cast_cache(kv, dtype):
     # Convert a layer at a time to keep only one full cache live.
-    for index, (keys, values) in enumerate(kv):
-        kv[index] = (keys.to(dtype=dtype), values.to(dtype=dtype))
+    for index, (keys, values, *masks) in enumerate(kv):
+        kv[index] = (keys.to(dtype=dtype), values.to(dtype=dtype), *masks)
 
 
 def report_cuda_peaks(devices):
@@ -311,7 +410,7 @@ def model_encoder(args, profiles, directory):
             ids, expected = make_prompt(tokenizer, length, case)
             prompt = torch.tensor([ids], device=device)
             start = time.perf_counter()
-            kv, queries = prefill(model, prompt[:, :-1], encoder.query_window, args.prefill_chunk_size)
+            kv, queries = prefill(model, prompt, encoder.query_window, args.prefill_chunk_size)
             cast_cache(kv, torch.bfloat16)
             queries = [query.to(dtype=torch.bfloat16) for query in queries]
             synchronize(*devices)
@@ -319,9 +418,9 @@ def model_encoder(args, profiles, directory):
             raw_size = sum(tensor.nbytes for layer in kv for tensor in layer)
             results = []
             info = {
-                "input_ids": prompt[:, :-1],
-                "context_length": length,
-                "query_window": encoder.query_window,
+                "input_ids": prompt,
+                "context_length": prompt.size(-1),
+                "query_window": queries[0].size(-2),
             }
             for key_bits, value_bits in profiles:
                 encoder.key_bits, encoder.value_bits = key_bits, value_bits
@@ -344,7 +443,7 @@ def model_encoder(args, profiles, directory):
             del queries
             start = time.perf_counter()
             cast_cache(kv, model.dtype)
-            baseline = greedy(model, prompt[:, -1:], kv, args.max_new_tokens)
+            baseline = greedy(model, prompt[:, -1:], kv, args.max_new_tokens, position_start=length)
             synchronize(*devices)
             baseline_seconds = time.perf_counter() - start
             print(
@@ -398,7 +497,7 @@ def model_decoder(args, profiles, directory):
             path.unlink()
             start = time.perf_counter()
             cast_cache(restored, model.dtype)
-            tokens = greedy(model, seed, restored, args.max_new_tokens)
+            tokens = greedy(model, seed, restored, args.max_new_tokens, position_start=case["length"])
             synchronize(*devices)
             decode_seconds = time.perf_counter() - start
             text = tokenizer.decode(tokens)
@@ -443,7 +542,7 @@ if __name__ == "__main__":
     parser.add_argument("--model-dtype", choices=("auto", "bf16", "fp16"), default="auto")
     parser.add_argument("--prefill-chunk-size", type=int, default=4096, help="Tokens per prefill step (0 for full prompt)")
     parser.add_argument("--cases", type=int, default=2, help="Catalogue questions per context length")
-    parser.add_argument("--max-new-tokens", type=int, default=8)
+    parser.add_argument("--max-new-tokens", type=int, default=8, help="Local limit for catalogue answers (default: 8)")
     args = parser.parse_args()
     if min(args.lengths) < 1 or args.cases < 1 or args.max_new_tokens < 1:
         parser.error("lengths, cases, and max-new-tokens must be positive")

@@ -1,0 +1,45 @@
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:13<00:54, 13.65s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:31<00:47, 15.98s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:49<00:34, 17.20s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:59<00:14, 14.21s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [01:02<00:00, 10.10s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [01:02<00:00, 12.47s/it]
+Some parameters are on the meta device because they were offloaded to the cpu.
+Loaded torch.float16 model in 64.16s
+Decoder layers by device: {'cuda:0': 22, 'meta': 14}
+retrieval/4096/0, 4096 tokens, SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 11.057x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.730s, save+load=0.454s, generate=15.089s, total=26.67s answer='80622'
+retrieval/4096/0, 4096 tokens, KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa): 14.490x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=1.961s, save+load=0.323s, generate=15.568s, total=28.25s answer='80622'
+retrieval/4096/1, 4096 tokens, SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 11.057x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.232s, save+load=0.719s, generate=15.993s, total=26.75s answer='11764'
+retrieval/4096/1, 4096 tokens, KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa): 14.490x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.173s, save+load=0.279s, generate=15.749s, total=26.00s answer='11764'
+retrieval/4096/2, 4096 tokens, SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 11.057x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.232s, save+load=0.371s, generate=13.140s, total=23.55s answer='QUARTZ-X'
+retrieval/4096/2, 4096 tokens, KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa): 14.490x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.172s, save+load=0.313s, generate=13.119s, total=23.42s answer='QUARTZ-X'
+retrieval/8193/0, 8193 tokens, SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 11.754x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.485s, save+load=0.645s, generate=16.833s, total=37.31s answer='30831'
+retrieval/8193/0, 8193 tokens, KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa): 15.727x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.369s, save+load=0.539s, generate=16.833s, total=37.09s answer='30831'
+retrieval/8193/1, 8193 tokens, SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 11.754x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.483s, save+load=0.617s, generate=16.777s, total=36.31s answer='74438'
+retrieval/8193/1, 8193 tokens, KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa): 15.727x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.369s, save+load=0.467s, generate=17.171s, total=36.44s answer='74438'
+retrieval/8193/2, 8193 tokens, SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 11.754x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=0.0000, preserved=0.0000, codec=0.483s, save+load=0.734s, generate=14.231s, total=34.83s answer='ORCHID-X'
+retrieval/8193/2, 8193 tokens, KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa): 15.727x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=0.0000, preserved=0.0000, codec=0.371s, save+load=0.472s, generate=14.913s, total=35.14s answer='ORCHID-X'
+retrieval/16384/0, 16384 tokens, SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 12.137x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.943s, save+load=1.151s, generate=19.228s, total=61.54s answer='83557'
+retrieval/16384/0, 16384 tokens, KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa): 16.428x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.735s, save+load=1.214s, generate=19.347s, total=61.51s answer='83557'
+retrieval/16384/1, 16384 tokens, SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 12.137x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.948s, save+load=1.177s, generate=19.226s, total=61.68s answer='60715'
+retrieval/16384/1, 16384 tokens, KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa): 16.428x, retrieval_f1=1.0000, retrieval_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.736s, save+load=0.992s, generate=19.097s, total=61.15s answer='60715'
+retrieval/16384/2, 16384 tokens, SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 12.137x, retrieval_f1=0.0000, retrieval_hits=0.0000, same=1.0000, preserved=0.0000, codec=0.953s, save+load=1.110s, generate=15.081s, total=56.60s answer='ORCHID-X'
+retrieval/16384/2, 16384 tokens, KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa): 16.428x, retrieval_f1=0.0000, retrieval_hits=0.0000, same=1.0000, preserved=0.0000, codec=0.737s, save+load=0.973s, generate=14.764s, total=55.93s answer='ORCHID-X'
+2wikimqa/11, 5719 tokens, SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 11.429x, qa_f1=0.2500, qa_hits=0.0000, same=0.0000, preserved=0.0000, codec=0.341s, save+load=0.531s, generate=51.656s, total=65.77s answer='The paternal grandmother of Marie of Brabant, Queen of France, is Margaret of Brabant.'
+2wikimqa/11, 5719 tokens, KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa): 15.153x, qa_f1=0.3750, qa_hits=1.0000, same=0.0000, preserved=1.0000, codec=0.259s, save+load=0.366s, generate=54.102s, total=67.97s answer='The paternal grandmother of Marie of Brabant, Queen of France is Marie of Hohenstaufen.'
+2wikimqa/3, 11588 tokens, SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 11.966x, qa_f1=0.0833, qa_hits=1.0000, same=0.0000, preserved=1.0000, codec=0.679s, save+load=0.863s, generate=92.661s, total=120.44s answer='No, Beauty and the Bad Man was directed by William Worthington (American), while Wild Child was directed by Nick Moore (British). Therefore, they do'
+2wikimqa/3, 11588 tokens, KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa): 16.122x, qa_f1=0.0952, qa_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.519s, save+load=0.634s, generate=88.571s, total=115.96s answer='No, "Beauty and the Bad Man" is directed by William Worthington (American), while "Wild Child" is directed by Nick Moore (British).'
+hotpotqa/4, 15120 tokens, SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 12.105x, qa_f1=0.5000, qa_hits=0.0000, same=0.0000, preserved=0.0000, codec=0.872s, save+load=1.308s, generate=5.891s, total=44.58s answer='film'
+hotpotqa/4, 15120 tokens, KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa): 16.367x, qa_f1=0.5000, qa_hits=0.0000, same=0.0000, preserved=0.0000, codec=0.674s, save+load=1.082s, generate=5.901s, total=44.16s answer='film'
+triviaqa/0, 5680 tokens, SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 11.415x, qa_f1=1.0000, qa_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.327s, save+load=0.532s, generate=12.501s, total=26.52s answer='United States of America'
+triviaqa/0, 5680 tokens, KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa): 15.138x, qa_f1=1.0000, qa_hits=1.0000, same=1.0000, preserved=1.0000, codec=0.247s, save+load=0.440s, generate=12.389s, total=26.24s answer='United States of America'
+multifieldqa_en/1, 11431 tokens, SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 11.959x, qa_f1=0.4000, qa_hits=0.0000, same=1.0000, preserved=0.0000, codec=0.677s, save+load=0.939s, generate=46.797s, total=75.72s answer='No, the ISR is neither sufficient nor necessary for transgene reactivation.'
+multifieldqa_en/1, 11431 tokens, KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa): 16.112x, qa_f1=0.4000, qa_hits=0.0000, same=1.0000, preserved=0.0000, codec=0.528s, save+load=0.632s, generate=46.374s, total=74.84s answer='No, the ISR is neither sufficient nor necessary for transgene reactivation.'
+musique/8, 15729 tokens, SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 12.117x, qa_f1=0.0000, qa_hits=0.0000, same=1.0000, preserved=0.0000, codec=0.936s, save+load=1.145s, generate=73.929s, total=115.54s answer='Larry Alcala was educated at the University of the Philippines, where military instruction started in 1922.'
+musique/8, 15729 tokens, KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa): 16.392x, qa_f1=0.0000, qa_hits=0.0000, same=1.0000, preserved=0.0000, codec=0.736s, save+load=1.063s, generate=70.427s, total=111.75s answer='Larry Alcala was educated at the University of the Philippines, where military instruction started in 1922.'
+Uncompressed: QA hits=3/6, QA F1=0.3742, retrieval hits=7/9, NLL=0.0000 over 0
+SVD K672/3 V896/3 mix=1 residual=0 anchors=8: 11.892x, QA F1=0.3722, QA hits=2/6, retrieval=8/9, relative=100.00, preserved=9/10, same=11,  codec=0.614s, save+load=0.846s, total=56.224s, warm=14
+KVTC+TurboQuant+ kvtc-k232-v248-b128 (gqa): 15.980x, QA F1=0.3950, QA hits=3/6, retrieval=8/9, relative=110.00, preserved=10/10, same=12,  codec=0.473s, save+load=0.676s, total=55.543s, warm=14
+cuda:0 peak allocated=12.72 GiB, reserved=13.85 GiB
