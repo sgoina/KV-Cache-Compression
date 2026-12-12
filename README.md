@@ -1,6 +1,6 @@
 # Qwen3-8B KV Cache 壓縮黑客松
 
-`compress.py` 的 `KVCompressor` 以 KVTC 的校準式 PCA 與位寬分配搭配 TurboQuant+，用 KVzap 挑選以 BF16 精確保存的區段。各層保留全部 token 位置並還原 BF16 K/V。上傳時需要同一版的 **`compress.py` 和 `assets.pt`**。K3V2、#247 與 #503 的 codec 可用於本機比較。 [全長 KVzap 候選報告](reports/kvtc-kvzap-anchors.md)
+`compress.py` 的 `KVCompressor` 用 KVzap 與 GQA 注意力挑選保留區段，再用 KVTC 聯合 PCA 和兩種精度的 TurboQuant+ 量化，還原為較短的 BF16 K/V。50× 試驗使用同一版的 **`compress.py` 和 `assets.pt`**。 [50× 試驗報告](reports/kvtc-kvzap-50x.md) · [#783 全長對照](reports/kvtc-kvzap-anchors.md)
 
 ## 競賽規格
 
@@ -83,12 +83,13 @@ HF_HUB_OFFLINE=1 python benchmark.py --model "$KV_LOCAL_DIR/Qwen3-8B" \
 python -m unittest discover -s tests -v
 mkdir -p .cache
 git show a8fbbe7:assets.pt > .cache/svd-503-assets.pt
+git show c09e839:assets.pt > .cache/kvtc-783-assets.pt
 HF_HUB_OFFLINE=1 python evaluate_transform.py --model "$KV_LOCAL_DIR/Qwen3-8B" \
-  --kvtc-assets assets.pt --svd-assets .cache/svd-503-assets.pt \
+  --kvtc-assets .cache/kvtc-783-assets.pt --svd-assets .cache/svd-503-assets.pt \
   --holdout --retrieval 3 --no-continuation --max-new-tokens 32
 ```
 
-用 `calibrate_svd.py` 取得公開文本樣本和聯合 PCA 基底，再以 `calibrate_kvtc.py` 設定每 token 的 Key 和 Value 位元組預算。重複指定 `--kvtc-assets` 可比較多個預算，`--kvtc-ablation global assets.pt` 可測試合併各 query head 的注意力峰值。輸出包含答案字串命中率、LongBench F1、續寫 NLL 和 KL、實際壓縮率及分階段耗時。校準與對照命令見開發報告。[本輪紀錄](reports/2026-12-11.md#kvtc--turboquant-與-gqa-錨點)
+用 `calibrate_svd.py` 取得公開文本樣本和聯合 PCA 基底，再以 `calibrate_kvtc.py` 設定每 token 的 Key 和 Value 位元組預算。重複指定 `--kvtc-assets` 可比較多個預算，`--kvtc-ablation global .cache/kvtc-783-assets.pt` 可測試合併各 query head 的注意力峰值。輸出包含答案字串命中率、LongBench F1、續寫 NLL 和 KL、實際壓縮率及分階段耗時。校準與對照命令見開發報告。[本輪紀錄](reports/2026-12-11.md#kvtc--turboquant-與-gqa-錨點)
 
 可用 `--payload-directory` 保存逐題壓縮檔。重用相同模型、GPU 排列和投影資產後，`--resume-encode` 可繼續前填，`--decode-only` 可從記錄中的資料重跑還原與生成。雙卡可用 `--first-gpu-layers` 指定首卡放置的模型層數。
 
@@ -107,4 +108,4 @@ CUDA_VISIBLE_DEVICES=1,0 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 PYTORCH_ALLOC_CONF=e
 
 本機 greedy 上限依題型設定，可用 `--max-new-tokens` 覆寫並檢查達到上限的題數。輸出同時列出忽略大小寫與頭尾空白的全文相等、子字串命中、F1 和台帳逐欄部分分數。官方字串正規化與部分給分細節尚未公開在這份問答中。歷史 manifest 可以依原本保留最後一個 prompt token 的方式 `--decode-only`，續跑新協定須使用同一套題與生成上限。[設定、對照與逐題結果](reports/2026-12-12.md)
 
-重用相同模型、dtype 和 GPU 配置時，可用 `--reference-manifest` 讀取上一輪保存的未壓縮及短版答案。評測以完整題目的雜湊與生成上限核對每筆基準，重新 prefill 並量測這次的候選。只測所指定的 codec 時可加 `--no-scalar`。
+重用相同模型、dtype 和 GPU 配置時，可加 `--reference-manifest reports/data/qa-reference-2026-12-12.json` 讀取這 30 題的未壓縮及短版答案。評測以完整題目的雜湊與生成上限核對每筆基準，重新 prefill 並量測這次的候選。只測所指定的 codec 時可加 `--no-scalar`。

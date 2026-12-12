@@ -338,6 +338,27 @@ def greedy(model, seed, kv, limit, *, position_start, replay_prompt=True):
     return tokens
 
 
+def grouped_decode_attention(module, query, key, value, attention_mask, dropout=0.0, scaling=None, **kwargs):
+    if query.size(2) != 1:
+        from transformers.integrations.sdpa_attention import sdpa_attention_forward
+
+        return sdpa_attention_forward(module, query, key, value, attention_mask,
+                                      dropout=dropout, scaling=scaling, **kwargs)
+
+    # At one decoding position, the query heads of a KV group are independent rows.
+    batch, query_heads, _, dim = query.shape
+    group_shape = (key.size(1), module.num_key_value_groups)
+    query = query.reshape(batch, *group_shape, dim)
+    if attention_mask is not None:
+        attention_mask = attention_mask[..., :key.size(2)]
+        if attention_mask.size(1) == query_heads:
+            attention_mask = attention_mask.squeeze(2).unflatten(1, group_shape)
+    output = torch.nn.functional.scaled_dot_product_attention(
+        query, key, value, attn_mask=attention_mask, dropout_p=dropout, scale=scaling,
+    )
+    return output.reshape(batch, 1, query_heads, dim), None
+
+
 def load_model(args):
     from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
 
@@ -349,7 +370,9 @@ def load_model(args):
         config = AutoConfig.from_pretrained(args.model, local_files_only=True)
         if gpu_count != 2 or not 0 < first_gpu_layers < config.num_hidden_layers:
             raise ValueError("The layer split requires two visible CUDA devices and a nonempty split")
-        device_map = {"model.embed_tokens": 0, "model.rotary_emb": 0, "model.norm": 0, "lm_head": 0}
+        logits_device = int(getattr(args, "last_gpu_logits", False))
+        device_map = {"model.embed_tokens": 0, "model.rotary_emb": 0, "model.norm": logits_device,
+                      "lm_head": logits_device}
         device_map.update({f"model.layers.{i}": int(i >= first_gpu_layers) for i in range(config.num_hidden_layers)})
         placement = {"device_map": device_map}
     elif gpu_count > 1 or args.gpu_memory:
@@ -386,10 +409,12 @@ def load_model(args):
     return model, tokenizer, devices
 
 
-def cast_cache(kv, dtype):
+def cast_cache(kv, dtype, devices=None):
     # Convert a layer at a time to keep only one full cache live.
     for index, (keys, values, *masks) in enumerate(kv):
-        kv[index] = (keys.to(dtype=dtype), values.to(dtype=dtype), *masks)
+        device = keys.device if devices is None else devices[index]
+        kv[index] = (keys.to(device=device, dtype=dtype), values.to(device=device, dtype=dtype),
+                     *(mask.to(device=device) for mask in masks))
 
 
 def report_cuda_peaks(devices):

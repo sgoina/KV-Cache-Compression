@@ -1,0 +1,43 @@
+test_decode_rejects_a_limit_that_differs_from_the_saved_baseline (test_benchmark.BenchmarkTests.test_decode_rejects_a_limit_that_differs_from_the_saved_baseline) ... ok
+test_first_answer_uses_restored_cache (test_benchmark.BenchmarkTests.test_first_answer_uses_restored_cache) ... ok
+test_hidden_only_observer_receives_prompt_in_order (test_benchmark.BenchmarkTests.test_hidden_only_observer_receives_prompt_in_order) ... ok
+test_match_rules_distinguish_exact_substring_and_partial (test_benchmark.BenchmarkTests.test_match_rules_distinguish_exact_substring_and_partial) ... ok
+test_prefill_observer_gets_full_prompt_copies_with_chunked_prefill (test_benchmark.BenchmarkTests.test_prefill_observer_gets_full_prompt_copies_with_chunked_prefill) ... ok
+test_ragged_masks_keep_repeats_and_the_original_rope_positions (test_benchmark.BenchmarkTests.test_ragged_masks_keep_repeats_and_the_original_rope_positions) ... ok
+test_single_token_grouped_attention_handles_distinct_head_masks (test_benchmark.BenchmarkTests.test_single_token_grouped_attention_handles_distinct_head_masks) ... ok
+test_grouped_attention_matches_full_causal_scores (test_compress.CompressorTests.test_grouped_attention_matches_full_causal_scores) ... ok
+test_two_bit_codes_match_existing_byte_layout (test_compress.CompressorTests.test_two_bit_codes_match_existing_byte_layout) ... ok
+test_cuda_packing_matches_cpu_for_strided_latent_bands (test_kvtc.KVTCCodecTests.test_cuda_packing_matches_cpu_for_strided_latent_bands) ... ok
+test_deflate_decodes_to_the_same_centroids (test_kvtc.KVTCCodecTests.test_deflate_decodes_to_the_same_centroids) ... ok
+test_fresh_decoder_restores_every_position_and_exact_tokens (test_kvtc.KVTCCodecTests.test_fresh_decoder_restores_every_position_and_exact_tokens) ... ok
+test_rate_distortion_dp_counts_the_scale_and_can_drop_a_block (test_kvtc.KVTCCodecTests.test_rate_distortion_dp_counts_the_scale_and_can_drop_a_block) ... ok
+test_shared_kv_head_reserves_positions_for_its_queries (test_kvtc.KVTCCodecTests.test_shared_kv_head_reserves_positions_for_its_queries) ... ok
+test_tiers_prune_slots_and_keep_exact_gqa_anchors (test_kvtc.KVTCCodecTests.test_tiers_prune_slots_and_keep_exact_gqa_anchors) ... ok
+test_all_positions_and_exact_anchors_with_residual_svd (test_svd.SVDCodecTests.test_all_positions_and_exact_anchors_with_residual_svd) ... ok
+test_bit_allocation_preserves_rank_and_budget (test_svd.SVDCodecTests.test_bit_allocation_preserves_rank_and_budget) ... ok
+test_block_centers_preserve_constant_and_partial_blocks (test_svd.SVDCodecTests.test_block_centers_preserve_constant_and_partial_blocks) ... ok
+test_generation_cache_uses_restored_tensor_storage (test_svd.SVDCodecTests.test_generation_cache_uses_restored_tensor_storage) ... ok
+test_all_positions_survive_serialization (test_transform.TransformCodecTests.test_all_positions_survive_serialization) ... ok
+test_constant_and_partial_coefficient_groups (test_transform.TransformCodecTests.test_constant_and_partial_coefficient_groups) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 2.291s
+
+OK
+
+ledger/revision/4096/0: all 36 K/V layer pairs are bitwise identical after tiled center restoration.
+ledger/join/8193/4: all 36 K/V layer pairs are bitwise identical after tiled center restoration.
+ledger/list/16384/2: all 36 K/V layer pairs are bitwise identical after tiled center restoration.
+
+Permitted imports: ['pathlib', 'torch', 'triton', 'zlib']
+compress.py: 51581 bytes sha256=15cff35dee1aa8c5e464ebbcaa191d6c1e40a39bf42f2d5b16a1bd2e50244523
+assets.pt: 46894911 bytes sha256=011dd8166ab03bbe60d8e8862a38ccf58fe1284e46e5d4876c206802137134cf
+Tiered PCA: heads/group=4, block width=64, high precision=10%, target=50x
+encode with Qwen3 config only on Tesla T4
+4096: 12040091 bytes, 50.1641x, compress=3.045s
+8193: 24107803 bytes, 50.1127x, compress=0.453s
+16384: 48281867 bytes, 50.0378x, compress=0.761s
+decode with Qwen3 config only on Tesla T4
+4096: all 36 BF16 layers restore 2528 slots (61.72%), anchors and original positions verified, decompress=2.142s
+8193: all 36 BF16 layers restore 5729 slots (69.93%), anchors and original positions verified, decompress=0.318s
+16384: all 36 BF16 layers restore 12288 slots (75.00%), anchors and original positions verified, decompress=0.549s

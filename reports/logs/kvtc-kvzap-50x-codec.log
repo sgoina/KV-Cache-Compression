@@ -1,0 +1,7 @@
+Tesla T4: each length warmed once, median of 3 interleaved repeats, codec timing excludes observer and serialization.
+4096 #783: kept=4096, compress=0.2170s, decompress=0.1911s, codec=0.4081s
+4096 50x: kept=2528, compress=0.2141s, decompress=0.1432s, codec=0.3573s
+8193 #783: kept=8193, compress=0.4773s, decompress=0.4100s, codec=0.8873s
+8193 50x: kept=5729, compress=0.4559s, decompress=0.3043s, codec=0.7602s
+16384 #783: kept=16384, compress=0.4625s, decompress=0.4346s, codec=0.8971s
+16384 50x: kept=12288, compress=0.4307s, decompress=0.3312s, codec=0.7619s

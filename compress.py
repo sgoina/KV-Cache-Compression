@@ -986,10 +986,17 @@ class KVCompressor(JointPCAKVCompressor):
                             for data, (_, bits) in zip(packed, bands, strict=True)]
             decoded.append((torch.cat(coefficients, dim=-1) @ basis.mT).mul_(scale))
         features = torch.cat(decoded, dim=1)
+        del decoded
         indices = order.unsqueeze(-1).expand(-1, -1, features.size(-1))
-        centers = (positions // _CENTER_BLOCK).unsqueeze(-1).expand_as(indices)
-        means = _unpack_centers(means).squeeze(-2).gather(1, centers)
-        return features.gather(1, indices).add_(means)
+        result = features.gather(1, indices)
+        del features
+        means = _unpack_centers(means).squeeze(-2)
+        # Expand original block centers in tiles to keep the restore working set small.
+        for start in range(0, positions.size(-1), 1024):
+            tile = slice(start, start + 1024)
+            centers = (positions[:, tile] // _CENTER_BLOCK).unsqueeze(-1).expand_as(indices[:, tile])
+            result[:, tile].add_(means.gather(1, centers))
+        return result
 
     @torch.no_grad()
     def decompress(self, compressed):
@@ -1015,4 +1022,5 @@ class KVCompressor(JointPCAKVCompressor):
                 restored.append(tuple(_restore_positions(t.to(device=x.device, dtype=torch.bfloat16),
                                                          x, start, start + suffix, gather)
                                       for t, x in zip(pair, saved, strict=True)))
+            del key, value, key_layer, value_layer, pair, rotated
         return restored

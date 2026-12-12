@@ -7,7 +7,7 @@ import unittest
 import torch
 from transformers import Qwen3Config, Qwen3ForCausalLM
 
-from benchmark import cast_cache, greedy, measure_cache, prefill
+from benchmark import cast_cache, greedy, grouped_decode_attention, measure_cache, prefill
 from evaluate_transform import answer_scores, decode_cases, run_continuation
 
 
@@ -71,6 +71,22 @@ class BenchmarkTests(unittest.TestCase):
             handle.remove()
         self.assertEqual(steps, [(7, 3), (8, 3), (9, 4)])
         self.assertTrue(all(not layer.self_attn._forward_pre_hooks for layer in model.model.layers))
+
+    def test_single_token_grouped_attention_handles_distinct_head_masks(self):
+        rng = torch.Generator().manual_seed(11)
+        module = self.model.model.layers[0].self_attn
+        query = torch.randn(2, 4, 1, 8, generator=rng)
+        keys, values = torch.randn(2, 2, 2, 13, 8, generator=rng)
+        bias = torch.zeros(1, 4, 1, 16)
+        bias[:, 0, :, :4] = -torch.inf
+        bias[:, 2, :, 4:7] = -torch.inf
+        expanded = [tensor.repeat_interleave(2, dim=1) for tensor in (keys, values)]
+        for mask in (None, bias[:, :1], bias):
+            reference = torch.nn.functional.scaled_dot_product_attention(
+                query, *expanded, attn_mask=mask[..., :13] if mask is not None else None,
+            ).transpose(1, 2)
+            actual, _ = grouped_decode_attention(module, query, keys, values, mask)
+            torch.testing.assert_close(actual, reference)
 
     @torch.inference_mode()
     def test_prefill_observer_gets_full_prompt_copies_with_chunked_prefill(self):

@@ -1,0 +1,156 @@
+Loaded torch.float16 model in 25.12s
+Decoder layers by device: {'cuda:0': 16, 'cuda:1': 20}
+Shared prefill timing includes 4 codec observer(s)
+Reusing uncompressed answers from .cache/kvtc-kvzap-anchors.N9XC3P/records.json
+ledger/revision/4096/0 .cache/kvzap-50x/tier4 bytes=12039659 encode=2.490s save=0.068s
+ledger/revision/4096/0 .cache/kvzap-50x/tier4-high bytes=12035511 encode=0.245s save=0.069s
+ledger/revision/4096/0 .cache/kvzap-50x/tier8 bytes=12033095 encode=0.324s save=0.096s
+ledger/revision/4096/0 .cache/kvtc-kvzap-anchors-submission bytes=44051763 encode=0.193s save=0.103s
+ledger/revision/4096/0, 4096 tokens: verified saved reference, prefill=4.553s, limit=16
+ledger/join/4096/1 .cache/kvzap-50x/tier4 bytes=12039659 encode=0.080s save=0.068s
+ledger/join/4096/1 .cache/kvzap-50x/tier4-high bytes=12035511 encode=0.077s save=0.066s
+ledger/join/4096/1 .cache/kvzap-50x/tier8 bytes=12033095 encode=0.079s save=0.071s
+ledger/join/4096/1 .cache/kvtc-kvzap-anchors-submission bytes=44051763 encode=0.073s save=0.110s
+ledger/join/4096/1, 4096 tokens: verified saved reference, prefill=4.002s, limit=24
+ledger/list/4096/2 .cache/kvzap-50x/tier4 bytes=12039659 encode=0.083s save=0.069s
+ledger/list/4096/2 .cache/kvzap-50x/tier4-high bytes=12035511 encode=0.079s save=0.067s
+ledger/list/4096/2 .cache/kvzap-50x/tier8 bytes=12033095 encode=0.079s save=0.069s
+ledger/list/4096/2 .cache/kvtc-kvzap-anchors-submission bytes=44051763 encode=0.073s save=0.099s
+ledger/list/4096/2, 4096 tokens: verified saved reference, prefill=3.889s, limit=80
+ledger/revision/4096/3 .cache/kvzap-50x/tier4 bytes=12039659 encode=0.081s save=0.069s
+ledger/revision/4096/3 .cache/kvzap-50x/tier4-high bytes=12035511 encode=0.078s save=0.066s
+ledger/revision/4096/3 .cache/kvzap-50x/tier8 bytes=12033095 encode=0.079s save=0.071s
+ledger/revision/4096/3 .cache/kvtc-kvzap-anchors-submission bytes=44051763 encode=0.074s save=0.101s
+ledger/revision/4096/3, 4096 tokens: verified saved reference, prefill=3.905s, limit=16
+ledger/join/4096/4 .cache/kvzap-50x/tier4 bytes=12039659 encode=0.079s save=0.069s
+ledger/join/4096/4 .cache/kvzap-50x/tier4-high bytes=12035511 encode=0.079s save=0.068s
+ledger/join/4096/4 .cache/kvzap-50x/tier8 bytes=12033095 encode=0.079s save=0.067s
+ledger/join/4096/4 .cache/kvtc-kvzap-anchors-submission bytes=44051763 encode=0.077s save=0.098s
+ledger/join/4096/4, 4096 tokens: verified saved reference, prefill=3.923s, limit=24
+ledger/list/4096/5 .cache/kvzap-50x/tier4 bytes=12039659 encode=0.078s save=0.065s
+ledger/list/4096/5 .cache/kvzap-50x/tier4-high bytes=12035511 encode=0.075s save=0.065s
+ledger/list/4096/5 .cache/kvzap-50x/tier8 bytes=12033095 encode=0.078s save=0.072s
+ledger/list/4096/5 .cache/kvtc-kvzap-anchors-submission bytes=44051763 encode=0.074s save=0.101s
+ledger/list/4096/5, 4096 tokens: verified saved reference, prefill=3.907s, limit=80
+ledger/revision/8193/0 .cache/kvzap-50x/tier4 bytes=24107371 encode=0.191s save=0.092s
+ledger/revision/8193/0 .cache/kvzap-50x/tier4-high bytes=24128375 encode=0.145s save=0.086s
+ledger/revision/8193/0 .cache/kvzap-50x/tier8 bytes=24121159 encode=0.143s save=0.091s
+ledger/revision/8193/0 .cache/kvtc-kvzap-anchors-submission bytes=81556595 encode=0.133s save=0.176s
+ledger/revision/8193/0, 8193 tokens: verified saved reference, prefill=8.249s, limit=16
+ledger/join/8193/1 .cache/kvzap-50x/tier4 bytes=24107371 encode=0.145s save=0.086s
+ledger/join/8193/1 .cache/kvzap-50x/tier4-high bytes=24128375 encode=0.145s save=0.087s
+ledger/join/8193/1 .cache/kvzap-50x/tier8 bytes=24121159 encode=0.143s save=0.094s
+ledger/join/8193/1 .cache/kvtc-kvzap-anchors-submission bytes=81556595 encode=0.132s save=0.148s
+ledger/join/8193/1, 8193 tokens: verified saved reference, prefill=8.297s, limit=24
+ledger/list/8193/2 .cache/kvzap-50x/tier4 bytes=24107371 encode=0.146s save=0.083s
+ledger/list/8193/2 .cache/kvzap-50x/tier4-high bytes=24128375 encode=0.146s save=0.084s
+ledger/list/8193/2 .cache/kvzap-50x/tier8 bytes=24121159 encode=0.144s save=0.087s
+ledger/list/8193/2 .cache/kvtc-kvzap-anchors-submission bytes=81556595 encode=0.133s save=0.149s
+ledger/list/8193/2, 8193 tokens: verified saved reference, prefill=8.301s, limit=80
+ledger/revision/8193/3 .cache/kvzap-50x/tier4 bytes=24107371 encode=0.148s save=0.101s
+ledger/revision/8193/3 .cache/kvzap-50x/tier4-high bytes=24128375 encode=0.144s save=0.089s
+ledger/revision/8193/3 .cache/kvzap-50x/tier8 bytes=24121159 encode=0.143s save=0.094s
+ledger/revision/8193/3 .cache/kvtc-kvzap-anchors-submission bytes=81556595 encode=0.134s save=0.150s
+ledger/revision/8193/3, 8193 tokens: verified saved reference, prefill=8.355s, limit=16
+ledger/join/8193/4 .cache/kvzap-50x/tier4 bytes=24107803 encode=0.149s save=0.088s
+ledger/join/8193/4 .cache/kvzap-50x/tier4-high bytes=24128805 encode=0.144s save=0.088s
+ledger/join/8193/4 .cache/kvzap-50x/tier8 bytes=24121629 encode=0.144s save=0.092s
+ledger/join/8193/4 .cache/kvtc-kvzap-anchors-submission bytes=81556951 encode=0.134s save=0.151s
+ledger/join/8193/4, 8193 tokens: verified saved reference, prefill=8.391s, limit=24
+ledger/list/8193/5 .cache/kvzap-50x/tier4 bytes=24107803 encode=0.146s save=0.087s
+ledger/list/8193/5 .cache/kvzap-50x/tier4-high bytes=24128805 encode=0.145s save=0.086s
+ledger/list/8193/5 .cache/kvzap-50x/tier8 bytes=24121629 encode=0.143s save=0.091s
+ledger/list/8193/5 .cache/kvtc-kvzap-anchors-submission bytes=81556951 encode=0.130s save=0.146s
+ledger/list/8193/5, 8193 tokens: verified saved reference, prefill=8.425s, limit=80
+ledger/revision/16384/0 .cache/kvzap-50x/tier4 bytes=48281435 encode=0.280s save=0.121s
+ledger/revision/16384/0 .cache/kvzap-50x/tier4-high bytes=48270373 encode=0.276s save=0.123s
+ledger/revision/16384/0 .cache/kvzap-50x/tier8 bytes=48276509 encode=0.279s save=0.122s
+ledger/revision/16384/0 .cache/kvtc-kvzap-anchors-submission bytes=156539863 encode=0.236s save=0.337s
+ledger/revision/16384/0, 16384 tokens: verified saved reference, prefill=20.713s, limit=16
+ledger/join/16384/1 .cache/kvzap-50x/tier4 bytes=48281435 encode=0.283s save=0.118s
+ledger/join/16384/1 .cache/kvzap-50x/tier4-high bytes=48270373 encode=0.276s save=0.119s
+ledger/join/16384/1 .cache/kvzap-50x/tier8 bytes=48276509 encode=0.278s save=0.120s
+ledger/join/16384/1 .cache/kvtc-kvzap-anchors-submission bytes=156539863 encode=0.240s save=0.223s
+ledger/join/16384/1, 16384 tokens: verified saved reference, prefill=20.944s, limit=24
+ledger/list/16384/2 .cache/kvzap-50x/tier4 bytes=48281435 encode=0.285s save=0.122s
+ledger/list/16384/2 .cache/kvzap-50x/tier4-high bytes=48270373 encode=0.281s save=0.117s
+ledger/list/16384/2 .cache/kvzap-50x/tier8 bytes=48276509 encode=0.277s save=0.119s
+ledger/list/16384/2 .cache/kvtc-kvzap-anchors-submission bytes=156539863 encode=0.238s save=0.218s
+ledger/list/16384/2, 16384 tokens: verified saved reference, prefill=21.054s, limit=80
+ledger/revision/16384/3 .cache/kvzap-50x/tier4 bytes=48281435 encode=0.282s save=0.116s
+ledger/revision/16384/3 .cache/kvzap-50x/tier4-high bytes=48270373 encode=0.277s save=0.117s
+ledger/revision/16384/3 .cache/kvzap-50x/tier8 bytes=48276509 encode=0.277s save=0.127s
+ledger/revision/16384/3 .cache/kvtc-kvzap-anchors-submission bytes=156539863 encode=0.241s save=0.232s
+ledger/revision/16384/3, 16384 tokens: verified saved reference, prefill=21.114s, limit=16
+ledger/join/16384/4 .cache/kvzap-50x/tier4 bytes=48281435 encode=0.283s save=0.120s
+ledger/join/16384/4 .cache/kvzap-50x/tier4-high bytes=48270373 encode=0.281s save=0.124s
+ledger/join/16384/4 .cache/kvzap-50x/tier8 bytes=48276509 encode=0.279s save=0.121s
+ledger/join/16384/4 .cache/kvtc-kvzap-anchors-submission bytes=156539863 encode=0.238s save=0.290s
+ledger/join/16384/4, 16384 tokens: verified saved reference, prefill=21.183s, limit=24
+ledger/list/16384/5 .cache/kvzap-50x/tier4 bytes=48281435 encode=0.283s save=0.117s
+ledger/list/16384/5 .cache/kvzap-50x/tier4-high bytes=48270373 encode=0.282s save=0.116s
+ledger/list/16384/5 .cache/kvzap-50x/tier8 bytes=48276509 encode=0.278s save=0.129s
+ledger/list/16384/5 .cache/kvtc-kvzap-anchors-submission bytes=156539863 encode=0.239s save=0.227s
+ledger/list/16384/5, 16384 tokens: verified saved reference, prefill=21.229s, limit=80
+2wikimqa/147 .cache/kvzap-50x/tier4 bytes=12337307 encode=0.091s save=0.064s
+2wikimqa/147 .cache/kvzap-50x/tier4-high bytes=12337189 encode=0.085s save=0.062s
+2wikimqa/147 .cache/kvzap-50x/tier8 bytes=12345181 encode=0.086s save=0.066s
+2wikimqa/147 .cache/kvtc-kvzap-anchors-submission bytes=44945687 encode=0.077s save=0.097s
+2wikimqa/147, 4195 tokens: verified saved reference, prefill=4.310s, limit=96
+2wikimqa/84 .cache/kvzap-50x/tier4 bytes=15153371 encode=0.102s save=0.071s
+2wikimqa/84 .cache/kvzap-50x/tier4-high bytes=15159205 encode=0.094s save=0.067s
+2wikimqa/84 .cache/kvzap-50x/tier8 bytes=15154077 encode=0.094s save=0.070s
+2wikimqa/84 .cache/kvtc-kvzap-anchors-submission bytes=53115031 encode=0.086s save=0.105s
+2wikimqa/84, 5154 tokens: verified saved reference, prefill=5.173s, limit=96
+2wikimqa/7 .cache/kvzap-50x/tier4 bytes=33288027 encode=0.210s save=0.097s
+2wikimqa/7 .cache/kvzap-50x/tier4-high bytes=33288997 encode=0.206s save=0.097s
+2wikimqa/7 .cache/kvzap-50x/tier8 bytes=33297629 encode=0.206s save=0.100s
+2wikimqa/7 .cache/kvtc-kvzap-anchors-submission bytes=109367447 encode=0.182s save=0.176s
+2wikimqa/7, 11299 tokens: verified saved reference, prefill=12.941s, limit=96
+2wikimqa/159 .cache/kvzap-50x/tier4 bytes=29374363 encode=0.180s save=0.094s
+2wikimqa/159 .cache/kvzap-50x/tier4-high bytes=29376293 encode=0.176s save=0.097s
+2wikimqa/159 .cache/kvzap-50x/tier8 bytes=29377181 encode=0.174s save=0.097s
+2wikimqa/159 .cache/kvtc-kvzap-anchors-submission bytes=96827607 encode=0.162s save=0.162s
+2wikimqa/159, 9973 tokens: verified saved reference, prefill=11.053s, limit=96
+hotpotqa/31 .cache/kvzap-50x/tier4 bytes=45115035 encode=0.266s save=0.113s
+hotpotqa/31 .cache/kvzap-50x/tier4-high bytes=45121381 encode=0.262s save=0.114s
+hotpotqa/31 .cache/kvzap-50x/tier8 bytes=45139933 encode=0.265s save=0.121s
+hotpotqa/31 .cache/kvtc-kvzap-anchors-submission bytes=146207447 encode=0.230s save=0.220s
+hotpotqa/31, 15316 tokens: verified saved reference, prefill=19.407s, limit=96
+hotpotqa/143 .cache/kvzap-50x/tier4 bytes=46491995 encode=0.291s save=0.135s
+hotpotqa/143 .cache/kvzap-50x/tier4-high bytes=46487653 encode=0.289s save=0.119s
+hotpotqa/143 .cache/kvzap-50x/tier8 bytes=46498909 encode=0.290s save=0.120s
+hotpotqa/143 .cache/kvtc-kvzap-anchors-submission bytes=150177751 encode=0.247s save=0.231s
+hotpotqa/143, 15777 tokens: verified saved reference, prefill=20.370s, limit=96
+triviaqa/27 .cache/kvzap-50x/tier4 bytes=16951387 encode=0.115s save=0.082s
+triviaqa/27 .cache/kvzap-50x/tier4-high bytes=16947109 encode=0.110s save=0.082s
+triviaqa/27 .cache/kvzap-50x/tier8 bytes=16966109 encode=0.115s save=0.093s
+triviaqa/27 .cache/kvtc-kvzap-anchors-submission bytes=58403159 encode=0.106s save=0.121s
+triviaqa/27, 5765 tokens: verified saved reference, prefill=5.879s, limit=64
+triviaqa/84 .cache/kvzap-50x/tier4 bytes=13144475 encode=0.089s save=0.064s
+triviaqa/84 .cache/kvzap-50x/tier4-high bytes=13153445 encode=0.084s save=0.063s
+triviaqa/84 .cache/kvzap-50x/tier8 bytes=13166813 encode=0.085s save=0.065s
+triviaqa/84 .cache/kvtc-kvzap-anchors-submission bytes=47324759 encode=0.078s save=0.096s
+triviaqa/84, 4473 tokens: verified saved reference, prefill=4.533s, limit=64
+multifieldqa_en/118 .cache/kvzap-50x/tier4 bytes=26497755 encode=0.163s save=0.091s
+multifieldqa_en/118 .cache/kvzap-50x/tier4-high bytes=26499045 encode=0.161s save=0.092s
+multifieldqa_en/118 .cache/kvzap-50x/tier8 bytes=26506333 encode=0.161s save=0.102s
+multifieldqa_en/118 .cache/kvtc-kvzap-anchors-submission bytes=88548823 encode=0.148s save=0.163s
+multifieldqa_en/118, 9001 tokens: verified saved reference, prefill=9.825s, limit=128
+multifieldqa_en/2 .cache/kvzap-50x/tier4 bytes=24503131 encode=0.142s save=0.087s
+multifieldqa_en/2 .cache/kvzap-50x/tier4-high bytes=24500325 encode=0.143s save=0.089s
+multifieldqa_en/2 .cache/kvzap-50x/tier8 bytes=24522845 encode=0.140s save=0.092s
+multifieldqa_en/2 .cache/kvtc-kvzap-anchors-submission bytes=82733847 encode=0.131s save=0.150s
+multifieldqa_en/2, 8326 tokens: verified saved reference, prefill=8.955s, limit=128
+musique/114 .cache/kvzap-50x/tier4 bytes=45386651 encode=0.282s save=0.121s
+musique/114 .cache/kvzap-50x/tier4-high bytes=45395493 encode=0.279s save=0.122s
+musique/114 .cache/kvzap-50x/tier8 bytes=45399709 encode=0.281s save=0.126s
+musique/114 .cache/kvtc-kvzap-anchors-submission bytes=147038103 encode=0.244s save=0.378s
+musique/114, 15407 tokens: verified saved reference, prefill=19.641s, limit=96
+musique/33 .cache/kvzap-50x/tier4 bytes=46229467 encode=0.289s save=0.131s
+musique/33 .cache/kvzap-50x/tier4-high bytes=46229029 encode=0.287s save=0.120s
+musique/33 .cache/kvzap-50x/tier8 bytes=46227037 encode=0.287s save=0.128s
+musique/33 .cache/kvtc-kvzap-anchors-submission bytes=149448663 encode=0.251s save=0.271s
+musique/33, 15689 tokens: verified saved reference, prefill=20.118s, limit=96
+cuda:0 peak allocated=9.78 GiB, reserved=10.17 GiB
+cuda:1 peak allocated=9.24 GiB, reserved=9.61 GiB

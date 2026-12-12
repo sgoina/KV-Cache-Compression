@@ -20,8 +20,8 @@ import zipfile
 import torch
 
 from benchmark import (
-    cast_cache, decoding_cache, greedy, load_model, make_prompt, measure_cache, prefill, report_cuda_peaks, run_worker,
-    synchronize,
+    cast_cache, decoding_cache, greedy, grouped_decode_attention, load_model, make_prompt, measure_cache, prefill,
+    report_cuda_peaks, run_worker, synchronize,
 )
 from benchmark_ledger import ledger_prompt
 from compress import JointPCAKVCompressor, KVCompressor, ScalarKVCompressor, TransformKVCompressor
@@ -360,6 +360,22 @@ def decode_cases(args, profiles, directory):
     if any("protocol" not in row for row in records):
         print("Legacy manifest: replaying with its held-out prompt token and saved limit (fallback: 24)", flush=True)
     model, tokenizer, devices = load_model(args)
+    embeddings = model.get_input_embeddings()
+    input_device = embeddings.weight.device
+    if getattr(args, "grouped_decode", False):
+        from transformers import AttentionInterface
+
+        AttentionInterface.register("grouped_decode", grouped_decode_attention)
+        model.set_attn_implementation("grouped_decode")
+        print("Single-token SDPA shares K/V across Qwen query groups.", flush=True)
+    layer_devices = [layer.self_attn.q_proj.weight.device for layer in model.model.layers]
+    # Accelerate runs the CPU-offloaded layers with meta weights on the model's first GPU.
+    layer_devices = [input_device if device.type == "meta" else device for device in layer_devices]
+    staged = ()
+    if getattr(args, "stage_io_weights", False):
+        staged = ((embeddings, input_device), (model.lm_head, model.lm_head.weight.device))
+        print("Staging embedding and LM weights on CPU during cache restore. Timings exclude weight transfers.",
+              flush=True)
     codecs = [codec_for(profile, model, tokenizer, args) for profile in profiles]
     results = {profile_name(profile): Counter() for profile in profiles}
     baseline = Counter()
@@ -385,6 +401,10 @@ def decode_cases(args, profiles, directory):
                 baseline.update(dependent_cases=1, dependent=before["task"])
         for codec, entry in zip(codecs, record["files"], strict=True):
             path = directory / entry["path"]
+            if staged:
+                for module, _ in staged:
+                    module.to("cpu")
+                synchronize(*devices)
             start = time.perf_counter()
             payload = torch.load(path, weights_only=True)
             synchronize(*devices)
@@ -396,8 +416,17 @@ def decode_cases(args, profiles, directory):
             decode = time.perf_counter() - start
             kept, padded = measure_cache(cache, model.config, record["length"])
             del payload
+            cast_seconds = 0
             start = time.perf_counter()
-            cast_cache(cache, model.dtype)
+            cast_cache(cache, model.dtype, layer_devices)
+            if staged:
+                synchronize(*devices)
+                cast_seconds = time.perf_counter() - start
+                torch.cuda.empty_cache()
+                for module, device in staged:
+                    module.to(device)
+                synchronize(*devices)
+                start = time.perf_counter()
             if kind != "lm":
                 output = run_qa(model, tokenizer, cache, record["inputs"], record["targets"], limit, record["length"],
                                 kind, replay_prompt=record.get("protocol") == PROMPT_PROTOCOL)
@@ -417,7 +446,7 @@ def decode_cases(args, profiles, directory):
                 detail = ""
             del cache
             synchronize(*devices)
-            generate = time.perf_counter() - start
+            generate = cast_seconds + (time.perf_counter() - start)
             name = profile_name(entry["profile"])
             stats = results[name]
             stats.update(metrics)
@@ -475,7 +504,11 @@ if __name__ == "__main__":
     parser.add_argument("--model", type=Path, default=Path("Qwen3-8B"))
     parser.add_argument("--data", type=Path, default=Path(".cache/transform-data"))
     parser.add_argument("--gpu-memory", default="10GiB")
-    parser.add_argument("--first-gpu-layers", type=int, help="Place this many layers and the LM head on the first of two GPUs")
+    parser.add_argument("--first-gpu-layers", type=int, help="Place this many decoder layers on the first of two GPUs")
+    parser.add_argument("--last-gpu-logits", action="store_true", help="Place final norm and LM head on the second GPU")
+    parser.add_argument("--stage-io-weights", action="store_true",
+                        help="Park embedding and LM weights on CPU during restore")
+    parser.add_argument("--grouped-decode", action="store_true", help="Share K/V across query groups in single-token SDPA")
     parser.add_argument("--cpu-memory", default="12GiB")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--model-dtype", default="auto")
@@ -511,6 +544,10 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.max_new_tokens is not None and args.max_new_tokens < 1:
         parser.error("Require a positive generation limit")
+    if args.last_gpu_logits and args.first_gpu_layers is None:
+        parser.error("Use --first-gpu-layers with --last-gpu-logits")
+    if args.stage_io_weights and not args.last_gpu_logits:
+        parser.error("Use --last-gpu-logits when staging embedding and LM weights")
     if min(args.lengths) < 1 or min(args.retrieval, args.ledger, args.case_start, args.qa_samples,
                                     args.tail_tokens, args.prefill_chunk_size) < 0:
         parser.error("Require positive context lengths and non-negative counts and prefill chunk size")

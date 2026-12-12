@@ -1,0 +1,106 @@
+Layers 0–3
+  Key normalized energy r256=75.24% r384=81.41% r512=85.66% r640=88.79% r768=91.18% r896=93.03% r1152=95.63%
+  Value normalized energy r256=75.17% r384=82.12% r512=86.53% r640=89.58% r768=91.80% r896=93.47% r1408=97.24%
+Layers 4–7
+  Key normalized energy r256=78.63% r384=84.18% r512=87.81% r640=90.38% r768=92.30% r896=93.78% r1152=95.87%
+  Value normalized energy r256=68.71% r384=76.53% r512=81.76% r640=85.51% r768=88.34% r896=90.52% r1408=95.69%
+Layers 8–11
+  Key normalized energy r256=77.51% r384=82.95% r512=86.52% r640=89.11% r768=91.09% r896=92.64% r1152=94.91%
+  Value normalized energy r256=58.98% r384=67.29% r512=73.28% r640=77.85% r768=81.47% r896=84.42% r1408=92.05%
+Layers 12–15
+  Key normalized energy r256=79.66% r384=84.72% r512=88.03% r640=90.43% r768=92.24% r896=93.66% r1152=95.69%
+  Value normalized energy r256=67.62% r384=74.84% r512=79.82% r640=83.53% r768=86.41% r896=88.72% r1408=94.46%
+Layers 16–19
+  Key normalized energy r256=80.95% r384=85.62% r512=88.72% r640=90.96% r768=92.65% r896=93.97% r1152=95.88%
+  Value normalized energy r256=63.62% r384=71.42% r512=76.92% r640=81.05% r768=84.29% r896=86.88% r1408=93.44%
+Layers 20–23
+  Key normalized energy r256=82.58% r384=86.82% r512=89.58% r640=91.57% r768=93.08% r896=94.27% r1152=96.01%
+  Value normalized energy r256=60.73% r384=69.05% r512=74.94% r640=79.41% r768=82.92% r896=85.74% r1408=92.90%
+Layers 24–27
+  Key normalized energy r256=78.75% r384=83.59% r512=86.90% r640=89.34% r768=91.24% r896=92.75% r1152=94.97%
+  Value normalized energy r256=59.92% r384=68.99% r512=75.29% r640=79.95% r768=83.55% r896=86.39% r1408=93.37%
+Layers 28–31
+  Key normalized energy r256=78.50% r384=83.33% r512=86.68% r640=89.19% r768=91.14% r896=92.70% r1152=95.00%
+  Value normalized energy r256=64.37% r384=72.44% r512=77.97% r640=82.12% r768=85.36% r896=87.95% r1408=94.37%
+Layers 32–35
+  Key normalized energy r256=78.36% r384=83.34% r512=86.77% r640=89.32% r768=91.28% r896=92.84% r1152=95.13%
+  Value normalized energy r256=66.89% r384=74.15% r512=79.16% r640=82.95% r768=85.92% r896=88.33% r1408=94.42%
+.cache/kvzap-50x/joint8-svd.pt: 94581173 bytes, 9626 public-text samples per layer
+Public-text samples per layer=1376, layers/group=4, heads/group=4, block width=64
+group=0 K bytes=[74, 146] latent MSE sums=6.85987/3.58424
+group=0 V bytes=[92, 172] latent MSE sums=0.36959/0.18980
+group=1 K bytes=[74, 150] latent MSE sums=6.99744/3.57932
+group=1 V bytes=[92, 172] latent MSE sums=1.13678/0.60446
+group=2 K bytes=[74, 146] latent MSE sums=6.67916/3.47336
+group=2 V bytes=[94, 172] latent MSE sums=2.75140/1.55716
+group=3 K bytes=[74, 146] latent MSE sums=6.44009/3.29361
+group=3 V bytes=[92, 172] latent MSE sums=2.54526/1.39108
+group=4 K bytes=[74, 146] latent MSE sums=6.09317/3.10420
+group=4 V bytes=[94, 172] latent MSE sums=4.33500/2.40741
+group=5 K bytes=[74, 146] latent MSE sums=5.68463/2.87183
+group=5 V bytes=[94, 172] latent MSE sums=7.03097/3.92133
+group=6 K bytes=[74, 146] latent MSE sums=6.45650/3.37736
+group=6 V bytes=[94, 172] latent MSE sums=13.00608/7.10404
+group=7 K bytes=[74, 146] latent MSE sums=6.44205/3.39386
+group=7 V bytes=[92, 172] latent MSE sums=23.10669/12.59619
+group=8 K bytes=[74, 146] latent MSE sums=6.11894/3.21679
+group=8 V bytes=[92, 172] latent MSE sums=37.93264/20.74912
+.cache/kvzap-50x/tier4-base.pt: 44510069 bytes
+LICENSE.txt: sha256=cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30 https://www.apache.org/licenses/LICENSE-2.0.txt
+model.safetensors: sha256=5644c68015805da08fea883a39da0ca4ef0102f6e62f0e2ea3fb76b3ad2a36d3 https://huggingface.co/nvidia/KVzap-linear-Qwen3-8B/resolve/bfb0a91/model.safetensors
+.cache/kvzap-50x/tier4/assets.pt: 46894911 bytes, 36 KVzap linear observers
+Public-text samples per layer=1376, layers/group=4, heads/group=4, block width=64
+group=0 K bytes=[72, 164] latent MSE sums=7.09564/3.04809
+group=0 V bytes=[84, 182] latent MSE sums=0.40467/0.17688
+group=1 K bytes=[72, 168] latent MSE sums=7.17660/3.03619
+group=1 V bytes=[84, 182] latent MSE sums=1.23296/0.56083
+group=2 K bytes=[72, 164] latent MSE sums=6.85467/2.96042
+group=2 V bytes=[84, 184] latent MSE sums=2.96136/1.40992
+group=3 K bytes=[72, 164] latent MSE sums=6.58789/2.81130
+group=3 V bytes=[84, 184] latent MSE sums=2.73719/1.28400
+group=4 K bytes=[72, 164] latent MSE sums=6.19358/2.65276
+group=4 V bytes=[84, 184] latent MSE sums=4.66544/2.21410
+group=5 K bytes=[72, 164] latent MSE sums=5.69361/2.46153
+group=5 V bytes=[84, 184] latent MSE sums=7.57234/3.57580
+group=6 K bytes=[72, 164] latent MSE sums=6.60884/2.88524
+group=6 V bytes=[84, 184] latent MSE sums=14.02365/6.48322
+group=7 K bytes=[72, 164] latent MSE sums=6.58285/2.90070
+group=7 V bytes=[84, 184] latent MSE sums=25.04210/11.53877
+group=8 K bytes=[72, 164] latent MSE sums=6.26291/2.74964
+group=8 V bytes=[84, 184] latent MSE sums=41.22293/19.16577
+.cache/kvzap-50x/tier4-high-base.pt: 51070433 bytes
+LICENSE.txt: sha256=cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30 https://www.apache.org/licenses/LICENSE-2.0.txt
+model.safetensors: sha256=5644c68015805da08fea883a39da0ca4ef0102f6e62f0e2ea3fb76b3ad2a36d3 https://huggingface.co/nvidia/KVzap-linear-Qwen3-8B/resolve/bfb0a91/model.safetensors
+.cache/kvzap-50x/tier4-high/assets.pt: 53454975 bytes, 36 KVzap linear observers
+Public-text samples per layer=1376, layers/group=4, heads/group=8, block width=64
+group=0 K bytes=[156, 300] latent MSE sums=8.19291/3.08735
+group=0 V bytes=[192, 342] latent MSE sums=0.43026/0.18522
+group=1 K bytes=[154, 300] latent MSE sums=8.17939/3.14002
+group=1 V bytes=[192, 344] latent MSE sums=1.37594/0.59166
+group=2 K bytes=[156, 300] latent MSE sums=7.77080/2.98523
+group=2 V bytes=[192, 344] latent MSE sums=3.50290/1.49949
+group=3 K bytes=[156, 300] latent MSE sums=7.48730/2.90984
+group=3 V bytes=[192, 344] latent MSE sums=3.10699/1.34686
+group=4 K bytes=[156, 300] latent MSE sums=6.98791/2.73967
+group=4 V bytes=[192, 344] latent MSE sums=5.37168/2.31725
+group=5 K bytes=[156, 300] latent MSE sums=6.47241/2.58504
+group=5 V bytes=[192, 344] latent MSE sums=8.89998/3.81954
+group=6 K bytes=[156, 300] latent MSE sums=7.53004/2.92667
+group=6 V bytes=[192, 344] latent MSE sums=16.09316/6.85704
+group=7 K bytes=[156, 300] latent MSE sums=7.50266/2.90530
+group=7 V bytes=[192, 344] latent MSE sums=28.18023/12.07254
+group=8 K bytes=[156, 300] latent MSE sums=7.18597/2.77904
+group=8 V bytes=[192, 344] latent MSE sums=46.25915/19.89860
+.cache/kvzap-50x/tier8-base.pt: 89599925 bytes
+LICENSE.txt: sha256=cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30 https://www.apache.org/licenses/LICENSE-2.0.txt
+model.safetensors: sha256=5644c68015805da08fea883a39da0ca4ef0102f6e62f0e2ea3fb76b3ad2a36d3 https://huggingface.co/nvidia/KVzap-linear-Qwen3-8B/resolve/bfb0a91/model.safetensors
+.cache/kvzap-50x/tier8/assets.pt: 91984703 bytes, 36 KVzap linear observers
+tier4 length=4096 size=12064363 bytes ratio=50.0631x retained=2528/4096 (61.72%)
+tier4-high length=4096 size=12059439 bytes ratio=50.0836x retained=2400/4096 (58.59%)
+tier8 length=4096 size=12059935 bytes ratio=50.0815x retained=2432/4096 (59.38%)
+tier4 length=8193 size=24131755 bytes ratio=50.0630x retained=5729/8193 (69.93%)
+tier4-high length=8193 size=24152303 bytes ratio=50.0204x retained=5521/8193 (67.39%)
+tier8 length=8193 size=24145119 bytes ratio=50.0352x retained=5521/8193 (67.39%)
+tier4 length=16384 size=48305387 bytes ratio=50.0135x retained=12288/16384 (75.00%)
+tier4-high length=16384 size=48297199 bytes ratio=50.0219x retained=11912/16384 (72.71%)
+tier8 length=16384 size=48303711 bytes ratio=50.0152x retained=11832/16384 (72.22%)

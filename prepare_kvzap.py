@@ -1,4 +1,4 @@
-"""Combine the full-length KVTC projections and the Qwen3-8B KVzap scorer."""
+"""Combine KVTC projections and the Qwen3-8B KVzap scorer."""
 
 import argparse
 import hashlib
@@ -17,7 +17,7 @@ LICENSE = "https://www.apache.org/licenses/LICENSE-2.0.txt"
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--base", type=Path, required=True, help="Calibrated full-length KVTC assets")
+    parser.add_argument("--base", type=Path, required=True, help="Calibrated KVTC assets")
     parser.add_argument("--source", type=Path, default=Path(".cache/kvzap-linear"))
     parser.add_argument("--output", type=Path, default=Path("assets.pt"))
     args = parser.parse_args()
