@@ -1,13 +1,13 @@
 # Qwen3-8B KV Cache 壓縮黑客松
 
-`compress.py` 的 `KVCompressor` 以 KVTC 的校準式 PCA 與位寬分配搭配 TurboQuant+，保留各層全部 token 位置並還原 BF16 K/V。上傳時需要同一版的 **`compress.py` 和 `assets.pt`**。K3V2、#247 與 #503 的 codec 可用於本機比較。
+`compress.py` 的 `KVCompressor` 以 KVTC 的校準式 PCA 與位寬分配搭配 TurboQuant+，用 KVzap 挑選以 BF16 精確保存的區段。各層保留全部 token 位置並還原 BF16 K/V。上傳時需要同一版的 **`compress.py` 和 `assets.pt`**。K3V2、#247 與 #503 的 codec 可用於本機比較。 [全長 KVzap 候選報告](reports/kvtc-kvzap-anchors.md)
 
 ## 競賽規格
 
 - 輸入為 4k–16k tokens。Qwen3-8B 有 36 層，每層 K/V 的形狀各為 `[1, 8, L, 128]`，輸入 dtype 為 BF16。
 - 壓縮與解壓各自在獨立程序執行。壓縮率是全體原始 BF16 cache 的位元組總數除以 `torch.save` 序列化後的位元組總數。
 - PDF 所列排名門檻為 Performance 95，通過門檻後依壓縮率排序。官方 RTX 5090 的單筆時限為 60 秒，涵蓋 prefill、壓縮、序列化、解壓及生成。
-- `assets.pt` 以公開文本校準，包含固定投影、正規化係數和位寬表。解壓依賴序列化資料、固定參數與模型設定。PDF 的上限為 `compress.py` 1 MiB、`assets.pt` 100 MiB。
+- `assets.pt` 包含以公開文本校準的固定投影、正規化係數、位寬表及公開的 Qwen3-8B KVzap 線性權重。解壓依賴序列化資料、固定參數與模型設定。PDF 的上限為 `compress.py` 1 MiB、`assets.pt` 100 MiB。 [KVzap 權重來源](https://huggingface.co/nvidia/KVzap-linear-Qwen3-8B)
 
 ## 安裝環境
 
@@ -106,3 +106,5 @@ CUDA_VISIBLE_DEVICES=1,0 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 PYTORCH_ALLOC_CONF=e
 ```
 
 本機 greedy 上限依題型設定，可用 `--max-new-tokens` 覆寫並檢查達到上限的題數。輸出同時列出忽略大小寫與頭尾空白的全文相等、子字串命中、F1 和台帳逐欄部分分數。官方字串正規化與部分給分細節尚未公開在這份問答中。歷史 manifest 可以依原本保留最後一個 prompt token 的方式 `--decode-only`，續跑新協定須使用同一套題與生成上限。[設定、對照與逐題結果](reports/2026-12-12.md)
+
+重用相同模型、dtype 和 GPU 配置時，可用 `--reference-manifest` 讀取上一輪保存的未壓縮及短版答案。評測以完整題目的雜湊與生成上限核對每筆基準，重新 prefill 並量測這次的候選。只測所指定的 codec 時可加 `--no-scalar`。
