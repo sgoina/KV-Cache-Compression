@@ -91,3 +91,18 @@ HF_HUB_OFFLINE=1 python evaluate_transform.py --model "$KV_LOCAL_DIR/Qwen3-8B" \
 用 `calibrate_svd.py` 取得公開文本樣本和聯合 PCA 基底，再以 `calibrate_kvtc.py` 設定每 token 的 Key 和 Value 位元組預算。重複指定 `--kvtc-assets` 可比較多個預算，`--kvtc-ablation global assets.pt` 可測試合併各 query head 的注意力峰值。輸出包含答案字串命中率、LongBench F1、續寫 NLL 和 KL、實際壓縮率及分階段耗時。校準與對照命令見開發報告。[本輪紀錄](reports/2026-12-11.md#kvtc--turboquant-與-gqa-錨點)
 
 可用 `--payload-directory` 保存逐題壓縮檔。重用相同模型、GPU 排列和投影資產後，`--resume-encode` 可繼續前填，`--decode-only` 可從記錄中的資料重跑還原與生成。雙卡可用 `--first-gpu-layers` 指定首卡放置的模型層數。
+
+## 依討論區問答校準的本機評測
+
+`compress()` 收到包含問題與 chat template 的整份 prompt，`info["context_length"]` 等於原始 `seq_len`。還原後，本機用最後一個 prompt token 在 `seq_len - 1` 重算首 token 的 logits，這次 forward 只讀還原後的 KV。生成 token 從 `seq_len` 接續 RoPE，快取則接在每層各自的 `L` 個槽位後。評測支援縮短的快取、重複槽位和每個 KV head 的可見 mask。討論區確認壓縮會影響第一個 token，官方重算的具體做法仍待確認。
+
+下例使用 18 道交錯台帳題和 12 道 LongBench 題。台帳題包含版本辨識、跨記錄連結和有序多值查找。全文與只留文件末 256 tokens 的對照都重新 prefill，並保留同一問題。可用 `--codec-package` 加入本機歷史繳交包，讓各版本共用同一批題和未壓縮基準。
+
+```sh
+CUDA_VISIBLE_DEVICES=1,0 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 PYTORCH_ALLOC_CONF=expandable_segments:True \
+  .venv/bin/python evaluate_transform.py --first-gpu-layers 16 --prefill-chunk-size 1536 \
+  --ledger 6 --seed 20261212 --holdout --qa-seed 20261212 --qa-samples 2 \
+  --tail-tokens 256 --no-continuation --kvtc-assets assets.pt
+```
+
+本機 greedy 上限依題型設定，可用 `--max-new-tokens` 覆寫並檢查達到上限的題數。輸出同時列出忽略大小寫與頭尾空白的全文相等、子字串命中、F1 和台帳逐欄部分分數。官方字串正規化與部分給分細節尚未公開在這份問答中。歷史 manifest 可以依原本保留最後一個 prompt token 的方式 `--decode-only`，續跑新協定須使用同一套題與生成上限。[設定、對照與逐題結果](reports/2026-12-12.md)

@@ -1,0 +1,38 @@
+test_decode_rejects_a_limit_that_differs_from_the_saved_baseline (test_benchmark.BenchmarkTests.test_decode_rejects_a_limit_that_differs_from_the_saved_baseline) ... ok
+test_first_answer_uses_restored_cache (test_benchmark.BenchmarkTests.test_first_answer_uses_restored_cache) ... ok
+test_match_rules_distinguish_exact_substring_and_partial (test_benchmark.BenchmarkTests.test_match_rules_distinguish_exact_substring_and_partial) ... ok
+test_prefill_observer_gets_full_prompt_copies_with_chunked_prefill (test_benchmark.BenchmarkTests.test_prefill_observer_gets_full_prompt_copies_with_chunked_prefill) ... ok
+test_ragged_masks_keep_repeats_and_the_original_rope_positions (test_benchmark.BenchmarkTests.test_ragged_masks_keep_repeats_and_the_original_rope_positions) ... ok
+test_grouped_attention_matches_full_causal_scores (test_compress.CompressorTests.test_grouped_attention_matches_full_causal_scores) ... ok
+test_two_bit_codes_match_existing_byte_layout (test_compress.CompressorTests.test_two_bit_codes_match_existing_byte_layout) ... ok
+test_cuda_packing_matches_cpu_for_strided_latent_bands (test_kvtc.KVTCCodecTests.test_cuda_packing_matches_cpu_for_strided_latent_bands) ... ok
+test_deflate_decodes_to_the_same_centroids (test_kvtc.KVTCCodecTests.test_deflate_decodes_to_the_same_centroids) ... ok
+test_fresh_decoder_restores_every_position_and_exact_tokens (test_kvtc.KVTCCodecTests.test_fresh_decoder_restores_every_position_and_exact_tokens) ... ok
+test_rate_distortion_dp_counts_the_scale_and_can_drop_a_block (test_kvtc.KVTCCodecTests.test_rate_distortion_dp_counts_the_scale_and_can_drop_a_block) ... ok
+test_shared_kv_head_reserves_positions_for_its_queries (test_kvtc.KVTCCodecTests.test_shared_kv_head_reserves_positions_for_its_queries) ... ok
+test_all_positions_and_exact_anchors_with_residual_svd (test_svd.SVDCodecTests.test_all_positions_and_exact_anchors_with_residual_svd) ... ok
+test_bit_allocation_preserves_rank_and_budget (test_svd.SVDCodecTests.test_bit_allocation_preserves_rank_and_budget) ... ok
+test_block_centers_preserve_constant_and_partial_blocks (test_svd.SVDCodecTests.test_block_centers_preserve_constant_and_partial_blocks) ... ok
+test_generation_cache_uses_restored_tensor_storage (test_svd.SVDCodecTests.test_generation_cache_uses_restored_tensor_storage) ... ok
+test_all_positions_survive_serialization (test_transform.TransformCodecTests.test_all_positions_survive_serialization) ... ok
+test_constant_and_partial_coefficient_groups (test_transform.TransformCodecTests.test_constant_and_partial_coefficient_groups) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 2.161s
+
+OK
+
+Loaded torch.float16 model in 22.94s
+Decoder layers by device: {'cuda:0': 16, 'cuda:1': 20}
+4096 tokens, case 1: expected='80622', baseline='80622', prefill=4.24s, baseline decode=0.99s
+cuda:0 peak allocated=7.81 GiB, reserved=7.89 GiB
+cuda:1 peak allocated=9.26 GiB, reserved=9.34 GiB
+
+Loaded torch.float16 model in 22.72s
+Decoder layers by device: {'cuda:0': 16, 'cuda:1': 20}
+4096 tokens, case 1 (fresh process)
+  K3 V2: '80622', 5.266x, compress=0.53s, save=0.24s, load=0.16s, restore=0.28s, decode=1.58s, total=7.03s
+Uncompressed BF16 cache answer matches: 1/1
+K3 V2: 5.266x, answer matches=1/1, identical greedy tokens=1/1, local relative performance=100.0
+cuda:0 peak allocated=7.39 GiB, reserved=7.57 GiB
+cuda:1 peak allocated=8.90 GiB, reserved=9.12 GiB
