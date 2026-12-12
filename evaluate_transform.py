@@ -21,7 +21,7 @@ import torch
 
 from benchmark import (
     cast_cache, decoding_cache, greedy, load_model, make_prompt, measure_cache, prefill, report_cuda_peaks, run_worker,
-    synchronize,
+    synchronize, tokenize_with_context_boundary,
 )
 from benchmark_ledger import ledger_prompt
 from compress import JointPCAKVCompressor, KVCompressor, ScalarKVCompressor, TransformKVCompressor
@@ -62,6 +62,7 @@ class EvaluationCase:
     targets: list[str] | list[int]
     limit: int = 0
     short_ids: list[int] | None = None
+    context_length: int | None = None
 
 
 def download(path, url):
@@ -78,7 +79,8 @@ def download(path, url):
     return path
 
 
-def qa_cases(tokenizer, archive, quick, ranges=QA_RANGES, *, samples=1, seed=None, exclude=(), tail_tokens=0):
+def qa_cases(tokenizer, archive, quick, ranges=QA_RANGES, *, samples=1, seed=None, exclude=(), tail_tokens=0,
+             split_context=False):
     used = set(exclude)
     marker = "__BENCHMARK_DOCUMENTS__"
     with zipfile.ZipFile(archive) as corpus:
@@ -102,8 +104,12 @@ def qa_cases(tokenizer, archive, quick, ranges=QA_RANGES, *, samples=1, seed=Non
                         messages, tokenize=False, add_generation_prompt=True, enable_thinking=False,
                     )
                     head, tail = prompt.split(marker, 1)
-                    ids = tokenizer.encode(head + row["context"] + tail, add_special_tokens=False, verbose=False)
+                    context = head + row["context"]
+                    ids = tokenizer.encode(context + tail, add_special_tokens=False, verbose=False)
                     if lower <= len(ids) <= upper:
+                        context_length = None
+                        if split_context:
+                            ids, context_length = tokenize_with_context_boundary(tokenizer, context + tail, len(context))
                         short = None
                         if tail_tokens:
                             context = tokenizer.encode(row["context"], add_special_tokens=False, verbose=False)
@@ -111,7 +117,8 @@ def qa_cases(tokenizer, archive, quick, ranges=QA_RANGES, *, samples=1, seed=Non
                                      + tokenizer.encode(tail, add_special_tokens=False))
                         used.add(name)
                         count += 1
-                        yield EvaluationCase(name, "qa", ids, ids[-1:], row["answers"], QA_LIMITS[dataset], short)
+                        yield EvaluationCase(name, "qa", ids, ids[-1:], row["answers"], QA_LIMITS[dataset], short,
+                                             context_length)
                         if count == samples:
                             break
                 else:

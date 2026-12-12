@@ -9,6 +9,19 @@
 - PDF 所列排名門檻為 Performance 95，通過門檻後依壓縮率排序。官方 RTX 5090 的單筆時限為 60 秒，涵蓋 prefill、壓縮、序列化、解壓及生成。
 - `assets.pt` 包含以公開文本校準的固定投影、正規化係數、位寬表及公開的 Qwen3-8B KVzap 線性權重。解壓依賴序列化資料、固定參數與模型設定。PDF 的上限為 `compress.py` 1 MiB、`assets.pt` 100 MiB。 [KVzap 權重來源](https://huggingface.co/nvidia/KVzap-linear-Qwen3-8B)
 
+## 70× 全長候選
+
+候選位於 [submissions/full-length-70x](submissions/full-length-70x)。它把 Key 逆轉 RoPE 後投影到聯合 PCA 基底，將 Key 與 Value 係數均勻量化並以 DEFLATE 壓縮，精確保留前四個 sink token。解壓僅使用模型設定與投影資產，按原位置還原完整長度的 BF16 K/V。
+
+`evaluate_ruler.py` 先對文件做 prefill，再用解壓後的 cache 接上問題。RULER 是主測，LongBench QA 是輔測。用根目錄的 #783 套件做同批對照。
+
+```sh
+python ruler_cases.py .cache/document-cases.json
+CUDA_VISIBLE_DEVICES=0,1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 PYTORCH_ALLOC_CONF=expandable_segments:True \
+  python evaluate_ruler.py .cache/document-run --ruler-data .cache/document-cases.json \
+  --longbench .cache/transform-data/longbench.zip --package . --package submissions/full-length-70x
+```
+
 ## 安裝環境
 
 使用具備 NVIDIA GPU 的 Linux x86-64 或 WSL2 Ubuntu。在 Windows 初次安裝 WSL2 時，於 PowerShell 執行 `wsl --install -d Ubuntu-24.04`，完成 Ubuntu 帳號設定後用 `wsl -d Ubuntu-24.04` 進入 Ubuntu。用 `nvidia-smi` 確認 Linux 可看到 GPU。下列 PyTorch wheel 包含 CUDA 12.8 runtime，已於驅動 535.230.02 的雙 Tesla T4 實測。[NVIDIA CUDA 次版本相容性](https://docs.nvidia.com/deploy/cuda-compatibility/latest/minor-version-compatibility.html)
@@ -92,9 +105,9 @@ HF_HUB_OFFLINE=1 python evaluate_transform.py --model "$KV_LOCAL_DIR/Qwen3-8B" \
 
 可用 `--payload-directory` 保存逐題壓縮檔。重用相同模型、GPU 排列和投影資產後，`--resume-encode` 可繼續前填，`--decode-only` 可從記錄中的資料重跑還原與生成。雙卡可用 `--first-gpu-layers` 指定首卡放置的模型層數。
 
-## 依討論區問答校準的本機評測
+## 先前的完整 prompt 評測
 
-`compress()` 收到包含問題與 chat template 的整份 prompt，`info["context_length"]` 等於原始 `seq_len`。還原後，本機用最後一個 prompt token 在 `seq_len - 1` 重算首 token 的 logits，這次 forward 只讀還原後的 KV。生成 token 從 `seq_len` 接續 RoPE，快取則接在每層各自的 `L` 個槽位後。評測支援縮短的快取、重複槽位和每個 KV head 的可見 mask。討論區確認壓縮會影響第一個 token，官方重算的具體做法仍待確認。
+`evaluate_transform.py` 的歷史流程將包含問題與 chat template 的整份 prompt 送進 `compress()`，`info["context_length"]` 等於原始 `seq_len`。還原後用最後一個 prompt token 在 `seq_len - 1` 重算首 token 的 logits。生成 token 從 `seq_len` 接續 RoPE，快取接在每層各自的 `L` 個槽位後。歷史評測支援縮短的快取、重複槽位和每個 KV head 的可見 mask。
 
 下例使用 18 道交錯台帳題和 12 道 LongBench 題。台帳題包含版本辨識、跨記錄連結和有序多值查找。全文與只留文件末 256 tokens 的對照都重新 prefill，並保留同一問題。可用 `--codec-package` 加入本機歷史繳交包，讓各版本共用同一批題和未壓縮基準。
 
