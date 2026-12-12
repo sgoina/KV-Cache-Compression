@@ -9,6 +9,18 @@
 - PDF 所列排名門檻為 Performance 95，通過門檻後依壓縮率排序。官方 RTX 5090 的單筆時限為 60 秒，涵蓋 prefill、壓縮、序列化、解壓及生成。
 - `assets.pt` 包含以公開文本校準的固定投影、正規化係數、位寬表及公開的 Qwen3-8B KVzap 線性權重。解壓依賴序列化資料、固定參數與模型設定。PDF 的上限為 `compress.py` 1 MiB、`assets.pt` 100 MiB。 [KVzap 權重來源](https://huggingface.co/nvidia/KVzap-linear-Qwen3-8B)
 
+## 約 70× 全長文件預測候選
+
+候選採用 AutoCache 的低秩投影、預測和熵編碼，以文件重複度調整預算。Key 先逆轉 RoPE，前四個 sink 保留原始 BF16。解壓還原每層的全部位置，測試從位置 T 接入問題。同批對照使用 #783 的 `c09e839`。候選只需上傳目錄內的 `compress.py`。 [候選程式](submissions/full-length-dckv-70x/compress.py) · [評測報告](reports/full-length-dckv-70x.md)
+
+```sh
+mkdir -p .cache/783
+git archive c09e839 compress.py assets.pt | tar -x -C .cache/783
+CUDA_VISIBLE_DEVICES=0,1 HF_HUB_OFFLINE=1 PYTORCH_ALLOC_CONF=expandable_segments:True \
+  KV_BENCHMARK_BASELINE=.cache/783 sh benchmark_full_length.sh run \
+  .cache/document-predictive-run submissions/full-length-dckv-70x --first-gpu-layers 20
+```
+
 ## 70× 全長 xKV
 
 每篇文章依四個相鄰層動態計算 xKV 共享因子。Key 投影前逆轉 RoPE，前四個 sink 保留原始 BF16。以均勻量化、DEFLATE 和 TurboQuant 式殘差保存全部位置。問題從還原後的文章末端接續輸入。 [xKV 評測報告](reports/full-length-xkv-70x.md)
