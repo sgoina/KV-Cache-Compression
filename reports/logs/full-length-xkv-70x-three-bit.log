@@ -1,0 +1,24 @@
+Verified 7 replays with all document positions present for xkv-basis-3bit.
+RULER (5 cases), BF16=100.0000
+  xkv-basis-3bit: score=50.0000, relative=50.0000, ratio=71.9610x, substring=60.00%, first_token=5/5
+LongBench (2 cases), BF16=29.2763
+  xkv-basis-3bit: score=15.5303, relative=53.0473, ratio=72.1364x, substring=0.00%, first_token=2/2
+RULER retrieval (5 cases), BF16=100.0000
+  xkv-basis-3bit: score=50.0000, relative=50.0000, ratio=71.9610x, substring=60.00%, first_token=5/5
+Mean seconds excluding the first case. Maximum and timeout count use every case.
+  xkv-basis-3bit: encode=4.222, restore=0.522, codec=4.744, save+load=0.102, total=19.903, max=38.520, over_60=0
+RULER 5 paired scores
+783 100
+full-length-xkv-70x 45.0
+xkv-basis-3bit 50.0
+niah_multikey_1/8192/2803 0 0
+niah_multivalue/8192/5113 0 0.5
+niah_multiquery/8192/6158 0.25 0
+niah_single_1/8192/157 1 1
+niah_single_3/8192/2060 1 1
+LongBench 2 paired scores
+783 30.5147
+full-length-xkv-70x 12.5
+xkv-basis-3bit 15.5303
+2wikimqa/11 0.25 0.25
+hotpotqa/31 0.0 0.06060606060606061
