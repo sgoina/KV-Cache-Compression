@@ -735,7 +735,7 @@ def _decode_turbo_latents(payload, width, bits, levels):
 
 
 class KVCompressor(JointPCAKVCompressor):
-    """Full-length KVTC and TurboQuant+ with KVzap-selected BF16 spans."""
+    """KVzap selection and two rates of KVTC/TurboQuant+ on retained spans."""
 
     profile = (0, 8)  # Value residual rank and exact anchors per KV head.
     observes_hidden_only = True
@@ -743,6 +743,9 @@ class KVCompressor(JointPCAKVCompressor):
     _tokens_per_span = 2048
     _asset_version = 3
     _payload_version = 3
+    _tier_payload_version = 5
+    _tier_recent = 4
+    _tier_anchors = 4
 
     def __init__(self, model, tokenizer, *, assets_path=None, gqa_anchors=True, deflate=False):
         super().__init__(model, tokenizer, assets_path=assets_path)
@@ -760,8 +763,19 @@ class KVCompressor(JointPCAKVCompressor):
     def _load_projections(self, data):
         super()._load_projections(data)
         self._block_width = data["block_width"]
-        self._bit_plans = data["bit_plans"]
+        self._bit_plans = data.get("bit_plans")
         self._scorer = data.get("kvzap")
+        self._tier_plans = data.get("tier_plans")
+        if self._tier_plans is not None:
+            self._target_ratio = data["target_ratio"]
+            self._high_percent = data["high_percent"]
+            projections_per_group = self._heads // self._head_group
+            self._tier_rates = tuple(
+                projections_per_group * sum(self._block_width * bits // 8 + 2
+                                            for group in self._tier_plans for component in group
+                                            for bits in component[tier] if bits)
+                for tier in (0, 1)
+            )
 
     def _component_plan(self, group, component, device, profile):
         bands = self._bit_plans[group][component]
@@ -784,15 +798,21 @@ class KVCompressor(JointPCAKVCompressor):
         try:
             if self._observed and len(self._observed) != len(kv):
                 raise ValueError("KVzap observations must cover all cache layers")
+            if self._tier_plans is not None:
+                return self._compress_tiers(kv, queries)
             return super().compress(kv, queries, info)
         finally:
             self._observed.clear()
 
-    def _kvzap_anchors(self, layer_idx, positions, length, start, stop):
+    def _observed_scores(self, layer_idx, length, device):
         chunks = self._observed[layer_idx]
-        scores = (chunks[0] if len(chunks) == 1 else torch.cat(chunks, dim=-1)).to(positions.device)
+        scores = (chunks[0] if len(chunks) == 1 else torch.cat(chunks, dim=-1)).to(device)
         if scores.size(-1) != length:
             raise ValueError("KVzap observations must cover the full prompt")
+        return scores
+
+    def _kvzap_anchors(self, layer_idx, positions, length, start, stop):
+        scores = self._observed_scores(layer_idx, length, positions.device)
         width = self._span_width
         available = (stop - start) // width
         count = min(max(1, length // self._tokens_per_span), available - positions.size(-1))
@@ -808,16 +828,18 @@ class KVCompressor(JointPCAKVCompressor):
         spans = (start + selected[..., None] * width + offsets).flatten(-2)
         return torch.cat((positions, spans), dim=-1)
 
-    def _attention_metadata(self, keys, query, start, stop, anchors, *, layer_idx=None):
-        scores = _recent_attention_probabilities(keys, query)[..., start:stop]
-        peaks = scores.amax(dim=-2)
+    def _attention_anchors(self, peaks, anchors):
         shared_peaks = peaks.amax(dim=1)
         quota = anchors // peaks.size(1)
         if self._gqa_anchors and quota and peaks.size(1) > 1:
             # Each query head gets slots in the exact anchors of its shared KV head.
             reserved = peaks.topk(quota, sorted=False).indices.flatten(1)
             shared_peaks.scatter_(1, reserved, torch.inf)
-        positions = shared_peaks.topk(anchors, sorted=False).indices + start
+        return shared_peaks.topk(anchors, sorted=False).indices
+
+    def _attention_metadata(self, keys, query, start, stop, anchors, *, layer_idx=None):
+        peaks = _recent_attention_probabilities(keys, query)[..., start:stop].amax(dim=-2)
+        positions = self._attention_anchors(peaks, anchors) + start
         if layer_idx is not None and layer_idx in self._observed:
             positions = self._kvzap_anchors(layer_idx, positions, keys.size(-2), start, stop)
         return None, positions
@@ -838,3 +860,159 @@ class KVCompressor(JointPCAKVCompressor):
                         for data, (_, bits) in zip(payloads, bands, strict=True)]
         scale, basis = projection
         return _restore_centers(torch.cat(coefficients, dim=-1) @ basis.mT, scale, means)
+
+    def _tier_projection(self, group, component, tier, device):
+        key = "tier", group, component, tier, device
+        if key not in self._parameters:
+            scale, packed, step = self._groups[group][component]
+            plan = self._tier_plans[group][component][tier]
+            order = []
+            bands = []
+            for bits in reversed(_LEVELS):
+                blocks = [index for index, assigned in enumerate(plan) if assigned == bits]
+                if blocks:
+                    order.extend(blocks)
+                    bands.append((len(blocks) * self._block_width, bits))
+            indices, factors = (tensor.unflatten(-1, (-1, self._block_width))[..., order, :].flatten(-2).to(device)
+                                for tensor in (packed, step))
+            basis = _unpack_basis(indices, factors).contiguous()
+            self._parameters[key] = (scale.to(device).unsqueeze(-2), basis, bands)
+        return self._parameters[key]
+
+    def _tier_counts(self, length, start, stop, layers, index_bytes):
+        width = self._span_width
+        spans = (stop - start) // width
+        high = min(spans, length * self._high_percent // (100 * width))
+        raw_per_row = layers * self._heads * self._width * 4
+        center_bytes = (raw_per_row // 2) * (triton.cdiv(stop - start, _CENTER_BLOCK) + 4)
+        exact_bytes = raw_per_row * (start + length - stop + self._tier_anchors)
+        exact_bytes += layers * self._heads * self._tier_anchors * index_bytes
+        budget = (raw_per_row * length // self._target_ratio) - center_bytes - exact_bytes - 128 * 1024
+        indices = len(self._tier_plans) * (self._heads // self._head_group) * index_bytes
+        low_cost, high_cost = (width * rate + indices for rate in self._tier_rates)
+        low = min(spans - high, (budget - high * high_cost) // low_cost)
+        return low, high
+
+    def _tier_selection(self, layers, queries, first, start, stop, counts, device):
+        length = layers[0][0].size(-2)
+        scores, anchors, protected = [], [], []
+        for index, ((keys, _), query) in enumerate(zip(layers, queries, strict=True), first):
+            peaks = _recent_attention_probabilities(keys, query)[..., start:stop].amax(dim=-2)
+            exact = self._attention_anchors(peaks, self._tier_anchors)
+            anchors.append(exact)
+            protected.append(exact.to(device).unflatten(0, (-1, self._head_group)).flatten(1) // self._span_width)
+
+            attention = peaks.amax(dim=1).mul_(stop - start).log1p_()
+            attention.div_(attention.amax(dim=-1, keepdim=True).clamp_min_(1e-8))
+            if index in self._observed:
+                observed = self._observed_scores(index, length, keys.device)[..., start:stop]
+                rank = observed.argsort(dim=-1).argsort(dim=-1).float().div_(stop - start - 1).pow_(6)
+                attention.mul_(0.55).add_(rank, alpha=0.45)
+            scores.append(attention.to(device).unflatten(0, (-1, self._head_group)))
+
+        scores = torch.stack(scores)
+        utility = scores.amax(dim=(0, 2)).mul_(0.7).add_(scores.mean(dim=(0, 2)), alpha=0.3)
+        spans = utility.unflatten(-1, (-1, self._span_width))
+        priority = spans.amax(dim=-1).add_(spans.mean(dim=-1), alpha=0.25)
+        low_count, high_count = counts
+        priority[..., -min(high_count, 128 // self._span_width):] += 2
+        high = priority.topk(high_count, sorted=False).indices.sort(dim=-1).values
+        priority.scatter_(1, torch.cat(protected, dim=1), torch.inf)
+        priority.scatter_(1, high, -torch.inf)
+        low = priority.topk(low_count, sorted=False).indices.sort(dim=-1).values
+        return (low, high), anchors
+
+    def _span_rows(self, spans):
+        offsets = torch.arange(self._span_width, device=spans.device)
+        return ((spans.long().unsqueeze(-1) * self._span_width) + offsets).flatten(-2)
+
+    def _encode_tiers(self, features, group, component, rows, boundaries):
+        centered, means = _center_blocks(features)
+        encoded = []
+        for tier, positions in enumerate(rows):
+            scale, basis, bands = self._tier_projection(group, component, tier, features.device)
+            chosen = centered.gather(1, positions.unsqueeze(-1).expand(-1, -1, centered.size(-1)))
+            latent = chosen.div_(scale) @ basis
+            parts = latent.split([width for width, _ in bands], dim=-1)
+            encoded.append([_encode_turbo_latents(part, self._block_width, bits, boundaries[bits], self._deflate)
+                            for part, (_, bits) in zip(parts, bands, strict=True)])
+        return _pack_centers(means), encoded
+
+    def _compress_tiers(self, kv, queries):
+        length = kv[0][0].size(-2)
+        start = self.prefix_tokens
+        suffix = self._tier_recent + (length - start - self._tier_recent) % self._span_width
+        stop = length - suffix
+        index_dtype = torch.int16 if length <= 32768 else torch.int32
+        if stop <= start:
+            return 0, [(keys.clone(), values.clone()) for keys, values in kv]
+        counts = self._tier_counts(length, start, stop, len(kv), index_dtype.itemsize)
+        # Every exact anchor must fit even when different heads choose distinct spans.
+        anchor_spans = min(self._group_size, len(kv)) * self._head_group * self._tier_anchors
+        if counts[1] < 1 or counts[0] < anchor_spans:
+            return 0, [(keys.clone(), values.clone()) for keys, values in kv]
+        devices = {kv[first][0].device for first in range(0, len(kv), self._group_size)}
+        rotations = self._rotations(devices, start, stop)
+        boundaries = {
+            device: {bits: (levels[:-1] + levels[1:]).mul_(0.5).float().to(device)
+                     for bits, levels in self._levels.items()}
+            for device in devices
+        }
+        groups = []
+        for group, first in enumerate(range(0, len(kv), self._group_size)):
+            region = slice(first, first + self._group_size)
+            layers = kv[region]
+            device = layers[0][0].device
+            spans, anchors = self._tier_selection(layers, queries[region], first, start, stop, counts, device)
+            rows = tuple(self._span_rows(span) for span in spans)
+            selected = torch.cat(rows, dim=1).sort(dim=-1).values.repeat_interleave(self._head_group, dim=0)
+            exact = []
+            for positions, layer in zip(anchors, layers, strict=True):
+                compact = torch.searchsorted(selected.to(positions.device), positions.contiguous()) + start
+                gather = (positions + start)[None, ..., None].expand(-1, -1, -1, self._width)
+                exact.append((compact.to(index_dtype), *(torch.cat((t[..., :start, :], t[..., stop:, :],
+                                                                   t.gather(-2, gather)), dim=-2) for t in layer)))
+            encoded = tuple(self._encode_tiers(self._join(layers, component, start, stop, device, rotations[device]),
+                                               group, component, rows, boundaries[device]) for component in (0, 1))
+            groups.append((tuple(span.to(index_dtype) for span in spans), *encoded, exact))
+        return self._tier_payload_version, start, stop, suffix, groups
+
+    def _decode_tiers(self, payload, group, component, positions, order, levels):
+        means, encoded = payload
+        decoded = []
+        for tier, packed in enumerate(encoded):
+            scale, basis, bands = self._tier_projection(group, component, tier, positions.device)
+            coefficients = [_decode_turbo_latents(data, self._block_width, bits, levels[bits])
+                            for data, (_, bits) in zip(packed, bands, strict=True)]
+            decoded.append((torch.cat(coefficients, dim=-1) @ basis.mT).mul_(scale))
+        features = torch.cat(decoded, dim=1)
+        indices = order.unsqueeze(-1).expand(-1, -1, features.size(-1))
+        centers = (positions // _CENTER_BLOCK).unsqueeze(-1).expand_as(indices)
+        means = _unpack_centers(means).squeeze(-2).gather(1, centers)
+        return features.gather(1, indices).add_(means)
+
+    @torch.no_grad()
+    def decompress(self, compressed):
+        if compressed[0] != self._tier_payload_version:
+            return super().decompress(compressed)
+        _, start, stop, suffix, groups = compressed
+        devices = {spans[0].device for spans, _, _, _ in groups}
+        rotations = self._rotations(devices, start, stop)
+        levels = {device: {bits: table.to(device) for bits, table in self._levels.items()} for device in devices}
+        restored = []
+        for group, (spans, keys, values, exact) in enumerate(groups):
+            positions, order = torch.cat([self._span_rows(span) for span in spans], dim=1).sort(dim=-1)
+            device = positions.device
+            key = self._decode_tiers(keys, group, 0, positions, order, levels[device])
+            value = self._decode_tiers(values, group, 1, positions, order, levels[device])
+            cos, sin = (table[positions].unsqueeze(1) for table in rotations[device])
+            for key_layer, value_layer, (indices, *saved) in zip(
+                self._split(key, len(exact)), self._split(value, len(exact)), exact, strict=True,
+            ):
+                rotated = _rotate_keys(key_layer[0].unflatten(0, (-1, self._head_group)), cos, sin)
+                pair = (rotated.flatten(0, 1).unsqueeze(0), value_layer)
+                gather = indices.long()[None, ..., None].expand(-1, -1, -1, self._width)
+                restored.append(tuple(_restore_positions(t.to(device=x.device, dtype=torch.bfloat16),
+                                                         x, start, start + suffix, gather)
+                                      for t, x in zip(pair, saved, strict=True)))
+        return restored

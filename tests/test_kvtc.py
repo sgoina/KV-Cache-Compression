@@ -49,11 +49,12 @@ class KVTCCodecTests(unittest.TestCase):
         for index in range(1, 4):
             keys[0, 0, 7 + index, index] = 1
         queries = torch.eye(8)[:4].view(1, 4, 1, 8) * (8 ** 0.5)
-        settings = SimpleNamespace(_gqa_anchors=True)
-        _, positions = KVCompressor._attention_metadata(settings, keys, queries, 4, 16, 4)
+        settings = KVCompressor.__new__(KVCompressor)
+        settings._gqa_anchors = True
+        _, positions = settings._attention_metadata(keys, queries, 4, 16, 4)
         self.assertTrue({8, 9, 10} <= set(positions[0].tolist()))
         settings._gqa_anchors = False
-        _, pooled = KVCompressor._attention_metadata(settings, keys, queries, 4, 16, 4)
+        _, pooled = settings._attention_metadata(keys, queries, 4, 16, 4)
         self.assertEqual(set(pooled[0].tolist()), {4, 5, 6, 7})
 
     def test_fresh_decoder_restores_every_position_and_exact_tokens(self):
@@ -100,6 +101,51 @@ class KVTCCodecTests(unittest.TestCase):
                 for span in (slice(0, 4), slice(-32, None)):
                     self.assertTrue(torch.equal(tensor[..., span, :], expected[..., span, :]))
                 self.assertTrue(torch.equal(tensor.gather(-2, index), expected.gather(-2, index)))
+
+    def test_tiers_prune_slots_and_keep_exact_gqa_anchors(self):
+        length = 4096
+        config = SimpleNamespace(head_dim=8, num_hidden_layers=2, num_key_value_heads=2, hidden_size=4, rope_theta=1e6)
+        model = SimpleNamespace(config=config)
+        projection = (torch.ones(1, 32).half(), *_pack_basis(torch.eye(32).unsqueeze(0)))
+        plans = ((3, 2, 0, 0), (4, 3, 2, 0))
+        scorer = [(torch.eye(2, 4).half(), torch.zeros(2).half()) for _ in range(2)]
+        assets = dict(version=3, layer_group=2, head_group=2, head_dim=8, num_layers=2, num_heads=2,
+                      block_width=8, groups=[(projection, projection)], tier_plans=[(plans, plans)],
+                      target_ratio=3, high_percent=10, kvzap=scorer)
+        rng = torch.Generator().manual_seed(151)
+        original = [tuple(torch.randn(1, 2, length, 8, generator=rng).bfloat16() for _ in range(2)) for _ in range(2)]
+        queries = [torch.randn(1, 8, 4, 8, generator=rng).bfloat16() for _ in original]
+        hidden = torch.randn(1, length, 4, generator=rng).bfloat16()
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "assets.pt"
+            torch.save(assets, path)
+            encoder = KVCompressor(model, None, assets_path=path)
+            for layer in range(2):
+                encoder.observe_prefill(layer, hidden, None, None, None)
+            stream = io.BytesIO()
+            torch.save(encoder.compress(original, queries, {}), stream)
+            stream.seek(0)
+            payload = torch.load(stream, weights_only=True)
+            restored = KVCompressor(model, None, assets_path=path).decompress(payload)
+
+        version, start, _, suffix, groups = payload
+        self.assertEqual(version, 5)
+        spans, _, _, exact = groups[0]
+        rows = torch.cat([encoder._span_rows(span) for span in spans], dim=-1).sort().values
+        self.assertGreater(rows.size(-1), 0)
+        self.assertTrue((rows.diff() > 0).all())
+        self.assertLess(start + rows.size(-1) + suffix, length)
+        for original_layer, restored_layer, (indices, *_) in zip(original, restored, exact, strict=True):
+            self.assertEqual(indices.shape, (2, 4))
+            source = (rows.expand(2, -1).gather(-1, indices.long() - start) + start)[None, ..., None]
+            compact = indices.long()[None, ..., None]
+            for expected, actual in zip(original_layer, restored_layer, strict=True):
+                self.assertEqual(actual.shape, (1, 2, start + rows.size(-1) + suffix, 8))
+                self.assertTrue(torch.isfinite(actual).all())
+                torch.testing.assert_close(actual.gather(-2, compact.expand(-1, -1, -1, 8)),
+                                           expected.gather(-2, source.expand(-1, -1, -1, 8)), rtol=0, atol=0)
+                torch.testing.assert_close(actual[..., :start, :], expected[..., :start, :], rtol=0, atol=0)
+                torch.testing.assert_close(actual[..., -suffix:, :], expected[..., -suffix:, :], rtol=0, atol=0)
 
 
 if __name__ == "__main__":
