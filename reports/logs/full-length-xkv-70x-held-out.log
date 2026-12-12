@@ -1,0 +1,21 @@
+RULER outside pilot (19 cases)
+  783: score=83.1579, relative=100.0000
+  full-length-xkv-70x: score=71.3158, relative=85.7595
+  xkv-document-salience: score=65.2632, relative=78.4810
+LongBench outside pilot (4 cases)
+  783: score=31.0913, relative=91.6340
+  full-length-xkv-70x: score=23.4959, relative=69.2486
+  xkv-document-salience: score=24.4745, relative=72.1327
+783: min=13.8253x, max=15.5370x, weighted=15.1985x
+  slowest niah_multiquery/16384/6154; 15979 document tokens
+full-length-xkv-70x: min=71.0229x, max=74.2198x, weighted=72.0710x
+  slowest niah_multiquery/16384/6154; 15979 document tokens
+xkv-document-salience: min=71.0199x, max=74.4461x, weighted=72.0796x
+  slowest niah_multiquery/16384/6154; 15979 document tokens
+Retrieval misses versus #783
+niah_single_3/8192/2060 1 1 0
+niah_multikey_1/8192/2803 1 0 0
+niah_single_2/8192/3306 1 1 0
+niah_multivalue/8192/5113 1 0 0.75
+niah_multiquery/8192/6158 1 0.25 0
+niah_multivalue/16384/5164 1 1 0.5

@@ -9,7 +9,16 @@
 - PDF 所列排名門檻為 Performance 95，通過門檻後依壓縮率排序。官方 RTX 5090 的單筆時限為 60 秒，涵蓋 prefill、壓縮、序列化、解壓及生成。
 - `assets.pt` 包含以公開文本校準的固定投影、正規化係數、位寬表及公開的 Qwen3-8B KVzap 線性權重。解壓依賴序列化資料、固定參數與模型設定。PDF 的上限為 `compress.py` 1 MiB、`assets.pt` 100 MiB。 [KVzap 權重來源](https://huggingface.co/nvidia/KVzap-linear-Qwen3-8B)
 
-## 70× 全長候選
+## 70× 全長 xKV
+
+每篇文章依四個相鄰層動態計算 xKV 共享因子。Key 投影前逆轉 RoPE，前四個 sink 保留原始 BF16。以均勻量化、DEFLATE 和 TurboQuant 式殘差保存全部位置。問題從還原後的文章末端接續輸入。 [xKV 評測報告](reports/full-length-xkv-70x.md)
+
+```sh
+CUDA_VISIBLE_DEVICES=0,1 HF_HUB_OFFLINE=1 PYTORCH_ALLOC_CONF=expandable_segments:True \
+  sh benchmark_full_length.sh run .cache/document-xkv-run submissions/full-length-xkv-70x
+```
+
+## 70× 全長固定 PCA 候選
 
 候選把 Key 逆轉 RoPE 後投影到聯合 PCA 基底，將 Key 與 Value 係數均勻量化並以 DEFLATE 壓縮，精確保留前四個 sink token。解壓僅使用模型設定與投影資產，按原位置還原完整長度的 BF16 K/V。 [繳交檔案](submissions/full-length-70x) · [評測報告](reports/full-length-kvtc-70x.md)
 
