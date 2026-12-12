@@ -554,7 +554,7 @@ class JointPCAKVCompressor(TransformKVCompressor):
             middle.baddbmm_(correction, _unpack_basis(indices, step).mT)
         return _restore_centers(middle, scale, means)
 
-    def _attention_metadata(self, keys, query, start, stop, anchors):
+    def _attention_metadata(self, keys, query, start, stop, anchors, *, layer_idx=None):
         mass, peaks = _recent_attention(keys, query, start, stop)
         positions = peaks.topk(anchors, sorted=False).indices + start if anchors else None
         return mass, positions
@@ -588,7 +588,9 @@ class JointPCAKVCompressor(TransformKVCompressor):
                 pieces = [[tensor[..., :start, :], tensor[..., stop:, :]] for tensor in layer]
                 if anchors or residual_rank:
                     query = queries[index][..., -self.query_window:, :]
-                    mass, positions = self._attention_metadata(layer[0], query, start, stop, min(anchors, stop - start))
+                    mass, positions = self._attention_metadata(
+                        layer[0], query, start, stop, min(anchors, stop - start), layer_idx=index,
+                    )
                     if residual_rank:
                         weights.append(mass.to(device).unflatten(0, (-1, self._head_group)).mean(dim=1))
                     if anchors:
@@ -733,9 +735,12 @@ def _decode_turbo_latents(payload, width, bits, levels):
 
 
 class KVCompressor(JointPCAKVCompressor):
-    """Calibrated KVTC projection with TurboQuant+ coding of the retained components."""
+    """Full-length KVTC and TurboQuant+ with KVzap-selected BF16 spans."""
 
     profile = (0, 8)  # Value residual rank and exact anchors per KV head.
+    observes_hidden_only = True
+    _span_width = 8
+    _tokens_per_span = 2048
     _asset_version = 3
     _payload_version = 3
 
@@ -743,18 +748,67 @@ class KVCompressor(JointPCAKVCompressor):
         super().__init__(model, tokenizer, assets_path=assets_path)
         self._gqa_anchors = gqa_anchors
         self._deflate = deflate
+        self._observed = {}
+        self._scorer_parameters = {}
+        if self._scorer is not None:
+            expected = (self._heads, model.config.hidden_size)
+            if len(self._scorer) != model.config.num_hidden_layers or any(
+                weight.shape != expected or bias.shape != (self._heads,) for weight, bias in self._scorer
+            ):
+                raise ValueError("KVzap scorer does not match the Qwen3 layers and head dimensions")
 
     def _load_projections(self, data):
         super()._load_projections(data)
         self._block_width = data["block_width"]
         self._bit_plans = data["bit_plans"]
+        self._scorer = data.get("kvzap")
 
     def _component_plan(self, group, component, device, profile):
         bands = self._bit_plans[group][component]
         rank = sum(width for width, _ in bands)
         return self._projection(group, component, device, rank), bands
 
-    def _attention_metadata(self, keys, query, start, stop, anchors):
+    @torch.no_grad()
+    def observe_prefill(self, layer_idx, hidden_states, queries, keys, values):
+        if self._scorer is None:
+            return
+        hidden = hidden_states[0].half()
+        key = layer_idx, hidden.device
+        if key not in self._scorer_parameters:
+            self._scorer_parameters[key] = tuple(tensor.to(hidden.device) for tensor in self._scorer[layer_idx])
+        scores = F.linear(hidden, *self._scorer_parameters[key]).mT.contiguous()
+        self._observed.setdefault(layer_idx, []).append(scores)
+
+    @torch.no_grad()
+    def compress(self, kv, queries, info):
+        try:
+            if self._observed and len(self._observed) != len(kv):
+                raise ValueError("KVzap observations must cover all cache layers")
+            return super().compress(kv, queries, info)
+        finally:
+            self._observed.clear()
+
+    def _kvzap_anchors(self, layer_idx, positions, length, start, stop):
+        chunks = self._observed[layer_idx]
+        scores = (chunks[0] if len(chunks) == 1 else torch.cat(chunks, dim=-1)).to(positions.device)
+        if scores.size(-1) != length:
+            raise ValueError("KVzap observations must cover the full prompt")
+        width = self._span_width
+        available = (stop - start) // width
+        count = min(max(1, length // self._tokens_per_span), available - positions.size(-1))
+        if count <= 0:
+            return positions
+        blocks = scores[..., start:start + available * width].float().unflatten(-1, (-1, width))
+        priority = blocks.amax(dim=-1) + 0.25 * blocks.mean(dim=-1)
+        # The extra column absorbs existing anchors in the trailing partial span.
+        priority = F.pad(priority, (0, 1), value=-torch.inf)
+        priority.scatter_(1, (positions - start) // width, -torch.inf)
+        selected = priority[..., :available].topk(count, sorted=False).indices
+        offsets = torch.arange(width, device=positions.device)
+        spans = (start + selected[..., None] * width + offsets).flatten(-2)
+        return torch.cat((positions, spans), dim=-1)
+
+    def _attention_metadata(self, keys, query, start, stop, anchors, *, layer_idx=None):
         scores = _recent_attention_probabilities(keys, query)[..., start:stop]
         peaks = scores.amax(dim=-2)
         shared_peaks = peaks.amax(dim=1)
@@ -763,7 +817,10 @@ class KVCompressor(JointPCAKVCompressor):
             # Each query head gets slots in the exact anchors of its shared KV head.
             reserved = peaks.topk(quota, sorted=False).indices.flatten(1)
             shared_peaks.scatter_(1, reserved, torch.inf)
-        return None, shared_peaks.topk(anchors, sorted=False).indices + start
+        positions = shared_peaks.topk(anchors, sorted=False).indices + start
+        if layer_idx is not None and layer_idx in self._observed:
+            positions = self._kvzap_anchors(layer_idx, positions, keys.size(-2), start, stop)
+        return None, positions
 
     def _encode_component(self, features, projection, bands, boundaries, residual_rank, weights):
         centered, means = _center_blocks(features)

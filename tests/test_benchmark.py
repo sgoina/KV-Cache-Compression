@@ -96,6 +96,33 @@ class BenchmarkTests(unittest.TestCase):
             for expected, actual in zip(reference, returned, strict=True):
                 torch.testing.assert_close(actual, expected)
 
+    @torch.inference_mode()
+    def test_hidden_only_observer_receives_prompt_in_order(self):
+        case = self
+
+        class Observer:
+            observes_hidden_only = True
+
+            def __init__(self):
+                self.chunks = [[], []]
+
+            def observe(self, layer, hidden, queries, keys, values):
+                case.assertEqual((queries, keys, values), (None, None, None))
+                case.assertEqual(hidden.dtype, torch.bfloat16)
+                self.chunks[layer].append(hidden.clone())
+                hidden.zero_()
+
+        observer = Observer()
+        whole = []
+        reference, _ = prefill(self.model, self.prompt, 1, 3,
+                               observers=(lambda layer, hidden, *_: whole.append(hidden),))
+        streamed, _ = prefill(self.model, self.prompt, 1, 3, observers=(observer.observe,))
+        for expected, chunks in zip(whole, observer.chunks, strict=True):
+            torch.testing.assert_close(expected, torch.cat(chunks, dim=1))
+        for expected, actual in zip(reference, streamed, strict=True):
+            for first, second in zip(expected, actual, strict=True):
+                torch.testing.assert_close(first, second)
+
     def test_match_rules_distinguish_exact_substring_and_partial(self):
         self.assertTrue(answer_scores("  LIMA\n", ["Lima"], "qa")["exact"])
         result = answer_scores("The answer is Lima.", ["Lima"], "qa")

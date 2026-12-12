@@ -170,8 +170,11 @@ def prefill(model, input_ids, window, chunk_size, *, observers=()):
     window = min(window, length) if window > 0 else length
     chunk_size = chunk_size or length
     layers = model.model.layers
+    streamed = tuple(observe for observe in observers
+                     if getattr(getattr(observe, "__self__", None), "observes_hidden_only", False))
+    complete = tuple(observe for observe in observers if observe not in streamed)
     queries = [[] for _ in layers]
-    hidden = [[] for _ in layers] if observers else None
+    hidden = [[] for _ in layers] if complete else None
     rotary_by_device = {}
     rotary = None
     query_start = 0
@@ -186,7 +189,7 @@ def prefill(model, input_ids, window, chunk_size, *, observers=()):
             query = output[:, query_start:].transpose(1, 2)
             query, _ = apply_rotary_pos_emb(query, query, cos, sin)
             # Stage full observations on CPU so all 36 layers can be retained on two T4s.
-            queries[index].append(query.cpu() if observers else query)
+            queries[index].append(query.cpu() if complete else query)
         return hook
 
     def save_rotary(_module, _args, output):
@@ -195,7 +198,11 @@ def prefill(model, input_ids, window, chunk_size, *, observers=()):
 
     def save_hidden(index):
         def hook(_module, _args, kwargs):
-            hidden[index].append(kwargs["hidden_states"].to(device="cpu", copy=True))
+            states = kwargs["hidden_states"]
+            if complete:
+                hidden[index].append(states.to(device="cpu", copy=True))
+            for observe in streamed:
+                observe(index, states.to(dtype=torch.bfloat16, copy=True), None, None, None)
         return hook
 
     cache = None
@@ -208,17 +215,17 @@ def prefill(model, input_ids, window, chunk_size, *, observers=()):
                 hooks.callback(layer.self_attn.register_forward_pre_hook(save_hidden(index), with_kwargs=True).remove)
         for start in (*range(0, final_start, chunk_size), final_start):
             stop = min(start + chunk_size, final_start) if start < final_start else length
-            query_start = 0 if observers else max(0, length - window - start)
+            query_start = 0 if complete else max(0, length - window - start)
             rotary_by_device.clear()
             cache = model.model(input_ids=input_ids[:, start:stop], past_key_values=cache, use_cache=True).past_key_values
     kv = [(layer.keys, layer.values) for layer in cache.layers]
     recent = []
     for index, ((keys, values), chunks) in enumerate(zip(kv, queries, strict=True)):
         query = (chunks[0] if len(chunks) == 1 else torch.cat(chunks, dim=-2)).to(keys.device)
-        if observers:
+        if complete:
             states = torch.cat(hidden[index], dim=1).to(device=keys.device, dtype=torch.bfloat16)
             query = query.to(dtype=torch.bfloat16)
-            for observe in observers:
+            for observe in complete:
                 observe(index, states.clone(), query.clone(), keys.to(dtype=torch.bfloat16, copy=True),
                         values.to(dtype=torch.bfloat16, copy=True))
         recent.append(query[..., -window:, :].contiguous())

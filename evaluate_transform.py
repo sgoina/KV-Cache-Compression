@@ -252,8 +252,12 @@ def encode_cases(args, profiles, directory):
     codecs = [codec_for(profile, model, tokenizer, args) for profile in profiles]
     observers = tuple(codec.observe_prefill for codec in codecs if callable(getattr(codec, "observe_prefill", None)))
     if observers:
-        print(f"Shared prefill timing includes {len(observers)} codec observer(s) and CPU staging", flush=True)
+        print(f"Shared prefill timing includes {len(observers)} codec observer(s)", flush=True)
     windows = [getattr(codec, "query_window", 64) for codec in codecs]
+    references = None
+    if args.reference_manifest is not None:
+        references = {row["name"]: row for row in json.loads(args.reference_manifest.read_text(encoding="utf-8"))}
+        print(f"Reusing uncompressed answers from {args.reference_manifest}", flush=True)
     manifest = directory / "records.json"
     records = json.loads(manifest.read_text(encoding="utf-8")) if args.resume_encode else []
     if records and [entry["profile"] for entry in records[0]["files"]] != json.loads(json.dumps(profiles)):
@@ -271,6 +275,12 @@ def encode_cases(args, profiles, directory):
                     PROMPT_PROTOCOL, digest, limit):
                 raise ValueError("Resume encoding with the same prompt protocol, cases and generation limits")
             continue
+        reused = None
+        if references is not None:
+            reused = references.get(name, {})
+            if (reused.get("protocol"), reused.get("case_sha256"), reused.get("max_new_tokens")) != (
+                    PROMPT_PROTOCOL, digest, limit):
+                raise ValueError(f"Saved reference does not match the prompt and generation limit for {name}")
         start = time.perf_counter()
         input_ids = torch.tensor([ids], device=device)
         effective_windows = [min(window, length) if window > 0 else length for window in windows]
@@ -280,6 +290,8 @@ def encode_cases(args, profiles, directory):
         synchronize(*devices)
         prefill_seconds = time.perf_counter() - start
         raw = sum(tensor.nbytes for layer in kv for tensor in layer)
+        if reused is not None and reused["raw"] != raw:
+            raise ValueError(f"Saved reference was built with different cache dimensions for {name}")
         files = []
         for offset, (profile, codec, window) in enumerate(zip(profiles, codecs, effective_windows, strict=True)):
             path = directory / f"{index}-{offset}.pt"
@@ -296,29 +308,35 @@ def encode_cases(args, profiles, directory):
             print(f"{name} {profile_name(profile)} bytes={files[-1]['size']} encode={encode:.3f}s save={save:.3f}s",
                   flush=True)
         del queries
-        start = time.perf_counter()
-        cast_cache(kv, model.dtype)
-        if kind != "lm":
-            reference = run_qa(model, tokenizer, kv, inputs, targets, limit, length, kind)
+        if reused is not None:
+            del kv
+            reference, tail_reference = reused["reference"], reused["tail"]
+            print(f"{name}, {length} tokens: verified saved reference, prefill={prefill_seconds:.3f}s, "
+                  f"limit={limit}", flush=True)
         else:
-            reference, logits = run_continuation(model, kv, inputs, targets, length)
-            torch.save(logits.cpu(), directory / f"{index}-reference.pt")
-            del logits, kv
-        synchronize(*devices)
-        generate = time.perf_counter() - start
-        tail_reference = None
-        if case.short_ids is not None:
-            short = case.short_ids
-            short_cache, _ = prefill(model, torch.tensor([short], device=device), 1, args.prefill_chunk_size)
-            cast_cache(short_cache, torch.bfloat16)
-            cast_cache(short_cache, model.dtype)
-            tail_reference = run_qa(model, tokenizer, short_cache, short[-1:], targets, limit, len(short), kind)
-            print(f"{name}, {len(short)} tokens: tail score={tail_reference['task']:.4f} "
-                  f"answer={tail_reference['text']!r}", flush=True)
-        details = ({key: value for key, value in reference.items() if key != "tokens"} if kind != "lm"
-                   else reference)
-        print(f"{name}, {length} tokens: reference={details}, prefill={prefill_seconds:.3f}s, "
-              f"generate={generate:.3f}s, limit={limit}, targets={targets if kind != 'lm' else len(targets)}", flush=True)
+            start = time.perf_counter()
+            cast_cache(kv, model.dtype)
+            if kind != "lm":
+                reference = run_qa(model, tokenizer, kv, inputs, targets, limit, length, kind)
+            else:
+                reference, logits = run_continuation(model, kv, inputs, targets, length)
+                torch.save(logits.cpu(), directory / f"{index}-reference.pt")
+                del logits, kv
+            synchronize(*devices)
+            generate = time.perf_counter() - start
+            tail_reference = None
+            if case.short_ids is not None:
+                short = case.short_ids
+                short_cache, _ = prefill(model, torch.tensor([short], device=device), 1, args.prefill_chunk_size)
+                cast_cache(short_cache, torch.bfloat16)
+                cast_cache(short_cache, model.dtype)
+                tail_reference = run_qa(model, tokenizer, short_cache, short[-1:], targets, limit, len(short), kind)
+                print(f"{name}, {len(short)} tokens: tail score={tail_reference['task']:.4f} "
+                      f"answer={tail_reference['text']!r}", flush=True)
+            details = {key: value for key, value in reference.items() if key != "tokens"}
+            print(f"{name}, {length} tokens: reference={details}, prefill={prefill_seconds:.3f}s, "
+                  f"generate={generate:.3f}s, limit={limit}, targets={targets if kind != 'lm' else len(targets)}",
+                  flush=True)
         records.append(dict(name=name, kind=kind, inputs=inputs, targets=targets, length=length,
                             raw=raw, prefill=prefill_seconds, reference=reference, files=files,
                             protocol=PROMPT_PROTOCOL, case_sha256=digest, max_new_tokens=limit, tail=tail_reference))
@@ -476,12 +494,14 @@ if __name__ == "__main__":
     parser.add_argument("--lengths", nargs="+", type=int, default=[4096, 8193, 16384])
     parser.add_argument("--case-start", type=int, default=0)
     parser.add_argument("--payload-directory", type=Path, help="Keep serialized cases in this directory for separate decoding")
+    parser.add_argument("--reference-manifest", type=Path, help="Reuse uncompressed QA answers with identical prompts and caps")
     parser.add_argument("--decode-only", action="store_true", help="Decode the cases saved by a previous run")
     parser.add_argument("--resume-encode", action="store_true", help="Continue encoding after the cases in the saved manifest")
     parser.add_argument("--pca-assets", type=Path, help="Original #247 PCA asset")
     parser.add_argument("--svd-assets", type=Path, help="Joint PCA projection asset for the #503 codec")
     parser.add_argument("--kvtc-assets", type=Path, action="append", help="KVTC projection and learned bit plan")
     parser.add_argument("--codec-package", type=Path, action="append", help="Trusted local submission directory")
+    parser.add_argument("--no-scalar", action="store_true", help="Skip the scalar K3V2 comparison")
     parser.add_argument("--kvtc-ablation", nargs=2, action="append", metavar=("MODE", "ASSETS"),
                         help="Test a KVTC asset in global or deflate mode")
     parser.add_argument("--profile", nargs=4, type=int, action="append",
@@ -496,6 +516,8 @@ if __name__ == "__main__":
         parser.error("Require positive context lengths and non-negative counts and prefill chunk size")
     if not args.decode_only and not (args.retrieval or args.ledger or args.qa_samples or not args.no_continuation):
         parser.error("Select at least one benchmark case")
+    if args.reference_manifest is not None and (not args.no_continuation or not args.reference_manifest.is_file()):
+        parser.error("Provide an existing reference manifest and use --no-continuation to reuse answers")
     packages = list(dict.fromkeys(package.resolve() for package in (args.codec_package or [])))
     if any(not (package / "compress.py").is_file() for package in packages):
         parser.error("Each --codec-package directory must contain compress.py")
@@ -516,7 +538,7 @@ if __name__ == "__main__":
     ablations = args.kvtc_ablation or []
     if any(mode not in ("global", "deflate") for mode, _ in ablations):
         parser.error("Use global or deflate for the KVTC ablation mode")
-    profiles = [None, *(("PCA", *p) for p in pca), *(("SVD", *p) for p in svd),
+    profiles = [*(() if args.no_scalar else (None,)), *(("PCA", *p) for p in pca), *(("SVD", *p) for p in svd),
                 *(("KVTC", str(path), "gqa") for path in kvtc), *(("KVTC", path, mode) for mode, path in ablations),
                 *(("package", str(path)) for path in packages)]
     context = multiprocessing.get_context("spawn")
@@ -529,6 +551,8 @@ if __name__ == "__main__":
         profiles = [entry["profile"] for entry in records[0]["files"]]
         run_worker(context, decode_cases, args, profiles, args.payload_directory)
         raise SystemExit
+    if not profiles:
+        parser.error("Select at least one codec")
     if args.qa_samples:
         download(args.data / "longbench.zip", ARCHIVE_URL)
     print(f"Profiles: {[profile_name(profile) for profile in profiles]}", flush=True)

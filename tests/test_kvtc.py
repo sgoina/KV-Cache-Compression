@@ -57,12 +57,14 @@ class KVTCCodecTests(unittest.TestCase):
         self.assertEqual(set(pooled[0].tolist()), {4, 5, 6, 7})
 
     def test_fresh_decoder_restores_every_position_and_exact_tokens(self):
-        config = SimpleNamespace(head_dim=16, num_hidden_layers=2, num_key_value_heads=2, rope_theta=1e6)
+        config = SimpleNamespace(head_dim=16, num_hidden_layers=2, num_key_value_heads=2, hidden_size=4, rope_theta=1e6)
         model = SimpleNamespace(config=config)
         projection = (torch.ones(1, 64).half(), *_pack_basis(torch.eye(64).unsqueeze(0)))
         bands = (((32, 4), (32, 2)), ((64, 3),))
+        weight = torch.eye(2, config.hidden_size).half()
+        scorer = [(weight, torch.zeros(2).half()) for _ in range(config.num_hidden_layers)]
         assets = dict(version=3, layer_group=2, head_group=2, head_dim=16, num_layers=2, num_heads=2,
-                      block_width=32, groups=[(projection, projection)], bit_plans=[bands])
+                      block_width=32, groups=[(projection, projection)], bit_plans=[bands], kvzap=scorer)
         generator = torch.Generator().manual_seed(425)
         kv = [tuple(torch.randn(1, 2, 309, 16, generator=generator).bfloat16() for _ in range(2)) for _ in range(2)]
         queries = [torch.randn(1, 8, 16, 16, generator=generator).bfloat16() for _ in kv]
@@ -70,13 +72,26 @@ class KVTCCodecTests(unittest.TestCase):
             path = Path(directory) / "assets.pt"
             torch.save(assets, path)
             encoder = KVCompressor(model, None, assets_path=path, deflate=True)
+            plain = encoder.compress(kv, queries, {})
+            spans = []
+            for layer, (positions, *_) in enumerate(plain[-1][0][-1]):
+                blocks = set(((positions - 4) // 8).flatten().tolist())
+                start = 4 + 8 * next(block for block in range(30) if block not in blocks)
+                spans.append(set(range(start, start + 8)))
+                hidden = torch.zeros((1, 309, config.hidden_size), dtype=torch.bfloat16)
+                hidden[:, start:start + 8] = 15
+                encoder.observe_prefill(layer, hidden[:, :140], None, None, None)
+                encoder.observe_prefill(layer, hidden[:, 140:], None, None, None)
             stream = io.BytesIO()
             torch.save(encoder.compress(kv, queries, {}), stream)
+            self.assertFalse(encoder._observed)
             stream.seek(0)
             saved = torch.load(stream, weights_only=True)
             restored = KVCompressor(model, None, assets_path=path).decompress(saved)
         self.assertEqual(len(restored), len(kv))
-        for original, actual, (positions, *_) in zip(kv, restored, saved[-1][0][-1], strict=True):
+        for layer, (original, actual, (positions, *_)) in enumerate(zip(kv, restored, saved[-1][0][-1], strict=True)):
+            for anchors, baseline in zip(positions, plain[-1][0][-1][layer][0], strict=True):
+                self.assertEqual(set(anchors.tolist()), spans[layer] | set(baseline.tolist()))
             index = positions.long()[None, ..., None].expand(-1, -1, -1, config.head_dim)
             for expected, tensor in zip(original, actual, strict=True):
                 self.assertEqual(tensor.shape, expected.shape)
