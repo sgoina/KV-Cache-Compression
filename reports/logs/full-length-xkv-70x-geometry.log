@@ -1,0 +1,3 @@
+length=4096 raw_size=603979776 size=8335363 ratio=72.4599 encode=31.622 restore=0.791
+K/V ranks by group [[80, 80], [80, 80], [80, 80], [80, 80], [80, 80], [80, 80], [80, 80], [80, 80], [80, 80]]
+36 complete BF16 layers, finite values, four exact sink positions
