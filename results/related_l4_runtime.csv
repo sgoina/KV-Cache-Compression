@@ -1,0 +1,4 @@
+candidate,n,mean_encode_s,mean_decode_s,mean_generation_s,max_gpu_mib
+BF16,22,0.0,0.0,2.865,18224.8
+AC70,22,4.885,0.481,2.562,18178.9
+AC100Z,22,5.436,1.774,2.552,18178.9

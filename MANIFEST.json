@@ -1,0 +1,58 @@
+{
+  "assets": {
+    "1411c1007dd65c8d0d25024a8c2fa1fa8b1c24a548aef3c6e952f385b8cff15e": {
+      "bytes": 94393385,
+      "path": "assets/1411c1007dd65c8d0d25024a8c2fa1fa8b1c24a548aef3c6e952f385b8cff15e.pt"
+    }
+  },
+  "baseline_commit": "80e4c89aa948b9e53c0f39c853f6b4d67a543a04",
+  "candidates": {
+    "AC100Z": {
+      "assets_sha256": "1411c1007dd65c8d0d25024a8c2fa1fa8b1c24a548aef3c6e952f385b8cff15e",
+      "compress": "candidates/AC100Z/compress.py",
+      "compress_bytes": 27392,
+      "compress_sha256": "3a85bf950fcd490506129a81218e018a73f813df995e69cc09f8cac0f8231485",
+      "source": "submissions/route_claude_ac100z",
+      "status": "snapshot"
+    },
+    "AC125H": {
+      "assets_sha256": "1411c1007dd65c8d0d25024a8c2fa1fa8b1c24a548aef3c6e952f385b8cff15e",
+      "compress": "candidates/AC125H/compress.py",
+      "compress_bytes": 34693,
+      "compress_sha256": "cb4b0db85629b0a6362aea9d7fcef8d706846f4b4bdc31563415a63f4edf8c65",
+      "source": "submissions/route_claude_ac125h",
+      "status": "snapshot"
+    },
+    "AC150H": {
+      "assets_sha256": "1411c1007dd65c8d0d25024a8c2fa1fa8b1c24a548aef3c6e952f385b8cff15e",
+      "compress": "candidates/AC150H/compress.py",
+      "compress_bytes": 34693,
+      "compress_sha256": "7b740f5d7a627c5469e921c0ab868acc9515946420735fa9c2ff58fc74f55ffd",
+      "source": "submissions/route_claude_ac150h",
+      "status": "snapshot"
+    },
+    "AC200H": {
+      "assets_sha256": "1411c1007dd65c8d0d25024a8c2fa1fa8b1c24a548aef3c6e952f385b8cff15e",
+      "compress": "candidates/AC200H/compress.py",
+      "compress_bytes": 34692,
+      "compress_sha256": "b21fc381d1efe36e3265eacdfcd8d75fab6a59b6e35c3e8c49d13e84461e6049",
+      "source": "submissions/route_claude_ac200h",
+      "status": "snapshot"
+    },
+    "AC70": {
+      "assets_sha256": "1411c1007dd65c8d0d25024a8c2fa1fa8b1c24a548aef3c6e952f385b8cff15e",
+      "compress": "candidates/AC70/compress.py",
+      "compress_bytes": 27396,
+      "compress_sha256": "380cd0548a53168176ff8c83e1b00ea032ac017a1bac86c14cd564dfbb7be3b9",
+      "source": "submissions/route_claude_ac70_base",
+      "status": "snapshot"
+    }
+  },
+  "official_baseline": {
+    "performance": 97.11,
+    "ratio": 71.5,
+    "submission": 1328
+  },
+  "schema": 1,
+  "upstream": "https://github.com/sgoina/KV-Cache-Compression"
+}

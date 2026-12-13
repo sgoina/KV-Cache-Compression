@@ -1,0 +1,7 @@
+candidate,exact_pct,substring_pct,f1,qa_proxy,source
+BF16,31.8,59.1,0.428,100.0,team-supplied L4 H-family console
+AC70,22.7,59.1,0.401,100.0,team-supplied L4 H-family console
+AC100Z,22.7,63.6,0.409,107.69,team-supplied L4 H-family console
+AC125H,18.2,50.0,0.333,84.62,team-supplied L4 H-family console
+AC150H,18.2,54.5,0.342,92.31,team-supplied L4 H-family console
+AC200H,9.1,27.3,0.22,46.15,team-supplied L4 H-family console

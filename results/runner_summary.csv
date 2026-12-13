@@ -1,0 +1,7 @@
+candidate,aggregate_ratio,relative_task_pct,relative_f1_pct,source
+BF16,1.0,100.0,100.0,team-supplied L4 H-family summary
+AC70,71.505,99.7,91.73,team-supplied L4 H-family summary
+AC100Z,100.147,103.28,93.58,team-supplied L4 H-family summary
+AC125H,125.375,84.48,75.12,team-supplied L4 H-family summary
+AC150H,150.563,82.24,76.79,team-supplied L4 H-family summary
+AC200H,200.938,35.07,45.09,team-supplied L4 H-family summary

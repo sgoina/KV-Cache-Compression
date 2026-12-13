@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 382" role="img" aria-labelledby="title desc">
+<title id="title">Relative F1</title><desc id="desc">Dashed line · BF16 = 100% · Runner F1 scoring</desc>
+<rect width="810" height="382" rx="12" fill="#f8fafc"/>
+<text x="26" y="38" font-size="24" font-weight="700">Relative F1</text>
+<style>text{font-family:system-ui,sans-serif;fill:#172033}.note{fill:#38495e;font-size:13px}.lab{font-size:14px}</style>
+<text class="note" x="26" y="62">Colab L4 · 22 query-agnostic cases · Local QA ≠ Official Performance</text>
+<text class="lab" x="26" y="106">AC70 · Original AutoCache</text>
+<rect x="227" y="88" width="328.70" height="25" rx="3" fill="#1d4ed8"/>
+<text class="lab" x="565.70" y="106">91.73%</text>
+<text class="lab" x="26" y="152">AC100Z</text>
+<rect x="227" y="134" width="335.33" height="25" rx="3" fill="#167d79"/>
+<text class="lab" x="572.33" y="152">93.58%</text>
+<text class="lab" x="26" y="198">AC125H</text>
+<rect x="227" y="180" width="269.18" height="25" rx="3" fill="#5c7089"/>
+<text class="lab" x="506.18" y="198">75.12%</text>
+<text class="lab" x="26" y="244">AC150H</text>
+<rect x="227" y="226" width="275.16" height="25" rx="3" fill="#5c7089"/>
+<text class="lab" x="512.16" y="244">76.79%</text>
+<text class="lab" x="26" y="290">AC200H</text>
+<rect x="227" y="272" width="161.57" height="25" rx="3" fill="#5c7089"/>
+<text class="lab" x="398.57" y="290">45.09%</text>
+<line x1="585.33" y1="82" x2="585.33" y2="305" stroke="#172033" stroke-dasharray="4 5" opacity=".8"/>
+<text class="note" x="26" y="358">Dashed line · BF16 = 100% · Runner F1 scoring</text></svg>
