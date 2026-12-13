@@ -4,14 +4,15 @@ from types import SimpleNamespace
 import sys
 import torch
 import time
-import importlib.util
+import os
 from transformers import AutoConfig
 from evaluate_transform import codec_for
 
-D = Path('.cache/ac-entropy')
+D = Path(os.environ.get('OUT', '.cache/ac-entropy'))
 BASE = 'submissions/autocache-70x'
 NEW = 'submissions/autocache-entropy'
-model=SimpleNamespace(config=AutoConfig.from_pretrained(Path.home()/'Edge_AI/models/Qwen3-8B',local_files_only=True))
+model=SimpleNamespace(config=AutoConfig.from_pretrained(
+    os.environ.get('MODEL', str(Path.home()/'Edge_AI/models/Qwen3-8B')), local_files_only=True))
 base=codec_for(('package',BASE),model,None,None)
 new=codec_for(('package',NEW),model,None,None)
 m=sys.modules[type(new).__module__]

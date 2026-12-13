@@ -1,0 +1,21 @@
+[test-unit]
+integer streams, adversarial wrap-around and tail lengths OK
+[test-encode]
+synthetic 257 base 0.999 0.011
+synthetic 257 new 0.999 0.001
+synthetic 1024 base 70.856 3.772
+synthetic 1024 new 86.048 2.076
+synthetic 4099 base 71.366 2.335
+synthetic 4099 new 83.466 2.104
+[test-decode]
+independent synthetic 257 bitwise OK
+independent synthetic 1024 bitwise OK
+independent synthetic 4099 bitwise OK
+[test-bench]
+3 baseline 5.913 new 3.898 ratio 87.083 bitwise OK
+0 baseline 12.786 new 11.432 ratio 105.262 bitwise OK
+17 baseline 20.184 new 17.057 ratio 86.923 bitwise OK
+[cold-encode]
+{'encode': 22.804152705997694, 'save': 0.04516779699770268, 'peak': 1230884352, 'raw': 2415919104, 'actual': 28750993}
+[cold-decode]
+{'load': 0.03941180898982566, 'decode': 4.136996760003967, 'peak': 3604848640, 'bitwise': True}
