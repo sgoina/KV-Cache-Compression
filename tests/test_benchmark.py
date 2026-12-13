@@ -5,9 +5,10 @@ from types import SimpleNamespace
 import unittest
 
 import torch
-from transformers import Qwen3Config, Qwen3ForCausalLM
+from transformers import AttentionInterface, Qwen3Config, Qwen3ForCausalLM
+from transformers.masking_utils import ALL_MASK_ATTENTION_FUNCTIONS, AttentionMaskInterface
 
-from benchmark import cast_cache, greedy, measure_cache, prefill
+from benchmark import cast_cache, greedy, greedy_after_question, grouped_sdpa, measure_cache, prefill
 from evaluate_transform import answer_scores, decode_cases, run_continuation
 
 
@@ -32,6 +33,44 @@ class BenchmarkTests(unittest.TestCase):
         rng = torch.Generator().manual_seed(11)
         modified = [(keys, torch.randn(values.shape, generator=rng) * 5) for keys, values in full]
         self.assertNotEqual(greedy(model, prompt[:, -1:], modified, 1, position_start=8), [expected])
+
+    @torch.inference_mode()
+    def test_question_and_generated_tokens_follow_the_restored_document_positions(self):
+        context, question = self.prompt[:, :5], self.prompt[:, 5:]
+        document = self.model.model(context, use_cache=True).past_key_values
+        pairs = [(layer.keys, layer.values) for layer in document.layers]
+        expected = self.model(self.prompt, logits_to_keep=1).logits.argmax(dim=-1).item()
+        calls = []
+
+        def observe(_model, _args, kwargs):
+            calls.append((kwargs["input_ids"].tolist(), kwargs["position_ids"].tolist(),
+                          kwargs["past_key_values"].get_seq_length()))
+
+        with self.model.register_forward_pre_hook(observe, with_kwargs=True):
+            tokens = greedy_after_question(self.model, question, pairs, 3, context_length=5)
+
+        self.assertEqual(tokens[0], expected)
+        self.assertEqual(calls, [
+            (question.tolist(), [[5, 6, 7]], 5),
+            ([[tokens[0]]], [[8]], 8),
+            ([[tokens[1]]], [[9]], 9),
+        ])
+
+    @torch.inference_mode()
+    def test_grouped_sdpa_and_preallocated_prefill_agree_with_standard_sdpa(self):
+        reference, queries = prefill(self.model, self.prompt, 4, 3)
+        mode = "test_grouped_sdpa"
+        AttentionInterface.register(mode, grouped_sdpa)
+        AttentionMaskInterface.register(mode, ALL_MASK_ATTENTION_FUNCTIONS["sdpa"])
+        self.model.set_attn_implementation(mode)
+        actual, grouped_queries = prefill(self.model, self.prompt, 4, 3, preallocate=True)
+        for expected, layer, query, actual_query in zip(reference, actual, queries, grouped_queries, strict=True):
+            for baseline, tensor in zip(expected, layer, strict=True):
+                torch.testing.assert_close(tensor, baseline)
+            torch.testing.assert_close(actual_query, query)
+        expected = greedy(self.model, self.prompt[:, -1:], actual, 5, position_start=8)
+        self.model.set_attn_implementation("sdpa")
+        self.assertEqual(greedy(self.model, self.prompt[:, -1:], reference, 5, position_start=8), expected)
 
     @torch.inference_mode()
     def test_ragged_masks_keep_repeats_and_the_original_rope_positions(self):

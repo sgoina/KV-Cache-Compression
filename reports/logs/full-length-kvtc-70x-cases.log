@@ -1,0 +1,34 @@
+longbench.zip: sha256=cb45b11a4133c6bc1d6a44b0f8e701335ff1e543195db1103472e575857f7f64 https://huggingface.co/datasets/zai-org/LongBench/resolve/main/data.zip
+RULER niah_single_1/8192/157 T=7851 question=40 limit=128 sha256=dce676fbb4e9d5d01ada64a11ffc4eab96678a78fa645bf65a67339d7beecbd0
+RULER niah_multikey_2/8192/757 T=9325 question=42 limit=128 sha256=b65f278c8c915c56b59fd37fd5846fbfa4c49c37ff915f5d85b8ef6ae78c9e36
+RULER fwe/8192/1052 T=8031 question=56 limit=50 sha256=6751f8a52552ffa96426c59c1e8536df6d367f43078c297bf276cd039712f31b
+RULER qa_1/8192/1657 T=6037 question=53 limit=32 sha256=17bb0ee87d7ac33c7ead76399606cb8b5f9a2e47ad5aa453862ed427935383f7
+RULER niah_single_3/8192/2060 T=8055 question=40 limit=128 sha256=0c2f3848e94858cecbed2e5d540cfb4a2cb1110f7f575468795a1aafc29799f8
+RULER niah_multikey_1/8192/2803 T=7510 question=42 limit=128 sha256=f4b1a0f06d581e26842655b8bc15adc796f1432e68a55fa4547803079280aa75
+RULER niah_single_2/8192/3306 T=8033 question=44 limit=128 sha256=38ec8f3f320d220aad58f7d88eb7284a5e6645381d8c750209e3f0b697a43c15
+RULER cwe/8192/3840 T=11075 question=43 limit=120 sha256=d2e45e1173d6b7eb544ed4bc5f8b7439af56146f7c2ceb890d63e70caff6d31c
+RULER qa_2/8192/4007 T=6601 question=55 limit=32 sha256=fb3caddea2c9586ebf4a76dff6690a6a6fce589855dfcef6f344cb4745f8395b
+RULER vt/8192/4850 T=7884 question=67 limit=30 sha256=2780cd5b7ec4374f295d8f334494c893023964341f0d150fc0257007c9998c97
+RULER niah_multivalue/8192/5113 T=7516 question=47 limit=128 sha256=9887397a01f6a1d9b27ceadb5fd3ae1ac0b59a3cdf2119af66135cbf5b77db45
+RULER niah_multikey_3/8192/5931 T=9618 question=98 limit=128 sha256=a0c531ed4daa0238a571d72dc7e27d656b096ea2bc848f856195778d545eb183
+RULER niah_multiquery/8192/6158 T=7510 question=79 limit=128 sha256=10b31db8e6d8232f1e3f7341d9c6222c306f018fe7037b999d9ea230880c4ed1
+RULER niah_single_1/16384/470 T=15651 question=40 limit=128 sha256=3511e6fbb4119eff17958fdfacbd84118c0acab118daf6432f631514ba9df31b
+RULER niah_multikey_2/8192/655 T=9327 question=42 limit=128 sha256=f0491a61faadc59be641af974640eb9a7b875401fde4ef73bf96276fef14538f
+RULER fwe/16384/1434 T=13920 question=56 limit=50 sha256=271790cd9896db1d260f8e1a8669e89c71253124b0f8eef87221523b3866027a
+RULER qa_1/16384/1968 T=12548 question=47 limit=32 sha256=f3cf6293833cb8e7c2a1cfe1482c4e2b813b245325d1390bc8bbb6ac260d6120
+RULER niah_single_3/16384/2301 T=15940 question=42 limit=128 sha256=f062ecad1819ed8f29892c67d7ef23b440ba4a3078b5acccda20871bc27b0eb8
+RULER niah_multikey_1/16384/2959 T=15979 question=44 limit=128 sha256=78f721838b4dcb391fe3c15ccbd452210137f79e08eb16a7bcd0da880a61a2c1
+RULER niah_single_2/16384/3093 T=15914 question=44 limit=128 sha256=feff16c34e867b44bfa5b8eb1c9cbef8c11cd40f0e4ec63c42a6cc697febe77d
+RULER cwe/8192/3862 T=11023 question=43 limit=120 sha256=c40bd48dd660515b5e91795e303b18f1a0c3acaf0db46082ca01b6056e4aaafc
+RULER qa_2/16384/4459 T=14910 question=70 limit=32 sha256=32435dc0bba070e974873f13bd8a3f7840f74bab896e0e2c15f09dfb7b958a17
+RULER vt/16384/4826 T=16278 question=67 limit=30 sha256=93010599a4ea18926f38c8dbd0d7e264f1f6ca1f1f546f42620092898964fe5f
+RULER niah_multivalue/16384/5164 T=15979 question=43 limit=128 sha256=cac9caba678fe8efe71337549634640800bd4ffc0bf9d64b346191f5e4ac378f
+RULER niah_multikey_3/8192/5843 T=9565 question=94 limit=128 sha256=3f6373040b9cdc929d53e96e6862b5b2380563b9b3652a8aae8061d421d7272c
+RULER niah_multiquery/16384/6154 T=15979 question=75 limit=128 sha256=4802e3d930fbcb068a09ccb96304cbd24f82cbc0b0c2eeee27b072a40336fded
+LongBench 2wikimqa/11 T=5693 question=27 limit=96 sha256=5a166ad36b1590475321940fb3e170417138208b977362f9288686f33ad1a83d
+LongBench hotpotqa/31 T=15282 question=34 limit=96 sha256=5f5acff9a05d03b17c48e8952c8fadd98f1accb54427054f30ce256c57bc6cde
+LongBench triviaqa/27 T=4376 question=1389 limit=64 sha256=81618e46e5e81b9717c4ba12f08782272f837a44b1c400cb01959a7f774c4510
+LongBench multifieldqa_en/118 T=8976 question=25 limit=128 sha256=3803e54c20b1f68a233a7f573148603423e6c7f55c09ec5e1040d72a1315106c
+LongBench musique/114 T=15377 question=30 limit=96 sha256=edaf6980765d2a5333a7371e8fe7f550a2c796e235419bb757bb33deccfa28d0
+LongBench qasper/144 T=4285 question=20 limit=96 sha256=6c702d4ea50e6571e6b4f001112db70f4dfb19076a060abec53d0ad219979ee0
+All 32 full prompt IDs, expected answers and caps match the previous benchmark hashes.

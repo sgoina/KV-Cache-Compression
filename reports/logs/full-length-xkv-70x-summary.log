@@ -1,0 +1,25 @@
+Verified 32 replays with all document positions present for 783, full-length-xkv-70x, xkv-document-salience.
+Matched 32 prompt, answer, and cap hashes against the reference manifest.
+BF16 score agrees on 32/32 cases
+BF16 first_token agrees on 32/32 cases
+BF16 text agrees on 32/32 cases
+RULER (26 cases), BF16=87.3077
+  783: score=86.9231, relative=99.5595, ratio=15.2372x, substring=88.46%, first_token=26/26
+  full-length-xkv-70x: score=74.4231, relative=85.2423, ratio=72.1006x, substring=80.77%, first_token=24/26
+  xkv-document-salience: score=69.0385, relative=79.0749, ratio=72.1110x, substring=73.08%, first_token=23/26
+LongBench (6 cases), BF16=32.3787
+  783: score=30.8991, relative=95.4304, ratio=14.9950x, substring=66.67%, first_token=6/6
+  full-length-xkv-70x: score=19.8306, relative=61.2460, ratio=71.9140x, substring=16.67%, first_token=6/6
+  xkv-document-salience: score=17.3916, relative=53.7132, ratio=71.9120x, substring=33.33%, first_token=6/6
+RULER retrieval (16 cases), BF16=100.0000
+  783: score=100.0000, relative=100.0000, ratio=15.2573x, substring=100.00%, first_token=16/16
+  full-length-xkv-70x: score=82.8125, relative=82.8125, ratio=71.9658x, substring=87.50%, first_token=15/16
+  xkv-document-salience: score=70.3125, relative=70.3125, ratio=71.9835x, substring=75.00%, first_token=14/16
+RULER with at least 12,000 document tokens (10 cases), BF16=90.0000
+  783: score=90.0000, relative=100.0000, ratio=15.4674x, substring=90.00%, first_token=10/10
+  full-length-xkv-70x: score=90.0000, relative=100.0000, ratio=72.2639x, substring=90.00%, first_token=8/10
+  xkv-document-salience: score=85.0000, relative=94.4444, ratio=72.2851x, substring=90.00%, first_token=8/10
+Mean seconds excluding the first case. Maximum and timeout count use every case.
+  783: encode=0.154, restore=0.128, codec=0.282, save+load=0.407, total=15.031, max=30.519, over_60=0
+  full-length-xkv-70x: encode=5.236, restore=0.686, codec=5.923, save+load=0.128, total=20.771, max=38.230, over_60=0
+  xkv-document-salience: encode=5.472, restore=0.689, codec=6.162, save+load=0.129, total=21.292, max=36.204, over_60=0

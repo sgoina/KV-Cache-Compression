@@ -163,7 +163,36 @@ def make_prompt(tokenizer, length, case):
     return ids, answer
 
 
-def prefill(model, input_ids, window, chunk_size, *, observers=()):
+def _preallocated_cache(config, capacity):
+    from transformers import DynamicCache
+
+    class PreallocatedCache(DynamicCache):
+        def __init__(self):
+            super().__init__(config=config)
+            self.buffers = {}
+
+        def update(self, key_states, value_states, layer_idx, cache_kwargs=None):
+            layer = self.layers[layer_idx]
+            start = layer.get_seq_length()
+            stop = start + key_states.size(-2)
+            if not layer.is_initialized:
+                layer.lazy_initialization(key_states)
+                self.buffers[layer_idx] = tuple(
+                    tensor.new_empty((*tensor.shape[:-2], capacity, tensor.size(-1)))
+                    for tensor in (key_states, value_states)
+                )
+            keys, values = self.buffers[layer_idx]
+            keys[..., start:stop, :].copy_(key_states)
+            values[..., start:stop, :].copy_(value_states)
+            layer.keys, layer.values = keys[..., :stop, :], values[..., :stop, :]
+            return layer.keys.to(key_states.device), layer.values.to(value_states.device)
+
+    if any(kind != "full_attention" for kind in config.layer_types):
+        raise ValueError("Preallocated replay requires all layers to use full attention")
+    return PreallocatedCache()
+
+
+def prefill(model, input_ids, window, chunk_size, *, observers=(), preallocate=False):
     from transformers.models.qwen3.modeling_qwen3 import apply_rotary_pos_emb
 
     length = input_ids.size(-1)
@@ -205,7 +234,7 @@ def prefill(model, input_ids, window, chunk_size, *, observers=()):
                 observe(index, states.to(dtype=torch.bfloat16, copy=True), None, None, None)
         return hook
 
-    cache = None
+    cache = _preallocated_cache(model.config, length) if preallocate else None
     final_start = max(0, length - chunk_size)
     with ExitStack() as hooks:
         hooks.callback(model.model.rotary_emb.register_forward_hook(save_rotary).remove)
@@ -230,6 +259,16 @@ def prefill(model, input_ids, window, chunk_size, *, observers=()):
                         values.to(dtype=torch.bfloat16, copy=True))
         recent.append(query[..., -window:, :].contiguous())
     return kv, recent
+
+
+def tokenize_with_context_boundary(tokenizer, text, boundary):
+    """Keep the original full prompt IDs and assign any boundary-spanning token to the suffix."""
+    encoded = tokenizer(text, add_special_tokens=False, return_offsets_mapping=True, verbose=False)
+    length = next((index for index, (_, end) in enumerate(encoded["offset_mapping"]) if end > boundary),
+                  len(encoded["input_ids"]))
+    if not 0 < length < len(encoded["input_ids"]):
+        raise ValueError("The document and question must both contain tokens")
+    return encoded["input_ids"], length
 
 
 def cache_from_pairs(config, kv, *, read_only=False):
@@ -338,6 +377,63 @@ def greedy(model, seed, kv, limit, *, position_start, replay_prompt=True):
     return tokens
 
 
+def greedy_after_question(model, question, kv, limit, *, context_length):
+    """Append the unseen question and generate from its last position's logits."""
+    cache = cache_from_pairs(model.config, kv)
+    kv.clear()
+    position = context_length + question.size(-1)
+    positions = torch.arange(context_length, position, device=question.device).unsqueeze(0)
+    logits = model(input_ids=question, position_ids=positions, past_key_values=cache,
+                   use_cache=True, logits_to_keep=1).logits
+    seed = logits[:, -1:].argmax(dim=-1).to(question.device)
+    eos = model.generation_config.eos_token_id
+    stop_ids = {eos} if isinstance(eos, int) else set(eos or [])
+    tokens = []
+    for step in range(limit):
+        token = seed.item()
+        if token in stop_ids:
+            break
+        tokens.append(token)
+        if step + 1 < limit:
+            logits = model(input_ids=seed, position_ids=torch.full_like(seed, position + step),
+                           past_key_values=cache, attention_mask={"full_attention": None},
+                           use_cache=True, logits_to_keep=1).logits
+            seed = logits[:, -1:].argmax(dim=-1).to(question.device)
+    return tokens
+
+
+def grouped_sdpa(module, query, key, value, attention_mask, dropout=0.0, scaling=None, **kwargs):
+    """Run Qwen GQA without allocating a copy of the full KV cache per query group."""
+    batch, query_heads, steps, width = query.shape
+    group_shape = (key.size(1), module.num_key_value_groups)
+    queries = query.unflatten(1, group_shape)
+    mask = attention_mask
+    if mask is not None:
+        length = key.size(-2)
+        mask = mask[..., :length]
+        if mask.stride(-2) % 8:
+            mask = torch.nn.functional.pad(mask, (0, -length % 8))[..., :length]
+        if mask.size(1) == query_heads:
+            mask = mask.unflatten(1, group_shape)
+
+    def attend(query_rows, bias, causal=False):
+        return torch.nn.functional.scaled_dot_product_attention(
+            query_rows, key, value, attn_mask=bias, dropout_p=dropout, scale=scaling, is_causal=causal,
+        )
+
+    if steps == 1:
+        if mask is not None and mask.ndim == 5:
+            mask = mask.squeeze(-2)
+        output = attend(queries.squeeze(-2), mask)
+        return output.reshape(batch, 1, query_heads, width), None
+
+    causal = mask is None and kwargs.get("is_causal", module.is_causal)
+    values = [attend(rows, mask[:, :, index] if mask is not None and mask.ndim == 5 else mask, causal)
+              for index, rows in enumerate(queries.unbind(2))]
+    output = torch.stack(values, dim=2).flatten(1, 2).transpose(1, 2).contiguous()
+    return output, None
+
+
 def load_model(args):
     from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
 
@@ -349,7 +445,9 @@ def load_model(args):
         config = AutoConfig.from_pretrained(args.model, local_files_only=True)
         if gpu_count != 2 or not 0 < first_gpu_layers < config.num_hidden_layers:
             raise ValueError("The layer split requires two visible CUDA devices and a nonempty split")
-        device_map = {"model.embed_tokens": 0, "model.rotary_emb": 0, "model.norm": 0, "lm_head": 0}
+        logits_device = int(getattr(args, "last_gpu_logits", False))
+        device_map = {"model.embed_tokens": 0, "model.rotary_emb": 0, "model.norm": logits_device,
+                      "lm_head": logits_device}
         device_map.update({f"model.layers.{i}": int(i >= first_gpu_layers) for i in range(config.num_hidden_layers)})
         placement = {"device_map": device_map}
     elif gpu_count > 1 or args.gpu_memory:
@@ -372,8 +470,16 @@ def load_model(args):
         dtype = torch.float16 if legacy_gpu else torch.bfloat16
     else:
         dtype = dtypes[args.model_dtype]
+    attention = "sdpa"
+    if getattr(args, "grouped_attention", False):
+        from transformers import AttentionInterface
+        from transformers.masking_utils import AttentionMaskInterface, ALL_MASK_ATTENTION_FUNCTIONS
+
+        attention = "benchmark_grouped_sdpa"
+        AttentionInterface.register(attention, grouped_sdpa)
+        AttentionMaskInterface.register(attention, ALL_MASK_ATTENTION_FUNCTIONS["sdpa"])
     model = AutoModelForCausalLM.from_pretrained(
-        args.model, dtype=dtype, attn_implementation="sdpa", local_files_only=True, **placement,
+        args.model, dtype=dtype, attn_implementation=attention, local_files_only=True, **placement,
     ).eval()
     devices = sorted(
         {weight.device for weight in model.parameters() if weight.is_cuda},
@@ -383,13 +489,24 @@ def load_model(args):
     layer_devices = Counter(str(layer.self_attn.q_proj.weight.device) for layer in model.model.layers)
     print(f"Loaded {dtype} model in {time.perf_counter() - start:.2f}s", flush=True)
     print(f"Decoder layers by device: {dict(layer_devices)}", flush=True)
+    print(f"Model parameter devices: {sorted({str(weight.device) for weight in model.parameters()})}, "
+          f"attention: {attention}", flush=True)
     return model, tokenizer, devices
 
 
-def cast_cache(kv, dtype):
+def cast_cache(kv, dtype, devices=None):
     # Convert a layer at a time to keep only one full cache live.
     for index, (keys, values, *masks) in enumerate(kv):
-        kv[index] = (keys.to(dtype=dtype), values.to(dtype=dtype), *masks)
+        device = keys.device if devices is None else devices[index]
+        kv[index] = (keys.to(device=device, dtype=dtype), values.to(device=device, dtype=dtype),
+                     *(mask.to(device=device) for mask in masks))
+
+
+def decoder_devices(model):
+    first = model.get_input_embeddings().weight.device
+    # Accelerate executes a CPU-offloaded layer with meta weights on the input device.
+    devices = [layer.self_attn.q_proj.weight.device for layer in model.model.layers]
+    return [first if device.type == "meta" else device for device in devices]
 
 
 def report_cuda_peaks(devices):

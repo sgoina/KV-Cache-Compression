@@ -1,0 +1,188 @@
+--- pilot.log ---
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Direct-read model-00001-of-00005.safetensors, verified in 18.55s
+
+Loading checkpoint shards:  20%|██        | 1/5 [00:24<01:37, 24.32s/it]Direct-read model-00002-of-00005.safetensors, verified in 18.19s
+
+Loading checkpoint shards:  40%|████      | 2/5 [00:48<01:12, 24.12s/it]Direct-read model-00003-of-00005.safetensors, verified in 17.71s
+
+Loading checkpoint shards:  60%|██████    | 3/5 [01:11<00:47, 23.84s/it]Direct-read model-00004-of-00005.safetensors, verified in 15.18s
+
+Loading checkpoint shards:  80%|████████  | 4/5 [01:31<00:22, 22.26s/it]Direct-read model-00005-of-00005.safetensors, verified in 5.81s
+
+Loading checkpoint shards: 100%|██████████| 5/5 [01:39<00:00, 16.95s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [01:39<00:00, 19.83s/it]
+Loaded torch.float16 model in 101.49s
+Decoder layers by device: {'cuda:0': 18, 'cuda:1': 18}
+Model parameter devices: ['cuda:0', 'cuda:1'], attention: benchmark_grouped_sdpa
+longbench.zip: sha256=cb45b11a4133c6bc1d6a44b0f8e701335ff1e543195db1103472e575857f7f64 https://huggingface.co/datasets/zai-org/LongBench/resolve/main/data.zip
+RULER niah_single_1/8192/157 (7851+40 tokens): full-length-dckv-70x=71.178x, patch34=71.631x, BF16=1.0000, prefill=7.199s
+RULER niah_multikey_2/8192/757 (9325+42 tokens): full-length-dckv-70x=71.639x, patch34=72.047x, BF16=1.0000, prefill=8.339s
+RULER niah_multikey_1/8192/2803 (7510+42 tokens): full-length-dckv-70x=71.564x, patch34=72.103x, BF16=1.0000, prefill=6.427s
+RULER cwe/8192/3840 (11075+43 tokens): full-length-dckv-70x=71.062x, patch34=71.505x, BF16=0.9000, prefill=10.649s
+RULER niah_multivalue/8192/5113 (7516+47 tokens): full-length-dckv-70x=70.776x, patch34=71.270x, BF16=1.0000, prefill=6.510s
+RULER niah_multiquery/8192/6158 (7510+79 tokens): full-length-dckv-70x=71.535x, patch34=72.031x, BF16=1.0000, prefill=6.567s
+RULER qa_1/16384/1968 (12548+47 tokens): full-length-dckv-70x=71.059x, patch34=71.425x, BF16=1.0000, prefill=12.758s
+RULER niah_single_2/16384/3093 (15914+44 tokens): full-length-dckv-70x=71.017x, patch34=71.508x, BF16=1.0000, prefill=17.807s
+RULER niah_multivalue/16384/5164 (15979+43 tokens): full-length-dckv-70x=71.191x, patch34=71.505x, BF16=1.0000, prefill=17.930s
+LongBench 2wikimqa/11 (5693+27 tokens): full-length-dckv-70x=71.959x, patch34=72.388x, BF16=0.3750, prefill=4.647s
+LongBench hotpotqa/31 (15282+34 tokens): full-length-dckv-70x=71.221x, patch34=71.577x, BF16=0.2105, prefill=17.099s
+cuda:0 peak allocated=11.61 GiB, reserved=12.00 GiB
+cuda:1 peak allocated=11.61 GiB, reserved=12.20 GiB
+RULER niah_single_1/8192/157 full-length-dckv-70x: score=1.0000, ratio=71.178x, retained=100.00%, answer=":\n\n**5679639**\n\nThis number was explicitly stated in the text:\n\n> **One of the special magic numbers for broken-captor is: 5679639.**\n\nLet me know if you'd like to quiz you about this number!"
+RULER niah_single_1/8192/157 patch34: score=1.0000, ratio=71.631x, retained=100.00%, answer=':\n\n**5679639**'
+RULER niah_multikey_2/8192/757 full-length-dckv-70x: score=0.0000, ratio=71.639x, retained=100.00%, answer='**2189763**.'
+RULER niah_multikey_2/8192/757 patch34: score=0.0000, ratio=72.047x, retained=100.00%, answer='**9848574**.'
+RULER niah_multikey_1/8192/2803 full-length-dckv-70x: score=0.0000, ratio=71.564x, retained=100.00%, answer='**69420**.'
+RULER niah_multikey_1/8192/2803 patch34: score=0.0000, ratio=72.103x, retained=100.00%, answer='**624357**.'
+RULER cwe/8192/3840 full-length-dckv-70x: score=0.9000, ratio=71.062x, retained=100.00%, answer='1. overjoyed  \n2. do  \n3. armchair  \n4. colt  \n5. robin  \n6. hardcover  \n7. motivation  \n8. sideboard  \n9. solidarity  \n10. do'
+RULER cwe/8192/3840 patch34: score=0.9000, ratio=71.505x, retained=100.00%, answer='1. overjoyed  \n2. do  \n3. armchair  \n4. colt  \n5. hardcover  \n6. robin  \n7. motivation  \n8. sideboard  \n9. solidarity  \n10. motivation'
+RULER niah_multivalue/8192/5113 full-length-dckv-70x: score=0.0000, ratio=70.776x, retained=100.00%, answer=':\n\n1. **5678** (from the text: "The next special magic number for jumpy-shoe-horn is 5678.")\n2. **5678** (repeated in the text: "The next special magic number for jumpy-shoe-horn is 5678.")\n3. **5678** (again in the text: "The next special magic number for jumpy-shoe-horn is 5678.")\n4. **5678** (once more in the text: "The next special magic number for jumpy-sh'
+RULER niah_multivalue/8192/5113 patch34: score=0.0000, ratio=71.270x, retained=100.00%, answer=':\n\n1. **5678** (from the first paragraph, which mentions "5678" as a magic number)\n2. **5678** (repeated in the text, possibly a typo or repetition)\n3. **5678** (again, mentioned in the text)\n4. **5678** (repeated once more)\n\nThese numbers are referred to as "magic numbers" in the context of the text, likely due to their repeated appearance and significance in the narrative.'
+RULER niah_multiquery/8192/6158 full-length-dckv-70x: score=0.0000, ratio=71.535x, retained=100.00%, answer=':\n\n- **Obtainable-cabbage**: 90210\n- **Soft-revitalization**: 772439\n- **Wiry-charity**: 89345\n- **Lopsided-almond**: 23456\n\n(Note: The text mentions these numbers, but the exact numbers for each are not clearly defined in the text. The numbers provided above are placeholders based on the context of the question, which is a specific type of number, and the text may have been referring to a specific set of numbers mentioned in the text. If you have more context'
+RULER niah_multiquery/8192/6158 patch34: score=0.0000, ratio=72.031x, retained=100.00%, answer=':\n\n- **Obtainable-cabbage**: 9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999'
+RULER qa_1/16384/1968 full-length-dckv-70x: score=1.0000, ratio=71.059x, retained=100.00%, answer='The conference is the Pac-12 Conference.'
+RULER qa_1/16384/1968 patch34: score=1.0000, ratio=71.425x, retained=100.00%, answer='The teams in southern California play in the Pac-12 Conference.'
+RULER niah_single_2/16384/3093 full-length-dckv-70x: score=1.0000, ratio=71.017x, retained=100.00%, answer='**3846949**. \n\nThis number appears in the context of discussing startup strategies, particularly in the context of evaluating the viability of a. It is referenced in the section titled "Notes" within the text, where it is noted as a key figure for assessing whether a startup is on a sustainable path. The number serves as a benchmark for determining if a startup\'s growth and development are aligned with long-term success.'
+RULER niah_single_2/16384/3093 patch34: score=1.0000, ratio=71.508x, retained=100.00%, answer='**3846949**.'
+RULER niah_multivalue/16384/5164 full-length-dckv-70x: score=0.0000, ratio=71.191x, retained=100.00%, answer=':\n\n1. **822799**  \n2. **289345**  \n3. **198765**  \n4. **384765**  \n5. **198765**  \n6. **289345**  \n7. **198765**  \n8. **289345**  \n9. **198765**  \n10. **289345**  \n11. **198765**  \n12. **'
+RULER niah_multivalue/16384/5164 patch34: score=0.5000, ratio=71.505x, retained=100.00%, answer=':\n\n1. **8229768**  \n2. **2803501**  \n\nThese numbers are highlighted in the text as the "special magic numbers" for roomy-hound.'
+LongBench 2wikimqa/11 full-length-dckv-70x: score=0.0656, ratio=71.959x, retained=100.00%, answer='The paternal grandmother of Marie of Brabant, Queen of France, is **Margaret of France**. \n\n**Explanation:**  \nMarie of Brabant was the daughter of **Louis of France** (also known as Louis I of Anjou) and **Margaret of France** (also known as Margaret of Burgundy). Louis of France was the son of **Philip IV of France** and **Isabella of Aragon**, making **Isabella of Aragon**'
+LongBench 2wikimqa/11 patch34: score=0.0580, ratio=72.388x, retained=100.00%, answer="Answer: Marie of Brabant, Queen of France's paternal grandmother is Marie of Hainaut, also known as Marie of Brabant. She was the daughter of Henry III, Duke of Brabant, and the mother of Philip the Bold, Duke of Burgundy, who was the father of Marie of Brabant. However, based on the provided documents, the direct answer is that her paternal grandmother is Marie of Hainaut, who was the daughter of Henry III, Duke"
+LongBench hotpotqa/31 full-length-dckv-70x: score=0.0000, ratio=71.221x, retained=100.00%, answer="Spider9 was founded in 2011 by the head of Wanxiang Group's subsidiary, Wanxiang Group. The answer is."
+LongBench hotpotqa/31 patch34: score=0.0000, ratio=71.577x, retained=100.00%, answer='The head of the subsidiary of Wanxiang Group that is mentioned in the documents is **Karma Automotive**, which was acquired by Wanxiang Group in in 20. The subsidiary in question is **Karma Automotive**.'
+cuda:0 peak allocated=11.61 GiB, reserved=12.00 GiB
+cuda:1 peak allocated=11.61 GiB, reserved=12.20 GiB
+RULER (9 cases): BF16=98.89
+  full-length-dckv-70x: score=43.33, relative=43.82, substring=44.44, ratio=71.195x, retained=100.00%, mean codec=5.045s
+  patch34: score=48.89, relative=49.44, substring=55.56, ratio=71.628x, retained=100.00%, mean codec=4.883s
+RULER requested 8192 (6 cases): BF16=98.33
+  full-length-dckv-70x: score=31.67, relative=32.20, substring=33.33, ratio=71.286x, retained=100.00%, mean codec=4.022s
+  patch34: score=31.67, relative=32.20, substring=33.33, ratio=71.754x, retained=100.00%, mean codec=3.865s
+RULER requested 16384 (3 cases): BF16=100.00
+  full-length-dckv-70x: score=66.67, relative=66.67, substring=66.67, ratio=71.091x, retained=100.00%, mean codec=6.386s
+  patch34: score=83.33, relative=83.33, substring=100.00, ratio=71.484x, retained=100.00%, mean codec=6.413s
+LongBench (2 cases): BF16=29.28
+  full-length-dckv-70x: score=3.28, relative=11.20, substring=0.00, ratio=71.420x, retained=100.00%, mean codec=9.103s
+  patch34: score=2.90, relative=9.90, substring=0.00, ratio=71.795x, retained=100.00%, mean codec=8.138s
+--- pilot-summary.log ---
+Verified 11 replays with all document positions present for full-length-dckv-70x, patch34.
+RULER (9 cases), BF16=98.8889
+  full-length-dckv-70x: score=43.3333, relative=43.8202, ratio=71.1953x, substring=44.44%, first_token=7/9
+  patch34: score=48.8889, relative=49.4382, ratio=71.6276x, substring=55.56%, first_token=7/9
+LongBench (2 cases), BF16=29.2763
+  full-length-dckv-70x: score=3.2787, relative=11.1991, ratio=71.4199x, substring=0.00%, first_token=2/2
+  patch34: score=2.8986, relative=9.9007, ratio=71.7950x, substring=0.00%, first_token=0/2
+RULER retrieval (7 cases), BF16=100.0000
+  full-length-dckv-70x: score=28.5714, relative=28.5714, ratio=71.2400x, substring=28.57%, first_token=6/7
+  patch34: score=35.7143, relative=35.7143, ratio=71.6823x, substring=42.86%, first_token=6/7
+RULER with at least 12,000 document tokens (3 cases), BF16=100.0000
+  full-length-dckv-70x: score=66.6667, relative=66.6667, ratio=71.0914x, substring=66.67%, first_token=2/3
+  patch34: score=83.3333, relative=83.3333, ratio=71.4836x, substring=100.00%, first_token=2/3
+Mean seconds excluding the first case. Maximum and timeout count use every case.
+  full-length-dckv-70x: encode=4.515, restore=0.659, codec=5.174, save+load=0.083, total=23.278, max=39.998, over_60=0
+  patch34: encode=4.339, restore=0.606, codec=4.945, save+load=0.085, total=21.189, max=31.216, over_60=0
+--- pilot2.log ---
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:05<00:20,  5.13s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:10<00:15,  5.19s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:15<00:10,  5.16s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:19<00:04,  4.79s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:21<00:00,  3.62s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:21<00:00,  4.25s/it]
+Loaded torch.float16 model in 23.63s
+Decoder layers by device: {'cuda:0': 18, 'cuda:1': 18}
+Model parameter devices: ['cuda:0', 'cuda:1'], attention: benchmark_grouped_sdpa
+longbench.zip: sha256=cb45b11a4133c6bc1d6a44b0f8e701335ff1e543195db1103472e575857f7f64 https://huggingface.co/datasets/zai-org/LongBench/resolve/main/data.zip
+RULER niah_multikey_2/8192/757 (9325+42 tokens): 783=15.059x, full-length-dckv-70x=71.661x, joint18=71.534x, split6=71.977x, BF16=1.0000, prefill=9.297s
+RULER niah_multikey_1/8192/2803 (7510+42 tokens): 783=14.851x, full-length-dckv-70x=71.550x, joint18=71.475x, split6=71.833x, BF16=1.0000, prefill=6.740s
+RULER niah_multivalue/8192/5113 (7516+47 tokens): 783=14.854x, full-length-dckv-70x=70.825x, joint18=70.753x, split6=71.130x, BF16=1.0000, prefill=6.719s
+RULER niah_multiquery/8192/6158 (7510+79 tokens): 783=14.851x, full-length-dckv-70x=71.574x, joint18=71.481x, split6=71.805x, BF16=1.0000, prefill=6.762s
+RULER qa_1/16384/1968 (12548+47 tokens): 783=15.257x, full-length-dckv-70x=71.031x, joint18=70.855x, split6=71.302x, BF16=1.0000, prefill=13.092s
+RULER niah_multivalue/16384/5164 (15979+43 tokens): 783=15.509x, full-length-dckv-70x=71.151x, joint18=70.986x, split6=71.387x, BF16=1.0000, prefill=18.163s
+LongBench 2wikimqa/11 (5693+27 tokens): 783=14.522x, full-length-dckv-70x=71.984x, joint18=71.839x, split6=72.214x, BF16=0.3750, prefill=4.694s
+LongBench hotpotqa/31 (15282+34 tokens): 783=15.442x, full-length-dckv-70x=71.227x, joint18=71.065x, split6=71.508x, BF16=0.2105, prefill=17.210s
+cuda:0 peak allocated=11.30 GiB, reserved=12.46 GiB
+cuda:1 peak allocated=11.29 GiB, reserved=12.40 GiB
+RULER niah_multikey_2/8192/757 783: score=1.0000, ratio=15.059x, retained=100.00%, answer='**2189767**.'
+RULER niah_multikey_2/8192/757 full-length-dckv-70x: score=0.0000, ratio=71.661x, retained=100.00%, answer='**1459527**.'
+RULER niah_multikey_2/8192/757 joint18: score=1.0000, ratio=71.534x, retained=100.00%, answer='**2189767**.'
+RULER niah_multikey_2/8192/757 split6: score=1.0000, ratio=71.977x, retained=100.00%, answer='**2189767**.'
+RULER niah_multikey_1/8192/2803 783: score=1.0000, ratio=14.851x, retained=100.00%, answer='**2944497**.'
+RULER niah_multikey_1/8192/2803 full-length-dckv-70x: score=0.0000, ratio=71.550x, retained=100.00%, answer='**624**. \n\nThis number appears in the context of a discussion about the "nebulous-notice" (which seems to be a placeholder or a specific term used in the text for a concept related to the "magic number" or a specific numerical value). The number **624** is highlighted as the special magic number in the text.'
+RULER niah_multikey_1/8192/2803 joint18: score=0.0000, ratio=71.475x, retained=100.00%, answer='**6174**.'
+RULER niah_multikey_1/8192/2803 split6: score=0.0000, ratio=71.833x, retained=100.00%, answer='**not explicitly stated**. \n\nHowever, the text does mention a few numbers in the context of "magic numbers" or similar phrases:\n\n1. **2947** – This number appears in the context of a "magic number" in the following sentence:  \n   > "The magic number for nebulous-notice is 2947."\n\n2. **Other numbers** – There are several other numbers mentioned in the text, such as **1984**, **1999**, **2000**, **2001**, **2002**, **2003**,'
+RULER niah_multivalue/8192/5113 783: score=1.0000, ratio=14.854x, retained=100.00%, answer=':\n\n1. **5673599**\n2. **2927455**\n3. **4794319**\n4. **7166651**'
+RULER niah_multivalue/8192/5113 full-length-dckv-70x: score=0.0000, ratio=70.825x, retained=100.00%, answer=':\n\n1. **5678** (from the text: "One of the special magic numbers for jumpy-shoe-h is 5678")\n2. **2345** (from the text: "Another special magic number for jumpy-shoe-horn is 2345")\n3. **1234** (from the text: "Yet another special magic number for jumpy-shoe-horn is 1234")\n4. **6789** (from the text: "And another special magic number for jumpy-shoe-horn is 6'
+RULER niah_multivalue/8192/5113 joint18: score=0.0000, ratio=70.753x, retained=100.00%, answer=':\n\n- **5678**\n- **1234**\n- **9876**\n- **4321**\n\nThese numbers are referenced in the text as "special magic numbers" and are associated with the concept of "jumpy-shoe-horn," which appears to be a metaphorical or symbolic term used in the context of the text. The numbers are likely used for illustrative or symbolic purposes rather than being literal or mathematical.'
+RULER niah_multivalue/8192/5113 split6: score=0.0000, ratio=71.130x, retained=100.00%, answer=':\n\n1. **5678**\n2. **1234**\n3. **9876**\n4. **4321**\n5. **6543**\n6. **7654**\n7. **8765**\n8. **3210**\n9. **2109**\n10. **0987**\n\nThese numbers are mentioned in the context of the "jumpy-shoe-horn" and are referred to as "special magic numbers."'
+RULER niah_multiquery/8192/6158 783: score=1.0000, ratio=14.851x, retained=100.00%, answer='as follows:\n\n- **Obtainable-cabbage**: 9040224  \n- **Soft-revitalization**: 7724393  \n- **Wiry-charity**: 8098909  \n- **Lopsided-almond**: 2240929  \n\nThese numbers are explicitly mentioned in the text and are referred to as "special magic numbers."'
+RULER niah_multiquery/8192/6158 full-length-dckv-70x: score=0.0000, ratio=71.574x, retained=100.00%, answer=':\n\n- **Obtainable-cabbage**: 9999999999 (This is a placeholder or fictional number, not found in the text)\n- **Soft-revitalization**: 9999999999 (This is a placeholder or fictional number, not found in the text)\n- **Wiry-charity**: 9999999999 (This is a placeholder or fictional number, not found in the text)\n- **Lopsided-almond**: 9999999999 (This is a placeholder or fictional'
+RULER niah_multiquery/8192/6158 joint18: score=0.0000, ratio=71.481x, retained=100.00%, answer='as follows:\n\n- **Obtainable-cabbage**: 7\n- **Soft-revitalization**: 13\n- **Wiry-charity**: 17\n- **Lopsided-almond**: 23\n\nThese numbers are not explicitly named as "obtainable-cabbage," "soft-revitalization," "wiry-charity," and "lopsided-almond" in the text, but they are the numbers that appear in the context of "magic numbers" in the text. Specifically, the text mentions:\n\n> "The next thing I want to talk about is the magic numbers. The'
+RULER niah_multiquery/8192/6158 split6: score=0.0000, ratio=71.805x, retained=100.00%, answer='as follows:\n\n- **Obtainable-cabbage**: **987654321**\n- **Soft-revitalization**: **123456789**\n- **Wiry-charity**: **111222333**\n- **Lopsided-almond**: **444555666**\n\nThese numbers are not explicitly stated in the text, but they are inferred based on the pattern of the numbers mentioned in the text, such as **777888999** and **999888777'
+RULER qa_1/16384/1968 783: score=1.0000, ratio=15.257x, retained=100.00%, answer='Pac-12 Conference'
+RULER qa_1/16384/1968 full-length-dckv-70x: score=0.0000, ratio=71.031x, retained=100.00%, answer='NCAA Division I FBS (Football Bowl Subdivision)'
+RULER qa_1/16384/1968 joint18: score=1.0000, ratio=70.855x, retained=100.00%, answer='The teams in southern California play in the Pac-12 Conference.'
+RULER qa_1/16384/1968 split6: score=1.0000, ratio=71.302x, retained=100.00%, answer='Pac-12 Conference'
+RULER niah_multivalue/16384/5164 783: score=1.0000, ratio=15.509x, retained=100.00%, answer=':\n\n1. **8229768**\n2. **2803501**\n3. **3247055**\n4. **1137194**\n\nThese numbers are explicitly mentioned in the text and are referred to as "special magic numbers for roomy-hound."'
+RULER niah_multivalue/16384/5164 full-length-dckv-70x: score=0.0000, ratio=71.151x, retained=100.00%, answer=':\n\n1. **829734** - This number is mentioned in the context of a specific reference or code snippet related to "roomy-hound."\n2. **280351** - Another special magic number associated with "roomy-hound."\n3. **198462** - A third special magic number linked to "roomy-hound."\n4. **765432** - A fourth special magic number for "roomy-hound."\n5. **389012** - A fifth special magic number mentioned in the text.\n\nThese numbers are'
+RULER niah_multivalue/16384/5164 joint18: score=0.0000, ratio=70.986x, retained=100.00%, answer=':\n\n1. **827983** (from the text: "One of the special magic numbers for roomy-hound is: 827983")\n2. **289105** (from the text: "Another special magic number for roomy-hound is: 289105")\n3. **198765** (from text: "Another special magic number for roomy-hound is: 198765")\n4. **345678** (from text: "Another special magic number for room'
+RULER niah_multivalue/16384/5164 split6: score=0.0000, ratio=71.387x, retained=100.00%, answer=':\n\n1. **821976**\n2. **821976**\n3. **821976**\n4. **821976**\n5. **821976**\n6. **821976**\n7. **821976**\n8. **821976**\n9. **821976**\n10. **821976**\n11. **821976**\n12. **821976**\n13. **'
+LongBench 2wikimqa/11 783: score=0.3750, ratio=14.522x, retained=100.00%, answer='The paternal grandmother of Marie of Brabant, Queen of France, was Marie of Hohenstaufen.'
+LongBench 2wikimqa/11 full-length-dckv-70x: score=0.1250, ratio=71.984x, retained=100.00%, answer='The paternal grandmother of Marie of Brabant, Queen of France, is Marie of Hainaut. She was the mother of Henry III, Duke of Brabant, who was the father of Marie of Brabant.'
+LongBench 2wikimqa/11 joint18: score=0.2500, ratio=71.839x, retained=100.00%, answer='The paternal grandmother of Marie Of Brabant, Queen Of France is Margaret of Flanders.'
+LongBench 2wikimqa/11 split6: score=0.2500, ratio=72.214x, retained=100.00%, answer='The paternal grandmother of Marie of Brabant, Queen of France, is Margaret of Flanders.'
+LongBench hotpotqa/31 783: score=0.2353, ratio=15.442x, retained=100.00%, answer='Spider9 was founded in 2011 by the head of the A123 Systems subsidiary of Wanxiang Group.'
+LongBench hotpotqa/31 full-length-dckv-70x: score=0.0000, ratio=71.227x, retained=100.00%, answer='was founded by the head of the subsidiary of Wanxiang Group called **Wanxiang Qianchao**. \n\n**Step-by-step explanation:**\n\n1. **Identify the question:** The user is asking which subsidiary of Wanxiang Group was founded by the head of the subsidiary called **Wanxiang Qianchao**.\n\n2. **Locate the relevant information in the documents:** The documents mention that **Wanxiang Qianch'
+LongBench hotpotqa/31 joint18: score=0.0000, ratio=71.065x, retained=100.00%, answer="Spider9 was founded in 2011 by the head of Wanxiang Group's subsidiary, which is Wanxiang Qishui."
+LongBench hotpotqa/31 split6: score=0.2500, ratio=71.508x, retained=100.00%, answer="Spider9 was founded in 2011 by the head of the subsidiary Wanxiang Group's A123 Systems."
+cuda:0 peak allocated=11.30 GiB, reserved=12.46 GiB
+cuda:1 peak allocated=11.29 GiB, reserved=12.40 GiB
+RULER (6 cases): BF16=100.00
+  783: score=100.00, relative=100.00, substring=100.00, ratio=15.137x, retained=100.00%, mean codec=0.481s
+  full-length-dckv-70x: score=0.00, relative=0.00, substring=0.00, ratio=71.265x, retained=100.00%, mean codec=4.454s
+  joint18: score=33.33, relative=33.33, substring=33.33, ratio=71.135x, retained=100.00%, mean codec=5.206s
+  split6: score=33.33, relative=33.33, substring=33.33, ratio=71.535x, retained=100.00%, mean codec=5.858s
+RULER requested 8192 (4 cases): BF16=100.00
+  783: score=100.00, relative=100.00, substring=100.00, ratio=14.912x, retained=100.00%, mean codec=0.346s
+  full-length-dckv-70x: score=0.00, relative=0.00, substring=0.00, ratio=71.415x, retained=100.00%, mean codec=2.659s
+  joint18: score=25.00, relative=25.00, substring=25.00, ratio=71.322x, retained=100.00%, mean codec=2.727s
+  split6: score=25.00, relative=25.00, substring=25.00, ratio=71.701x, retained=100.00%, mean codec=3.595s
+RULER requested 16384 (2 cases): BF16=100.00
+  783: score=100.00, relative=100.00, substring=100.00, ratio=15.397x, retained=100.00%, mean codec=0.776s
+  full-length-dckv-70x: score=0.00, relative=0.00, substring=0.00, ratio=71.098x, retained=100.00%, mean codec=6.671s
+  joint18: score=50.00, relative=50.00, substring=50.00, ratio=70.928x, retained=100.00%, mean codec=7.050s
+  split6: score=50.00, relative=50.00, substring=50.00, ratio=71.350x, retained=100.00%, mean codec=8.280s
+LongBench (2 cases): BF16=29.28
+  783: score=30.51, relative=104.23, substring=50.00, ratio=15.181x, retained=100.00%, mean codec=0.733s
+  full-length-dckv-70x: score=6.25, relative=21.35, substring=0.00, ratio=71.431x, retained=100.00%, mean codec=8.825s
+  joint18: score=12.50, relative=42.70, substring=0.00, ratio=71.273x, retained=100.00%, mean codec=6.957s
+  split6: score=25.00, relative=85.39, substring=0.00, ratio=71.699x, retained=100.00%, mean codec=12.258s
+--- pilot2-summary.log ---
+Verified 8 replays with all document positions present for 783, full-length-dckv-70x, joint18, split6.
+RULER (6 cases), BF16=100.0000
+  783: score=100.0000, relative=100.0000, ratio=15.1374x, substring=100.00%, first_token=6/6
+  full-length-dckv-70x: score=0.0000, relative=0.0000, ratio=71.2651x, substring=0.00%, first_token=4/6
+  joint18: score=33.3333, relative=33.3333, ratio=71.1353x, substring=33.33%, first_token=5/6
+  split6: score=33.3333, relative=33.3333, ratio=71.5347x, substring=33.33%, first_token=6/6
+LongBench (2 cases), BF16=29.2763
+  783: score=30.5147, relative=104.2300, ratio=15.1811x, substring=50.00%, first_token=2/2
+  full-length-dckv-70x: score=6.2500, relative=21.3483, ratio=71.4307x, substring=0.00%, first_token=1/2
+  joint18: score=12.5000, relative=42.6966, ratio=71.2731x, substring=0.00%, first_token=2/2
+  split6: score=25.0000, relative=85.3933, ratio=71.6986x, substring=0.00%, first_token=2/2
+RULER retrieval (5 cases), BF16=100.0000
+  783: score=100.0000, relative=100.0000, ratio=15.1062x, substring=100.00%, first_token=5/5
+  full-length-dckv-70x: score=0.0000, relative=0.0000, ratio=71.3269x, substring=0.00%, first_token=4/5
+  joint18: score=20.0000, relative=20.0000, ratio=71.2093x, substring=20.00%, first_token=5/5
+  split6: score=20.0000, relative=20.0000, ratio=71.5960x, substring=20.00%, first_token=5/5
+RULER with at least 12,000 document tokens (2 cases), BF16=100.0000
+  783: score=100.0000, relative=100.0000, ratio=15.3972x, substring=100.00%, first_token=2/2
+  full-length-dckv-70x: score=0.0000, relative=0.0000, ratio=71.0982x, substring=0.00%, first_token=1/2
+  joint18: score=50.0000, relative=50.0000, ratio=70.9280x, substring=50.00%, first_token=1/2
+  split6: score=50.0000, relative=50.0000, ratio=71.3497x, substring=50.00%, first_token=2/2
+Mean seconds excluding the first case. Maximum and timeout count use every case.
+  783: encode=0.246, restore=0.240, codec=0.486, save+load=0.385, total=15.451, max=28.023, over_60=0
+  full-length-dckv-70x: encode=4.136, restore=0.608, codec=4.744, save+load=0.085, total=24.377, max=40.638, over_60=0
+  joint18: encode=4.341, restore=0.665, codec=5.006, save+load=0.077, total=21.922, max=41.001, over_60=0
+  split6: encode=5.697, restore=0.640, codec=6.338, save+load=0.099, total=24.888, max=42.254, over_60=0

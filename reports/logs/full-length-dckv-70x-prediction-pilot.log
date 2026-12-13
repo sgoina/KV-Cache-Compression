@@ -1,0 +1,109 @@
+--- pilot3.log ---
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:05<00:21,  5.31s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:10<00:16,  5.39s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:16<00:10,  5.35s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:20<00:04,  4.91s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:21<00:00,  3.67s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:21<00:00,  4.36s/it]
+Loaded torch.float16 model in 24.05s
+Decoder layers by device: {'cuda:0': 20, 'cuda:1': 16}
+Model parameter devices: ['cuda:0', 'cuda:1'], attention: benchmark_grouped_sdpa
+longbench.zip: sha256=cb45b11a4133c6bc1d6a44b0f8e701335ff1e543195db1103472e575857f7f64 https://huggingface.co/datasets/zai-org/LongBench/resolve/main/data.zip
+RULER niah_single_1/8192/157 (7851+40 tokens): 783=14.945x, predictive-xkv=73.246x, predictive-adaptive=111.095x, predictive-residual=75.570x, BF16=1.0000, prefill=7.506s
+RULER niah_multikey_2/8192/757 (9325+42 tokens): 783=15.059x, predictive-xkv=72.275x, predictive-adaptive=92.334x, predictive-residual=75.115x, BF16=1.0000, prefill=8.654s
+RULER niah_multikey_1/8192/2803 (7510+42 tokens): 783=14.851x, predictive-xkv=71.736x, predictive-adaptive=57.618x, predictive-residual=72.471x, BF16=1.0000, prefill=6.626s
+RULER vt/8192/4850 (7884+67 tokens): 783=14.955x, predictive-xkv=72.651x, predictive-adaptive=110.057x, predictive-residual=74.999x, BF16=1.0000, prefill=6.962s
+RULER niah_multivalue/8192/5113 (7516+47 tokens): 783=14.854x, predictive-xkv=70.990x, predictive-adaptive=57.256x, predictive-residual=72.426x, BF16=1.0000, prefill=6.612s
+RULER niah_multiquery/8192/6158 (7510+79 tokens): 783=14.851x, predictive-xkv=71.730x, predictive-adaptive=57.777x, predictive-residual=72.428x, BF16=1.0000, prefill=6.633s
+RULER niah_multivalue/16384/5164 (15979+43 tokens): 783=15.509x, predictive-xkv=71.755x, predictive-adaptive=60.667x, predictive-residual=79.889x, BF16=1.0000, prefill=18.115s
+LongBench 2wikimqa/11 (5693+27 tokens): 783=14.522x, predictive-xkv=72.115x, predictive-adaptive=61.779x, predictive-residual=70.700x, BF16=0.3750, prefill=4.670s
+LongBench hotpotqa/31 (15282+34 tokens): 783=15.442x, predictive-xkv=71.845x, predictive-adaptive=63.206x, predictive-residual=79.736x, BF16=0.2105, prefill=17.080s
+cuda:0 peak allocated=10.29 GiB, reserved=10.36 GiB
+cuda:1 peak allocated=8.60 GiB, reserved=8.72 GiB
+RULER niah_single_1/8192/157 783: score=1.0000, ratio=14.945x, retained=100.00%, answer=':\n\n**5679639**'
+RULER niah_single_1/8192/157 predictive-xkv: score=1.0000, ratio=73.246x, retained=100.00%, answer=':\n\n**5679639**'
+RULER niah_single_1/8192/157 predictive-adaptive: score=1.0000, ratio=111.095x, retained=100.00%, answer=':\n\n**5679639**'
+RULER niah_single_1/8192/157 predictive-residual: score=0.0000, ratio=75.570x, retained=100.00%, answer=':\n\n**5**\n\n### Explanation:\nThe text contains a repeated phrase:  \n**"The grass is green. The sky is blue. The sun is yellow. Here we go. There and back again."**\n\nThis phrase is repeated **5 times** before the line:  \n**"The grass is green. The sky is blue. The sun is yellow. Here we go. There and back again."**  \nis repeated again, and then the number **5** is explicitly mentioned in the line:  \n**"The grass is green. The sky is blue. The sun is yellow. Here we go. There and back again."'
+RULER niah_multikey_2/8192/757 783: score=1.0000, ratio=15.059x, retained=100.00%, answer='**2189767**.'
+RULER niah_multikey_2/8192/757 predictive-xkv: score=1.0000, ratio=72.275x, retained=100.00%, answer='**2189767**.'
+RULER niah_multikey_2/8192/757 predictive-adaptive: score=1.0000, ratio=92.334x, retained=100.00%, answer='**2189767**.'
+RULER niah_multikey_2/8192/757 predictive-residual: score=1.0000, ratio=75.115x, retained=100.00%, answer='**2189767**.'
+RULER niah_multikey_1/8192/2803 783: score=1.0000, ratio=14.851x, retained=100.00%, answer='**2944497**.'
+RULER niah_multikey_1/8192/2803 predictive-xkv: score=0.0000, ratio=71.736x, retained=100.00%, answer='**294**.'
+RULER niah_multikey_1/8192/2803 predictive-adaptive: score=0.0000, ratio=57.618x, retained=100.00%, answer='**294497**.'
+RULER niah_multikey_1/8192/2803 predictive-residual: score=0.0000, ratio=72.471x, retained=100.00%, answer='**294**.'
+RULER vt/8192/4850 783: score=1.0000, ratio=14.955x, retained=100.00%, answer='KFCHW TZZOJ FXHUQ RRQQN NFKTH'
+RULER vt/8192/4850 predictive-xkv: score=0.6000, ratio=72.651x, retained=100.00%, answer='KFCHW TZZOJ FXZQJ RYJQK NFKTH'
+RULER vt/8192/4850 predictive-adaptive: score=0.0000, ratio=110.057x, retained=100.00%, answer='KJHGF, LKJH, JKL, IJK, HIJ.'
+RULER vt/8192/4850 predictive-residual: score=0.0000, ratio=74.999x, retained=100.00%, answer='KFJQW,  TQZQW,  QZQW,  ZQW,  QW.'
+RULER niah_multivalue/8192/5113 783: score=1.0000, ratio=14.854x, retained=100.00%, answer=':\n\n1. **5673599**\n2. **2927455**\n3. **4794319**\n4. **7166651**'
+RULER niah_multivalue/8192/5113 predictive-xkv: score=0.0000, ratio=70.990x, retained=100.00%, answer=':\n\n1. **5678**  \n2. **5678**  \n3. **5678**  \n4. **5678**  \n5. **5678**  \n6. **5678**  \n7. **5678**  \n8. **5678**  \n9. **5678**  \n10. **5678**  \n11. **5678**  \n12. **5678**  \n13. **5678**  \n14. **56'
+RULER niah_multivalue/8192/5113 predictive-adaptive: score=0.0000, ratio=57.256x, retained=100.00%, answer=':\n\n1. **567399**\n2. **567399**\n3. **567399**\n4. **567399**\n5. **567399**\n6. **567399**\n7. **567399**\n8. **567399**\n9. **567399**\n10. **567399**\n11. **567399**\n12. **567399**\n13. **'
+RULER niah_multivalue/8192/5113 predictive-residual: score=0.0000, ratio=72.426x, retained=100.00%, answer=':\n\n1. **5678** (from the first mention: "I don\'t think I\'ve ever seen a number like 5678 before")\n2. **5679** (from the second mention: "I don\'t think I\'ve ever seen a number like 5679 before")\n3. **5680** (from the third mention: "I don\'t think I\'ve ever seen a number like 5680 before")\n4. **5681** (from the fourth mention: "I don\'t think I\'ve ever seen a number like 5'
+RULER niah_multiquery/8192/6158 783: score=1.0000, ratio=14.851x, retained=100.00%, answer='as follows:\n\n- **Obtainable-cabbage**: 9040224  \n- **Soft-revitalization**: 7724393  \n- **Wiry-charity**: 8098909  \n- **Lopsided-almond**: 2240929  \n\nThese numbers are explicitly mentioned in the text and are referred to as "special magic numbers."'
+RULER niah_multiquery/8192/6158 predictive-xkv: score=0.0000, ratio=71.730x, retained=100.00%, answer='as follows:\n\n- **Obtainable-cabbage**: **904**  \n- **Soft-revitalization**: **772**  \n- **Wiry-charity**: **891**  \n- **Lopsided-almond**: **772**\n\n(Note: The text does not explicitly mention "soft-revitalization" or "wiry-charity" with a magic number. The numbers provided above are based on the assumption that the terms "soft-revitalization" and "wiry-charity" are variations or misspellings of "soft-revitalization" and "wiry'
+RULER niah_multiquery/8192/6158 predictive-adaptive: score=0.5000, ratio=57.777x, retained=100.00%, answer='as follows:\n\n- **Obtainable-cabbage**: 904222 (Note: This number is not explicitly stated in the text, but it is implied to be a "magic number" based on the context of the question and the structure of the text.)\n- **Soft-revitalization**: 7724393 (Note: This number is not explicitly stated in the text, but it is implied to be a "magic number" based on the context of the question and the structure of the text.)\n- **Wiry-charity**: 8098909 (Note:'
+RULER niah_multiquery/8192/6158 predictive-residual: score=0.0000, ratio=72.428x, retained=100.00%, answer=':\n\n- **Obtainable-cabbage**: 904 (from the text: "The next 904 days will be the most important of your life.")\n- **Soft-revitalization**: 777 (from the text: "The next 777 days will be the most important of your life.")\n- **Wiry-charity**: 888 (from the text: "The next 888 days will be the most important of your life.")\n- **Lopsided-almond**: 777 (from the text: "The next 777 days will'
+RULER niah_multivalue/16384/5164 783: score=1.0000, ratio=15.509x, retained=100.00%, answer=':\n\n1. **8229768**\n2. **2803501**\n3. **3247055**\n4. **1137194**\n\nThese numbers are explicitly mentioned in the text and are referred to as "special magic numbers for roomy-hound."'
+RULER niah_multivalue/16384/5164 predictive-xkv: score=0.0000, ratio=71.755x, retained=100.00%, answer=':\n\n1. **82** (from the line: "You had to for guests.")\n2. **82** (from the line: "You had to for guests.")\n3. **280** (from the line: "You had to for guests.")\n4. **280** (from the line: "You had to for guests.")\n5. **280** (from the line: "You had to for guests.")\n6. **280** (from the line: "You had to for guests.")\n7. **280** (from the line: "You had'
+RULER niah_multivalue/16384/5164 predictive-adaptive: score=1.0000, ratio=60.667x, retained=100.00%, answer=':\n\n1. **8229768**\n2. **2803501**\n3. **3247055**\n4. **1137194**\n5. **2803501** (repeated)\n6. **3247055** (repeated)\n7. **1137194** (repeated)\n\nNote: The numbers **2803501** and **3247055** and **1137194** are repeated in the text'
+RULER niah_multivalue/16384/5164 predictive-residual: score=1.0000, ratio=79.889x, retained=100.00%, answer=':\n\n1. **8229768**\n2. **2803501**\n3. **3247055**\n4. **1137194**\n5. **1137194** (repeated)\n6. **1137194** (repeated)\n7. **1137194** (repeated)\n8. **1137194** (repeated)\n9. **1137194** (repeated)\n10. **1137'
+LongBench 2wikimqa/11 783: score=0.3750, ratio=14.522x, retained=100.00%, answer='The paternal grandmother of Marie of Brabant, Queen of France, was Marie of Hohenstaufen.'
+LongBench 2wikimqa/11 predictive-xkv: score=0.2500, ratio=72.115x, retained=100.00%, answer='The paternal grandmother of Marie of Brabant, Queen of France, is Margaret of Flanders.'
+LongBench 2wikimqa/11 predictive-adaptive: score=0.2500, ratio=61.779x, retained=100.00%, answer='The paternal grandmother of Marie of Brabant, Queen of France, is Margaret of Flanders.'
+LongBench 2wikimqa/11 predictive-residual: score=0.1379, ratio=70.700x, retained=100.00%, answer="The paternal grandmother of Marie of Brabant, Queen of France, is Margaret of Flanders. She was the mother of Henry III, Duke of Brabant, who was Marie's father."
+LongBench hotpotqa/31 783: score=0.2353, ratio=15.442x, retained=100.00%, answer='Spider9 was founded in 2011 by the head of the A123 Systems subsidiary of Wanxiang Group.'
+LongBench hotpotqa/31 predictive-xkv: score=0.0000, ratio=71.845x, retained=100.00%, answer='Spider9 was not founded by a subsidiary of Wanxiang Group. The information provided does not mention any connection between Spider9 and Wanxiang Group. Therefore, the answer is not available from the given documents.'
+LongBench hotpotqa/31 predictive-adaptive: score=0.0000, ratio=63.206x, retained=100.00%, answer='Spider9 was founded in 2011 by the head of the subsidiary Wanxiang Qiaocheng.'
+LongBench hotpotqa/31 predictive-residual: score=0.0000, ratio=79.736x, retained=100.00%, answer='Spider9 was founded in 2011 by the head of the subsidiary of Wanxiang Group named **Wanxiang Qianchao**.'
+cuda:0 peak allocated=10.29 GiB, reserved=10.60 GiB
+cuda:1 peak allocated=8.60 GiB, reserved=8.80 GiB
+RULER (7 cases): BF16=100.00
+  783: score=100.00, relative=100.00, substring=100.00, ratio=15.067x, retained=100.00%, mean codec=0.240s
+  predictive-xkv: score=37.14, relative=37.14, substring=42.86, ratio=72.025x, retained=100.00%, mean codec=4.464s
+  predictive-adaptive: score=50.00, relative=50.00, substring=57.14, ratio=70.774x, retained=100.00%, mean codec=4.813s
+  predictive-residual: score=28.57, relative=28.57, substring=28.57, ratio=75.302x, retained=100.00%, mean codec=5.287s
+RULER requested 8192 (6 cases): BF16=100.00
+  783: score=100.00, relative=100.00, substring=100.00, ratio=14.924x, retained=100.00%, mean codec=0.203s
+  predictive-xkv: score=43.33, relative=43.33, substring=50.00, ratio=72.116x, retained=100.00%, mean codec=3.891s
+  predictive-adaptive: score=41.67, relative=41.67, substring=50.00, ratio=74.967x, retained=100.00%, mean codec=3.985s
+  predictive-residual: score=16.67, relative=16.67, substring=16.67, ratio=73.879x, retained=100.00%, mean codec=4.702s
+RULER requested 16384 (1 cases): BF16=100.00
+  783: score=100.00, relative=100.00, substring=100.00, ratio=15.509x, retained=100.00%, mean codec=0.427s
+  predictive-xkv: score=0.00, relative=0.00, substring=0.00, ratio=71.755x, retained=100.00%, mean codec=7.330s
+  predictive-adaptive: score=100.00, relative=100.00, substring=100.00, ratio=60.667x, retained=100.00%, mean codec=8.954s
+  predictive-residual: score=100.00, relative=100.00, substring=100.00, ratio=79.889x, retained=100.00%, mean codec=8.212s
+LongBench (2 cases): BF16=29.28
+  783: score=30.51, relative=104.23, substring=50.00, ratio=15.181x, retained=100.00%, mean codec=0.397s
+  predictive-xkv: score=12.50, relative=42.70, substring=0.00, ratio=71.918x, retained=100.00%, mean codec=10.118s
+  predictive-adaptive: score=12.50, relative=42.70, substring=0.00, ratio=62.812x, retained=100.00%, mean codec=10.894s
+  predictive-residual: score=6.90, relative=23.56, substring=0.00, ratio=77.063x, retained=100.00%, mean codec=10.617s
+--- pilot3-summary.log ---
+Verified 9 replays with all document positions present for 783, predictive-xkv, predictive-adaptive, predictive-residual.
+RULER (7 cases), BF16=100.0000
+  783: score=100.0000, relative=100.0000, ratio=15.0672x, substring=100.00%, first_token=7/7
+  predictive-xkv: score=37.1429, relative=37.1429, ratio=72.0252x, substring=42.86%, first_token=7/7
+  predictive-adaptive: score=50.0000, relative=50.0000, ratio=70.7742x, substring=57.14%, first_token=7/7
+  predictive-residual: score=28.5714, relative=28.5714, ratio=75.3025x, substring=28.57%, first_token=6/7
+LongBench (2 cases), BF16=29.2763
+  783: score=30.5147, relative=104.2300, ratio=15.1811x, substring=50.00%, first_token=2/2
+  predictive-xkv: score=12.5000, relative=42.6966, ratio=71.9183x, substring=0.00%, first_token=2/2
+  predictive-adaptive: score=12.5000, relative=42.6966, ratio=62.8120x, substring=0.00%, first_token=2/2
+  predictive-residual: score=6.8966, relative=23.5568, ratio=77.0629x, substring=0.00%, first_token=2/2
+RULER retrieval (6 cases), BF16=100.0000
+  783: score=100.0000, relative=100.0000, ratio=15.0832x, substring=100.00%, first_token=6/6
+  predictive-xkv: score=33.3333, relative=33.3333, ratio=71.9375x, substring=33.33%, first_token=6/6
+  predictive-adaptive: score=58.3333, relative=58.3333, ratio=67.3700x, substring=66.67%, first_token=6/6
+  predictive-residual: score=33.3333, relative=33.3333, ratio=75.3455x, substring=33.33%, first_token=5/6
+RULER with at least 12,000 document tokens (1 cases), BF16=100.0000
+  783: score=100.0000, relative=100.0000, ratio=15.5088x, substring=100.00%, first_token=1/1
+  predictive-xkv: score=0.0000, relative=0.0000, ratio=71.7548x, substring=0.00%, first_token=1/1
+  predictive-adaptive: score=100.0000, relative=100.0000, ratio=60.6669x, substring=100.00%, first_token=1/1
+  predictive-residual: score=100.0000, relative=100.0000, ratio=79.8885x, substring=100.00%, first_token=1/1
+Mean seconds excluding the first case. Maximum and timeout count use every case.
+  783: encode=0.136, restore=0.113, codec=0.249, save+load=0.366, total=13.892, max=27.578, over_60=0
+  predictive-xkv: encode=4.278, restore=0.607, codec=4.885, save+load=0.127, total=20.784, max=41.289, over_60=0
+  predictive-adaptive: encode=4.675, restore=0.671, codec=5.346, save+load=0.134, total=20.993, max=42.955, over_60=0
+  predictive-residual: encode=5.222, restore=0.618, codec=5.840, save+load=0.128, total=21.891, max=42.194, over_60=0

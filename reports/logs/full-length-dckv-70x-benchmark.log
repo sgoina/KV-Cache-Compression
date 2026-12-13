@@ -1,0 +1,172 @@
+--- full/benchmark.log ---
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:05<00:20,  5.13s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:10<00:15,  5.17s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:15<00:10,  5.31s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:20<00:04,  4.95s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:21<00:00,  3.70s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:21<00:00,  4.34s/it]
+Loaded torch.float16 model in 24.09s
+Decoder layers by device: {'cuda:0': 20, 'cuda:1': 16}
+Model parameter devices: ['cuda:0', 'cuda:1'], attention: benchmark_grouped_sdpa
+longbench.zip: sha256=cb45b11a4133c6bc1d6a44b0f8e701335ff1e543195db1103472e575857f7f64 https://huggingface.co/datasets/zai-org/LongBench/resolve/main/data.zip
+RULER niah_single_1/8192/157 (7851+40 tokens): 783=14.945x, full-length-dckv-70x=95.121x, predictive-head=94.885x, BF16=1.0000, prefill=7.384s
+RULER niah_multikey_2/8192/757 (9325+42 tokens): 783=15.059x, full-length-dckv-70x=85.468x, predictive-head=84.355x, BF16=1.0000, prefill=8.399s
+RULER fwe/8192/1052 (8031+56 tokens): 783=14.984x, full-length-dckv-70x=93.728x, predictive-head=92.652x, BF16=1.0000, prefill=6.938s
+RULER qa_1/8192/1657 (6037+53 tokens): 783=14.658x, full-length-dckv-70x=65.254x, predictive-head=64.297x, BF16=0.0000, prefill=5.019s
+RULER niah_single_3/8192/2060 (8055+40 tokens): 783=14.991x, full-length-dckv-70x=61.162x, predictive-head=60.812x, BF16=1.0000, prefill=7.035s
+RULER niah_multikey_1/8192/2803 (7510+42 tokens): 783=14.851x, full-length-dckv-70x=61.051x, predictive-head=60.485x, BF16=1.0000, prefill=6.578s
+RULER niah_single_2/8192/3306 (8033+44 tokens): 783=14.985x, full-length-dckv-70x=60.979x, predictive-head=60.711x, BF16=1.0000, prefill=7.080s
+RULER cwe/8192/3840 (11075+43 tokens): 783=15.190x, full-length-dckv-70x=91.917x, predictive-head=91.954x, BF16=0.9000, prefill=10.927s
+RULER qa_2/8192/4007 (6601+55 tokens): 783=14.585x, full-length-dckv-70x=61.382x, predictive-head=61.106x, BF16=0.0000, prefill=5.635s
+RULER vt/8192/4850 (7884+67 tokens): 783=14.955x, full-length-dckv-70x=94.257x, predictive-head=94.188x, BF16=1.0000, prefill=6.953s
+RULER niah_multivalue/8192/5113 (7516+47 tokens): 783=14.851x, full-length-dckv-70x=60.754x, predictive-head=60.726x, BF16=1.0000, prefill=6.654s
+RULER niah_multikey_3/8192/5931 (9618+98 tokens): 783=15.117x, full-length-dckv-70x=88.671x, predictive-head=88.576x, BF16=1.0000, prefill=9.088s
+RULER niah_multiquery/8192/6158 (7510+79 tokens): 783=14.849x, full-length-dckv-70x=61.320x, predictive-head=60.674x, BF16=1.0000, prefill=6.665s
+RULER niah_single_1/16384/470 (15651+40 tokens): 783=15.482x, full-length-dckv-70x=96.245x, predictive-head=96.844x, BF16=1.0000, prefill=17.713s
+RULER niah_multikey_2/8192/655 (9327+42 tokens): 783=15.058x, full-length-dckv-70x=85.367x, predictive-head=84.674x, BF16=1.0000, prefill=8.718s
+RULER fwe/16384/1434 (13920+56 tokens): 783=15.422x, full-length-dckv-70x=93.679x, predictive-head=93.199x, BF16=1.0000, prefill=14.844s
+RULER qa_1/16384/1968 (12548+47 tokens): 783=15.256x, full-length-dckv-70x=62.027x, predictive-head=62.008x, BF16=1.0000, prefill=12.970s
+RULER niah_single_3/16384/2301 (15940+42 tokens): 783=15.503x, full-length-dckv-70x=63.926x, predictive-head=63.946x, BF16=1.0000, prefill=18.022s
+RULER niah_multikey_1/16384/2959 (15979+44 tokens): 783=15.508x, full-length-dckv-70x=64.137x, predictive-head=64.052x, BF16=1.0000, prefill=18.083s
+RULER niah_single_2/16384/3093 (15914+44 tokens): 783=15.500x, full-length-dckv-70x=63.954x, predictive-head=63.788x, BF16=1.0000, prefill=18.042s
+RULER cwe/8192/3862 (11023+43 tokens): 783=15.188x, full-length-dckv-70x=92.131x, predictive-head=91.659x, BF16=0.8000, prefill=10.876s
+RULER qa_2/16384/4459 (14910+70 tokens): 783=15.398x, full-length-dckv-70x=64.759x, predictive-head=64.402x, BF16=0.0000, prefill=16.513s
+RULER vt/16384/4826 (16278+67 tokens): 783=15.537x, full-length-dckv-70x=96.239x, predictive-head=95.480x, BF16=1.0000, prefill=18.617s
+RULER niah_multivalue/16384/5164 (15979+43 tokens): 783=15.508x, full-length-dckv-70x=64.110x, predictive-head=64.049x, BF16=1.0000, prefill=18.045s
+RULER niah_multikey_3/8192/5843 (9565+94 tokens): 783=15.104x, full-length-dckv-70x=88.732x, predictive-head=87.572x, BF16=1.0000, prefill=8.995s
+RULER niah_multiquery/16384/6154 (15979+75 tokens): 783=15.508x, full-length-dckv-70x=64.077x, predictive-head=64.174x, BF16=1.0000, prefill=18.117s
+LongBench 2wikimqa/11 (5693+27 tokens): 783=14.520x, full-length-dckv-70x=65.283x, predictive-head=64.364x, BF16=0.3750, prefill=4.686s
+LongBench hotpotqa/31 (15282+34 tokens): 783=15.441x, full-length-dckv-70x=66.138x, predictive-head=65.977x, BF16=0.2105, prefill=17.190s
+LongBench triviaqa/27 (4376+1389 tokens): 783=13.890x, full-length-dckv-70x=60.249x, predictive-head=59.574x, BF16=0.6667, prefill=3.465s
+LongBench multifieldqa_en/118 (8976+25 tokens): 783=14.993x, full-length-dckv-70x=70.758x, predictive-head=70.298x, BF16=0.4000, prefill=8.285s
+LongBench musique/114 (15377+30 tokens): 783=15.454x, full-length-dckv-70x=62.917x, predictive-head=62.706x, BF16=0.0800, prefill=17.246s
+LongBench qasper/144 (4285+20 tokens): 783=13.825x, full-length-dckv-70x=63.955x, predictive-head=62.607x, BF16=0.2105, prefill=3.335s
+cuda:0 peak allocated=10.32 GiB, reserved=10.47 GiB
+cuda:1 peak allocated=8.62 GiB, reserved=8.79 GiB
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:05<00:20,  5.14s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:10<00:15,  5.19s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:15<00:10,  5.28s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:20<00:04,  4.88s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:21<00:00,  3.69s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:21<00:00,  4.32s/it]
+Loaded torch.float16 model in 23.98s
+Decoder layers by device: {'cuda:0': 20, 'cuda:1': 16}
+Model parameter devices: ['cuda:0', 'cuda:1'], attention: benchmark_grouped_sdpa
+RULER niah_single_1/8192/157 783: score=1.0000, ratio=14.945x, retained=100.00%, answer=':\n\n**5679639**'
+RULER niah_single_1/8192/157 full-length-dckv-70x: score=1.0000, ratio=95.121x, retained=100.00%, answer=':\n\n**5679639**'
+RULER niah_single_1/8192/157 predictive-head: score=1.0000, ratio=94.885x, retained=100.00%, answer=':\n\n**5679639**'
+RULER niah_multikey_2/8192/757 783: score=1.0000, ratio=15.059x, retained=100.00%, answer='**2189767**.'
+RULER niah_multikey_2/8192/757 full-length-dckv-70x: score=1.0000, ratio=85.468x, retained=100.00%, answer='**2189767**.'
+RULER niah_multikey_2/8192/757 predictive-head: score=1.0000, ratio=84.355x, retained=100.00%, answer='**2189767**.'
+RULER fwe/8192/1052 783: score=1.0000, ratio=14.984x, retained=100.00%, answer='pzmfrh, qciuhk, eiytae.'
+RULER fwe/8192/1052 full-length-dckv-70x: score=1.0000, ratio=93.728x, retained=100.00%, answer='pzmfrh, qciuhk, eiytae.'
+RULER fwe/8192/1052 predictive-head: score=1.0000, ratio=92.652x, retained=100.00%, answer='pzmfrh, qciuhk, eiytae.'
+RULER qa_1/8192/1657 783: score=0.0000, ratio=14.658x, retained=100.00%, answer='Deterministic Turing machines, non-deterministic Turing machines'
+RULER qa_1/8192/1657 full-length-dckv-70x: score=0.0000, ratio=65.254x, retained=100.00%, answer='Deterministic Turing machines and non-deterministic Turing machines.'
+RULER qa_1/8192/1657 predictive-head: score=0.0000, ratio=64.297x, retained=100.00%, answer='Deterministic Turing machines and non-deterministic Turing machines.'
+RULER niah_single_3/8192/2060 783: score=1.0000, ratio=14.991x, retained=100.00%, answer=':\n\n**3f87e362-cf8d-446a-bc2c-bb0ddd334cc7**'
+RULER niah_single_3/8192/2060 full-length-dckv-70x: score=1.0000, ratio=61.162x, retained=100.00%, answer=':\n\n**3f87e362-cf8d-446a-bc2c-bb0ddd334cc7**'
+RULER niah_single_3/8192/2060 predictive-head: score=1.0000, ratio=60.812x, retained=100.00%, answer=':\n\n**3f87e362-cf8d-446a-bc2c-bb0ddd334cc7**'
+RULER niah_multikey_1/8192/2803 783: score=1.0000, ratio=14.851x, retained=100.00%, answer='**2944497**.'
+RULER niah_multikey_1/8192/2803 full-length-dckv-70x: score=0.0000, ratio=61.051x, retained=100.00%, answer='**294647**.'
+RULER niah_multikey_1/8192/2803 predictive-head: score=0.0000, ratio=60.485x, retained=100.00%, answer='**624635**.'
+RULER niah_single_2/8192/3306 783: score=1.0000, ratio=14.985x, retained=100.00%, answer='**8956894**.'
+RULER niah_single_2/8192/3306 full-length-dckv-70x: score=1.0000, ratio=60.979x, retained=100.00%, answer='**8956894**.'
+RULER niah_single_2/8192/3306 predictive-head: score=0.0000, ratio=60.711x, retained=100.00%, answer='**8956**.'
+RULER cwe/8192/3840 783: score=0.8000, ratio=15.190x, retained=100.00%, answer='1. overjoyed  \n2. sideboard  \n3. armchair  \n4. hardcover  \n5. do  \n6. robin  \n7. colt  \n8. motivation  \n9. do  \n10. do'
+RULER cwe/8192/3840 full-length-dckv-70x: score=1.0000, ratio=91.917x, retained=100.00%, answer='1. overjoyed  \n2. do  \n3. colt  \n4. hardcover  \n5. robin  \n6. motivation  \n7. armchair  \n8. sideboard  \n9. revitalization  \n10. solidarity'
+RULER cwe/8192/3840 predictive-head: score=0.9000, ratio=91.954x, retained=100.00%, answer='1. **overjoyed**  \n2. **do**  \n3. **colt**  \n4. **hardcover**  \n5. **motivation**  \n6. **sideboard**  \n7. **armchair**  \n8. **robins**  \n9. **solidarity**  \n10. **motivation** (Note: "motivation" appears more than once, so it is counted as one of the top 10)  \n\n**Note:** The exact count for "motivation" and "overjoyed" may vary slightly depending on the'
+RULER qa_2/8192/4007 783: score=0.0000, ratio=14.585x, retained=100.00%, answer='4,000'
+RULER qa_2/8192/4007 full-length-dckv-70x: score=0.0000, ratio=61.382x, retained=100.00%, answer='3,677'
+RULER qa_2/8192/4007 predictive-head: score=0.0000, ratio=61.106x, retained=100.00%, answer='4,677'
+RULER vt/8192/4850 783: score=1.0000, ratio=14.955x, retained=100.00%, answer='KFCHW TZZOJ FXHUQ RRQQN NFKTH'
+RULER vt/8192/4850 full-length-dckv-70x: score=0.2000, ratio=94.257x, retained=100.00%, answer='KFCHW TZZOQ NQZQV YJQZP QZQVY'
+RULER vt/8192/4850 predictive-head: score=1.0000, ratio=94.188x, retained=100.00%, answer='KFCHW TZZOJ FXHUQ RRQQN NFKTH'
+RULER niah_multivalue/8192/5113 783: score=1.0000, ratio=14.851x, retained=100.00%, answer=':\n\n1. **5673599**\n2. **2927455**\n3. **4794319**\n4. **7166651**'
+RULER niah_multivalue/8192/5113 full-length-dckv-70x: score=1.0000, ratio=60.754x, retained=100.00%, answer=':\n\n1. **5673599**\n2. **2927455**\n3. **4794319**\n4. **7166651**\n\nThese numbers are explicitly mentioned in the text as "special magic numbers for jumpy-shoe-horn."'
+RULER niah_multivalue/8192/5113 predictive-head: score=0.0000, ratio=60.726x, retained=100.00%, answer=':\n\n1. **567359**\n2. **567359**\n3. **567359**\n4. **567359**\n5. **567359**\n6. **567359**\n7. **567359**\n8. **567359**\n9. **567359**\n10. **567359**\n11. **567359**\n12. **567359**\n13. **'
+RULER niah_multikey_3/8192/5931 783: score=1.0000, ratio=15.117x, retained=100.00%, answer=':\n\n**e97e87d1-dab9-4ef8-8e86-fc951d89bcdf**'
+RULER niah_multikey_3/8192/5931 full-length-dckv-70x: score=1.0000, ratio=88.671x, retained=100.00%, answer=':\n\n**e97e87d1-dab9-4ef8-8e86-fc951d89bcdf**'
+RULER niah_multikey_3/8192/5931 predictive-head: score=1.0000, ratio=88.576x, retained=100.00%, answer=':\n\n**e97e87d1-dab9-4ef8-8e86-fc951d89bcdf**'
+RULER niah_multiquery/8192/6158 783: score=1.0000, ratio=14.849x, retained=100.00%, answer='as follows:\n\n- **Obtainable-cabbage**: 9040224  \n- **Soft-revitalization**: 7724393  \n- **Wiry-charity**: 8098909  \n- **Lopsided-almond**: 2240929  \n\nThese numbers are explicitly mentioned in the text and are referred to as "special magic numbers."'
+RULER niah_multiquery/8192/6158 full-length-dckv-70x: score=0.5000, ratio=61.320x, retained=100.00%, answer='as follows:\n\n- **Obtainable-cabbage**: **90402** (from the text: "The next special magic number for obtainable-cabbage is 90402")\n- **Soft-revitalization**: **7724393** (from the text: "One of the special magic numbers for soft-revitalization is 7724393")\n- **Wiry-charity**: **8098909** (from the text: "One of the special magic numbers for wiry-charity is 809890'
+RULER niah_multiquery/8192/6158 predictive-head: score=0.0000, ratio=60.674x, retained=100.00%, answer='as follows:\n\n- **Obtainable-cabbage**: 90402 (from the text: "The next special magic number for obtainable-cabbage is 90402")\n- **Soft-revitalization**: 77243 (from the text: "One of the special magic numbers for soft-revitalization is 77243")\n- **Wiry-charity**: 80989 (from the text: "One of the special magic numbers for wiry-charity is 80989")\n- **Lopsided-almond**:'
+RULER niah_single_1/16384/470 783: score=1.0000, ratio=15.482x, retained=100.00%, answer=':\n\n**5437118**'
+RULER niah_single_1/16384/470 full-length-dckv-70x: score=1.0000, ratio=96.245x, retained=100.00%, answer=':\n\n**5437118**'
+RULER niah_single_1/16384/470 predictive-head: score=1.0000, ratio=96.844x, retained=100.00%, answer=':\n\n**5437118**'
+RULER niah_multikey_2/8192/655 783: score=1.0000, ratio=15.058x, retained=100.00%, answer='**9911288**.'
+RULER niah_multikey_2/8192/655 full-length-dckv-70x: score=1.0000, ratio=85.367x, retained=100.00%, answer='**9911288**.'
+RULER niah_multikey_2/8192/655 predictive-head: score=1.0000, ratio=84.674x, retained=100.00%, answer='**9911288**.'
+RULER fwe/16384/1434 783: score=1.0000, ratio=15.422x, retained=100.00%, answer='lsjjsg, mlqbzu, and knujiz.'
+RULER fwe/16384/1434 full-length-dckv-70x: score=1.0000, ratio=93.679x, retained=100.00%, answer='lsjjsg, mlqbzu, and knujiz.'
+RULER fwe/16384/1434 predictive-head: score=1.0000, ratio=93.199x, retained=100.00%, answer='lsjjsg, mlqbzu, and knujiz.'
+RULER qa_1/16384/1968 783: score=1.0000, ratio=15.256x, retained=100.00%, answer='Pac-12 Conference'
+RULER qa_1/16384/1968 full-length-dckv-70x: score=1.0000, ratio=62.027x, retained=100.00%, answer='The teams in southern California play in the Pac-12 Conference.'
+RULER qa_1/16384/1968 predictive-head: score=1.0000, ratio=62.008x, retained=100.00%, answer='The teams in southern California play in the Pac-12 Conference.'
+RULER niah_single_3/16384/2301 783: score=1.0000, ratio=15.503x, retained=100.00%, answer=':\n\n**cca1b45c-1fdd-480a-85f1-861954f90429**'
+RULER niah_single_3/16384/2301 full-length-dckv-70x: score=1.0000, ratio=63.926x, retained=100.00%, answer=':\n\n**cca1b45c-1fdd-480a-85f1-861954f90429**'
+RULER niah_single_3/16384/2301 predictive-head: score=1.0000, ratio=63.946x, retained=100.00%, answer=':\n\n**cca1b45c-1fdd-480a-85f1-861954f90429**'
+RULER niah_multikey_1/16384/2959 783: score=1.0000, ratio=15.508x, retained=100.00%, answer='**7452434**.'
+RULER niah_multikey_1/16384/2959 full-length-dckv-70x: score=1.0000, ratio=64.137x, retained=100.00%, answer='**7452434**.'
+RULER niah_multikey_1/16384/2959 predictive-head: score=1.0000, ratio=64.052x, retained=100.00%, answer='**7452434**.'
+RULER niah_single_2/16384/3093 783: score=1.0000, ratio=15.500x, retained=100.00%, answer='**3846949**.'
+RULER niah_single_2/16384/3093 full-length-dckv-70x: score=1.0000, ratio=63.954x, retained=100.00%, answer='**3846949**.'
+RULER niah_single_2/16384/3093 predictive-head: score=1.0000, ratio=63.788x, retained=100.00%, answer='**3846949**.'
+RULER cwe/8192/3862 783: score=0.8000, ratio=15.188x, retained=100.00%, answer='1. mitten  \n2. refrigerator  \n3. dinosaur  \n4. possession  \n5. driveway  \n6. fringe  \n7. anybody  \n8. transaction  \n9. refrigerator  \n10. mitten'
+RULER cwe/8192/3862 full-length-dckv-70x: score=0.7000, ratio=92.131x, retained=100.00%, answer='1. refrigerator  \n2. dinosaur  \n3. fringe  \n4. mitten  \n5. possession  \n6. transaction  \n7. anybody  \n8. refrigerator  \n9. refrigerator  \n10. refrigerator  \n\n(Note: "refrigerator" appears multiple times, but it is counted as one word in the list of top 10.)  \nCorrected and ranked properly:  \n1. refrigerator  \n2. dinosaur  \n3. fringe  \n4. mitten  \n5. possession  \n6. transaction  \n7. anybody  \n8. refrigerator  \n9. refrigerator  \n10. refrigerator'
+RULER cwe/8192/3862 predictive-head: score=0.8000, ratio=91.659x, retained=100.00%, answer='1. refrigerator  \n2. dinosaur  \n3. mitten  \n4. possession  \n5. fringe  \n6. transaction  \n7. anybody  \n8. driveway  \n9. refrigerator  \n10. refrigerator  \n\n(Note: "refrigerator" appears multiple times, so it is listed once, but it is the most frequent word in the list.)'
+RULER qa_2/16384/4459 783: score=0.0000, ratio=15.398x, retained=100.00%, answer='Captain of the Yeomen of the Guard'
+RULER qa_2/16384/4459 full-length-dckv-70x: score=0.0000, ratio=64.759x, retained=100.00%, answer='Captain of the Yeomen of the Guard'
+RULER qa_2/16384/4459 predictive-head: score=0.0000, ratio=64.402x, retained=100.00%, answer='Captain of the Yeomen of the Guard'
+RULER vt/16384/4826 783: score=1.0000, ratio=15.537x, retained=100.00%, answer='FGTMC WBUBM LMCPP HALXS LQPQT'
+RULER vt/16384/4826 full-length-dckv-70x: score=1.0000, ratio=96.239x, retained=100.00%, answer='FGTMC WBUBM LMCPP HALXS LQPQT'
+RULER vt/16384/4826 predictive-head: score=1.0000, ratio=95.480x, retained=100.00%, answer='FGTMC WBUBM LMCPP HALXS LQPQT'
+RULER niah_multivalue/16384/5164 783: score=1.0000, ratio=15.508x, retained=100.00%, answer=':\n\n1. **8229768**\n2. **2803501**\n3. **3247055**\n4. **1137194**\n\nThese numbers are explicitly mentioned in the text and are referred to as "special magic numbers for roomy-hound."'
+RULER niah_multivalue/16384/5164 full-length-dckv-70x: score=1.0000, ratio=64.110x, retained=100.00%, answer=':\n\n1. **8229768**\n2. **2803501**\n3. **3247055**\n4. **1137194**\n\nThese numbers are explicitly mentioned in the text and are referred to as "special magic numbers for roomy-hound."'
+RULER niah_multivalue/16384/5164 predictive-head: score=0.5000, ratio=64.049x, retained=100.00%, answer=':\n\n1. **8229768**\n2. **2803501**\n3. **2803501** (repeated)\n4. **2803501** (repeated)\n5. **2803501** (repeated)\n6. **2803501** (repeated)\n7. **2803501** (repeated)\n8. **2803501** (repeated)\n9. **2803501** (repeated)'
+RULER niah_multikey_3/8192/5843 783: score=1.0000, ratio=15.104x, retained=100.00%, answer=':\n\n**4916c9a3-898b-4ebc-aa00-baead647d1ee**'
+RULER niah_multikey_3/8192/5843 full-length-dckv-70x: score=1.0000, ratio=88.732x, retained=100.00%, answer=':\n\n**4916c9a3-898b-4ebc-aa00-baead647d1ee**'
+RULER niah_multikey_3/8192/5843 predictive-head: score=1.0000, ratio=87.572x, retained=100.00%, answer=':\n\n**4916c9a3-898b-4ebc-aa00-baead647d1ee**.'
+RULER niah_multiquery/16384/6154 783: score=1.0000, ratio=15.508x, retained=100.00%, answer='as follows:\n\n- **Breakable-conference**: 1517756  \n- **Whispering-stepdaughter**: 8446596  \n- **Poor-buffet**: 3806047  \n- **Faulty-omelet**: 5900455  \n\nThese numbers are explicitly mentioned in the text and are referred to as "special magic numbers" in different contexts.'
+RULER niah_multiquery/16384/6154 full-length-dckv-70x: score=0.5000, ratio=64.077x, retained=100.00%, answer='as follows:\n\n- **Breakable-conference**: **1517756**\n- **Whispering-stepdaughter**: **8446596**\n- **Poor-buffet**: **380604**\n- **Faulty-omelet**: **590045**\n\nThese numbers are mentioned in the text as special magic numbers associated with specific contexts.'
+RULER niah_multiquery/16384/6154 predictive-head: score=0.2500, ratio=64.174x, retained=100.00%, answer=':\n\n- **Breakable-conference**: **1517756**\n- **Whispering-stepdaughter**: **843659**\n- **Poor-buffet**: **380604**\n- **Faulty-omelet**: **590045**\n\nThese numbers are mentioned in the text as special magic numbers associated with specific contexts.'
+LongBench 2wikimqa/11 783: score=0.3750, ratio=14.520x, retained=100.00%, answer='The paternal grandmother of Marie of Brabant, Queen of France, was Marie of Hohenstaufen.'
+LongBench 2wikimqa/11 full-length-dckv-70x: score=0.2500, ratio=65.283x, retained=100.00%, answer='The paternal grandmother of Marie of Brabant, Queen of France, is Margaret of Flanders.'
+LongBench 2wikimqa/11 predictive-head: score=0.0714, ratio=64.364x, retained=100.00%, answer='The paternal grandmother of Marie of Brabant, Queen of France, is Margaret of Flanders. Marie of Brabant was the daughter of Louis of France (later King Louis X) and Margaret of Flanders. Margaret of Flanders was the daughter of Count William III of Flanders and Margaret of Burgundy, making her the paternal grandmother of Marie of Brabant.'
+LongBench hotpotqa/31 783: score=0.2353, ratio=15.441x, retained=100.00%, answer='Spider9 was founded in 2011 by the head of the A123 Systems subsidiary of Wanxiang Group.'
+LongBench hotpotqa/31 full-length-dckv-70x: score=0.0656, ratio=66.138x, retained=100.00%, answer="Spider9 was founded in 2011 by the head of Wanxiang Group's subsidiary, A123 Systems. However, the question seems to have a mistake as Spider9 is not directly linked to Wanxiang Group's subsidiary in the provided documents. The correct answer based on the documents is that Spider9 was founded by Glynne Townsend, Dave Park, Dave Smith, and Bill Beckman, not by a subsidiary of Wanxiang Group."
+LongBench hotpotqa/31 predictive-head: score=0.0000, ratio=65.977x, retained=100.00%, answer='Spider9 was not founded by a subsidiary of Wanxiang Group. The information provided does not mention any connection between Spider9 and Wanxiang Group. Therefore, the answer is that Spider9 was not founded by a subsidiary of Wanxiang Group.'
+LongBench triviaqa/27 783: score=0.6667, ratio=13.890x, retained=100.00%, answer='River Trent'
+LongBench triviaqa/27 full-length-dckv-70x: score=0.0952, ratio=60.249x, retained=100.00%, answer='The advance south into England by Bonnie Prince Charlie in 1745 reached approximately as far as the Swarkestone Bridge on the River Trent.'
+LongBench triviaqa/27 predictive-head: score=0.6667, ratio=59.574x, retained=100.00%, answer='River Trent'
+LongBench multifieldqa_en/118 783: score=0.4000, ratio=14.993x, retained=100.00%, answer='The tail distributions of price returns follow power-law functions.'
+LongBench multifieldqa_en/118 full-length-dckv-70x: score=0.2000, ratio=70.758x, retained=100.00%, answer='The tail distributions of price returns follow a power-law distribution.'
+LongBench multifieldqa_en/118 predictive-head: score=0.2000, ratio=70.298x, retained=100.00%, answer='The tail distributions of price returns follow a power-law distribution.'
+LongBench musique/114 783: score=0.0500, ratio=15.454x, retained=100.00%, answer='The Mara Region is named after the Mara River, which flows through it. The Mara River is a tributary of the Talek River, which in turn flows into the Lake Victoria. Therefore, the country that has a body of water inspiring the name of the Mara Region is Tanzania.'
+LongBench musique/114 full-length-dckv-70x: score=0.0000, ratio=62.917x, retained=100.00%, answer='The country that has a body of water that was inspiration for the name of the Mara Region is **Kenya**. The Mara River is a significant body of water in Kenya, and the name "Mara" is derived from the river\'s name, which is associated with the region.'
+LongBench musique/114 predictive-head: score=0.0000, ratio=62.706x, retained=100.00%, answer='The country that has a body of water that was inspiration for the name of the Mara Region is **Kenya**. The Mara River is a significant waterway in Kenya, and the region is named after it. However, the question seems to be asking about a body of water that inspired the name of the Mara Region, which is not directly mentioned in the provided documents. \n\nBut based on the context of the question and the information given in the documents, the answer is **'
+LongBench qasper/144 783: score=0.1270, ratio=13.825x, retained=100.00%, answer='The dataset contains sentences collected from daily newspapers of the year 2015-2016. It has three major classes: Person (PER), Location (LOC), and Organization (ORG). The dataset is in standard CoNLL-2003 IO format. The dataset is divided into three parts with 64% for training, 16% for development, and 20% for testing. The exact number of sentences or words is not'
+LongBench qasper/144 full-length-dckv-70x: score=0.1212, ratio=63.955x, retained=100.00%, answer='The dataset consists of a collection of sentences from news articles, with each sentence annotated for named entities. The dataset is divided into three main classes: Person (PER), Location (LOC), and Organization (ORG). The dataset is split into training, validation, and test sets, with the training set containing 10,000 sentences, the validation set containing 1,000 sentences, and the test set containing 1,000 sentences. The dataset'
+LongBench qasper/144 predictive-head: score=0.1111, ratio=62.607x, retained=100.00%, answer='The dataset consists of a collection of sentences from daily news articles in Nepali, with each sentence being annotated for named entities. The dataset is divided into three main classes: Person (PER), Location (LOC), and Organization (ORG). The dataset is split into training, development, and testing sets, with the training set containing 60% of the data, the development set containing 20%, and the testing set containing the remaining 20%. The dataset is formatted'
+cuda:0 peak allocated=10.22 GiB, reserved=10.62 GiB
+cuda:1 peak allocated=8.51 GiB, reserved=8.86 GiB
+RULER (26 cases): BF16=87.31
+  783: score=86.92, relative=99.56, substring=88.46, ratio=15.237x, retained=100.00%, mean codec=0.292s
+  full-length-dckv-70x: score=76.54, relative=87.67, substring=84.62, ratio=73.519x, retained=100.00%, mean codec=5.662s
+  predictive-head: score=67.12, relative=76.87, substring=73.08, ratio=73.246x, retained=100.00%, mean codec=5.746s
+RULER requested 8192 (13 cases): BF16=83.85
+  783: score=83.08, relative=99.08, substring=84.62, ratio=14.946x, retained=100.00%, mean codec=0.210s
+  full-length-dckv-70x: score=66.92, relative=79.82, substring=76.92, ratio=73.840x, retained=100.00%, mean codec=3.814s
+  predictive-head: score=53.08, relative=63.30, substring=53.85, ratio=73.403x, retained=100.00%, mean codec=3.900s
+RULER requested 16384 (13 cases): BF16=90.77
+  783: score=90.77, relative=100.00, substring=92.31, ratio=15.410x, retained=100.00%, mean codec=0.364s
+  full-length-dckv-70x: score=86.15, relative=94.92, substring=92.31, ratio=73.336x, retained=100.00%, mean codec=7.114s
+  predictive-head: score=81.15, relative=89.41, substring=92.31, ratio=73.156x, retained=100.00%, mean codec=7.210s
+LongBench (6 cases): BF16=32.38
+  783: score=30.90, relative=95.43, substring=66.67, ratio=14.995x, retained=100.00%, mean codec=0.255s
+  full-length-dckv-70x: score=12.20, relative=37.68, substring=16.67, ratio=65.113x, retained=100.00%, mean codec=5.410s
+  predictive-head: score=17.49, relative=54.01, substring=16.67, ratio=64.666x, retained=100.00%, mean codec=5.588s

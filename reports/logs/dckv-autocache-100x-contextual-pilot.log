@@ -1,0 +1,111 @@
+----- contextual-calibrate.log -----
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:05<00:21,  5.38s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:10<00:16,  5.45s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:16<00:10,  5.46s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:20<00:04,  4.99s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:22<00:00,  3.74s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:22<00:00,  4.43s/it]
+Loaded torch.float16 model in 24.53s
+Decoder layers by device: {'cuda:0': 18, 'cuda:1': 18}
+Model parameter devices: ['cuda:0', 'cuda:1'], attention: benchmark_grouped_sdpa
+austen.txt: sha256=3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75 https://www.gutenberg.org/cache/epub/1342/pg1342.txt
+darwin.txt: sha256=362142cb7c6f90850477520cfe2a62fe423ae92ea8eb6d9cd8b30ddb39de60b9 https://www.gutenberg.org/cache/epub/1228/pg1228.txt
+melville.txt: sha256=b5e88b71a1cda068e9ab1d94344c9d932338ba6da1a66def97a1aecd9cfcc87d https://www.gutenberg.org/cache/epub/2701/pg2701.txt
+argparse.py.txt: sha256=3f9d1478513251602ca62b935f9f8c8513ac8ec9508a827b29d1aedaac19ffe5 https://raw.githubusercontent.com/python/cpython/v3.13.5/Lib/argparse.py
+han.txt: sha256=ed422e10c16c19af7ca7b09ca0320012e60776b3d7cb054769b8f7d9a19aea7d https://www.gutenberg.org/cache/epub/23950/pg23950.txt
+Token indices sequence length is longer than the specified maximum sequence length for this model (177456 > 131072). Running this sequence through the model will result in indexing errors
+austen.txt: 4096 tokens, 4.41s
+darwin.txt: 4608 tokens, 3.51s
+melville.txt: 4608 tokens, 3.50s
+argparse.py.txt: 4608 tokens, 3.50s
+han.txt: 4608 tokens, 3.51s
+darwin.txt: 4608 tokens, 3.52s
+independent records 6719: 4608 tokens, 3.53s
+independent records 7719: 4608 tokens, 3.53s
+independent records 8719: 4608 tokens, 3.54s
+independent records 9719: 4608 tokens, 3.53s
+/tmp/kv-dckv100.XizQgb/contextual/assets.pt: 98497137 bytes
+Context prediction maps 1024 token types, 71.91s
+----- contextual-unit.log -----
+Context predictor passed the serialized BF16 round trip with original positions and exact sinks.
+----- pilot3.log -----
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:05<00:20,  5.19s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:10<00:16,  5.34s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:15<00:10,  5.16s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:19<00:04,  4.72s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:21<00:00,  3.53s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:21<00:00,  4.21s/it]
+Loaded torch.float16 model in 23.44s
+Decoder layers by device: {'cuda:0': 18, 'cuda:1': 18}
+Model parameter devices: ['cuda:0', 'cuda:1'], attention: benchmark_grouped_sdpa
+longbench.zip: sha256=cb45b11a4133c6bc1d6a44b0f8e701335ff1e543195db1103472e575857f7f64 https://huggingface.co/datasets/zai-org/LongBench/resolve/main/data.zip
+RULER niah_multikey_2/8192/757 (9325+42 tokens): dckv-autocache-100x=102.485x, contextual=101.422x, BF16=1.0000, prefill=8.953s
+RULER cwe/8192/3840 (11075+43 tokens): dckv-autocache-100x=102.720x, contextual=101.391x, BF16=0.9000, prefill=10.692s
+RULER niah_multiquery/8192/6158 (7510+79 tokens): dckv-autocache-100x=101.313x, contextual=100.057x, BF16=1.0000, prefill=6.514s
+RULER niah_multikey_2/8192/655 (9327+42 tokens): dckv-autocache-100x=102.198x, contextual=100.997x, BF16=1.0000, prefill=8.501s
+RULER qa_1/16384/1968 (12548+47 tokens): dckv-autocache-100x=101.606x, contextual=99.545x, BF16=1.0000, prefill=12.674s
+RULER niah_multikey_1/16384/2959 (15979+44 tokens): dckv-autocache-100x=101.163x, contextual=99.394x, BF16=1.0000, prefill=17.724s
+RULER cwe/8192/3862 (11023+43 tokens): dckv-autocache-100x=102.807x, contextual=101.384x, BF16=0.8000, prefill=10.661s
+RULER niah_multikey_3/8192/5843 (9565+94 tokens): dckv-autocache-100x=103.266x, contextual=102.118x, BF16=1.0000, prefill=8.774s
+LongBench 2wikimqa/11 (5693+27 tokens): dckv-autocache-100x=101.899x, contextual=101.896x, BF16=0.3750, prefill=4.573s
+LongBench hotpotqa/31 (15282+34 tokens): dckv-autocache-100x=101.804x, contextual=99.829x, BF16=0.2105, prefill=16.786s
+LongBench triviaqa/27 (4376+1389 tokens): dckv-autocache-100x=100.531x, contextual=100.544x, BF16=0.6667, prefill=3.371s
+cuda:0 peak allocated=9.90 GiB, reserved=10.15 GiB
+cuda:1 peak allocated=9.90 GiB, reserved=10.13 GiB
+RULER niah_multikey_2/8192/757 dckv-autocache-100x: score=1.0000, ratio=102.485x, retained=100.00%, answer='**2189767**.'
+RULER niah_multikey_2/8192/757 contextual: score=1.0000, ratio=101.422x, retained=100.00%, answer='**2189767**.'
+RULER cwe/8192/3840 dckv-autocache-100x: score=0.6000, ratio=102.720x, retained=100.00%, answer='1. overjoyed 2. do 3. sideboard 4. motivation 5. armchair 6. colt 7. do 8. sideboard 9. sideboard 10. sideboard'
+RULER cwe/8192/3840 contextual: score=0.6000, ratio=101.391x, retained=100.00%, answer='1. **overjoyed**  \n2. **do**  \n3. **sideboard**  \n4. **motivation**  \n5. **armchair**  \n6. **colt**  \n7. **reality**  \n8. **motivation**  \n9. **overjoyed**  \n10. **sideboard**  \n\n(Note: The exact top 10 may vary slightly depending on the exact count, but the most frequent words are likely to be "overjoyed," "do," "sideboard," "motivation," "armchair," "'
+RULER niah_multiquery/8192/6158 dckv-autocache-100x: score=0.7500, ratio=101.313x, retained=100.00%, answer='as follows:\n\n1. **Obtainable-cabbage**: 904024\n2. **Soft-revitalization**: 7724393\n3. **Wiry-charity**: 8098909\n4. **Lopsided-almond**: 2240929\n\nThese numbers are mentioned in the text as special magic numbers associated with the respective terms.'
+RULER niah_multiquery/8192/6158 contextual: score=1.0000, ratio=100.057x, retained=100.00%, answer='as follows:\n\n1. **Obtainable-cabbage**: 9040224  \n2. **Soft-revitalization**: 7724393  \n3. **Wiry-charity**: 8098909  \n4. **Lopsided-almond**: 2240929  \n\nThese numbers are explicitly mentioned in the text and are referred to as "special magic numbers" in the context of the discussion.'
+RULER niah_multikey_2/8192/655 dckv-autocache-100x: score=0.0000, ratio=102.198x, retained=100.00%, answer='**1594203**.'
+RULER niah_multikey_2/8192/655 contextual: score=0.0000, ratio=100.997x, retained=100.00%, answer='**1449676**.'
+RULER qa_1/16384/1968 dckv-autocache-100x: score=0.0000, ratio=101.606x, retained=100.00%, answer='The teams in southern California play in the Pacific Coast Conference (PCC).'
+RULER qa_1/16384/1968 contextual: score=0.0000, ratio=99.545x, retained=100.00%, answer='The teams in southern California play in the Pacific Coast Conference (PCC).'
+RULER niah_multikey_1/16384/2959 dckv-autocache-100x: score=0.0000, ratio=101.163x, retained=100.00%, answer='**not explicitly stated** in the text. \n\nHowever, the text does mention several "special magic numbers" for different entities, such as:\n\n- **sedate-netsuke**: Not mentioned.\n- **languid-galley**: 8000050\n- **sedate-netsuke**: Not mentioned.\n- **sedate-netsuke**: Not mentioned.\n- **sedate-netsuke**: Not mentioned.\n- **sedate-netsuke**: Not mentioned.\n- **sedate-netsuke**: Not mentioned.\n- **sedate-netsuke**: Not mentioned.\n- **sedate-n'
+RULER niah_multikey_1/16384/2959 contextual: score=0.0000, ratio=99.394x, retained=100.00%, answer='**not explicitly stated**. \n\nHowever, the text does mention several "special magic numbers" for different categories, such as:\n\n- **sedate-netsuke**: Not mentioned.\n- **languid-galley**: 8000050\n- **sedate-netsuke**: Not mentioned.\n- **sedate-netsuke**: Not mentioned.\n- **sedate-netsuke**: Not mentioned.\n- **sedate-netsuke**: Not mentioned.\n- **sedate-netsuke**: Not mentioned.\n- **sedate-netsuke**: Not mentioned.\n- **sedate-netsuke**:'
+RULER cwe/8192/3862 dckv-autocache-100x: score=0.3000, ratio=102.807x, retained=100.00%, answer='1. **mitten**  \n2. **dinosaur**  \n3. **fridge**  \n4. **transaction**  \n5. **fridge**  \n6. **fridge**  \n7. **fridge**  \n8. **fridge**  \n9. **fridge**  \n10. **fridge**  \n\n(Note: The list contains repeated entries, and "fridge" appears multiple times, but the actual most common words are "mitten," "dinosaur," and "fridge" with "fridge" being the most frequent.)'
+RULER cwe/8192/3862 contextual: score=0.8000, ratio=101.384x, retained=100.00%, answer='1. mitten  \n2. refrigerator  \n3. driveway  \n4. transaction  \n5. possession  \n6. fringe  \n7. dinosaur  \n8. anybody  \n9. transaction  \n10. transaction'
+RULER niah_multikey_3/8192/5843 dckv-autocache-100x: score=0.0000, ratio=103.266x, retained=100.00%, answer='**7fda7949-4437-414b-80d2-6096afbbac6a**.'
+RULER niah_multikey_3/8192/5843 contextual: score=0.0000, ratio=102.118x, retained=100.00%, answer='**7fda7949-4437-414b-80d2-6096afbb6c6a**.'
+LongBench 2wikimqa/11 dckv-autocache-100x: score=0.0645, ratio=101.899x, retained=100.00%, answer='The paternal grandmother of Marie of Brabant, Queen of France, is **Margaret of Flanders**. \n\nMarie of Brabant was the daughter of **Louis of France** (the son of King Philip III of France) and **Margaret of Flanders**. Margaret of Flanders was the daughter of **Robert III, Duke of Burgundy**, and **Margaret of France** (the daughter of King Philip III of France). Thus, Margaret of Flanders'
+LongBench 2wikimqa/11 contextual: score=0.0741, ratio=101.896x, retained=100.00%, answer='The paternal grandmother of Marie of Brabant, Queen of France, is **Margaret of Flanders**. \n\nMarie of Brabant was the daughter of **John I, Duke of Brabant**, and **Margaret of Flanders**. Margaret of Flanders was the daughter of **Robert III, Duke of Flanders**, and **Margaret of France**, making her the paternal grandmother of Marie of Brabant.'
+LongBench hotpotqa/31 dckv-autocache-100x: score=0.0000, ratio=101.804x, retained=100.00%, answer="Spider9 was founded in 2011 by the head of the **Wanxiang Group's subsidiary, Wanxiang Capital**."
+LongBench hotpotqa/31 contextual: score=0.0000, ratio=99.829x, retained=100.00%, answer="Spider9 was founded in 2011 by the head of the **Wanxiang Group's subsidiary, Wanxiang America**."
+LongBench triviaqa/27 dckv-autocache-100x: score=0.0952, ratio=100.531x, retained=100.00%, answer='The advance south into England by Bonnie Prince Charlie in 1745 reached approximately as far as the Swarkestone Bridge on the **River Trent**.'
+LongBench triviaqa/27 contextual: score=0.0952, ratio=100.544x, retained=100.00%, answer='The advance south into England by Bonnie Prince Charlie in 1745 reached approximately as far as the Swarkestone Bridge on the **River Trent**.'
+cuda:0 peak allocated=9.90 GiB, reserved=10.15 GiB
+cuda:1 peak allocated=9.90 GiB, reserved=10.13 GiB
+RULER (8 cases): BF16=96.25
+  dckv-autocache-100x: score=33.12, relative=34.42, substring=50.00, ratio=102.132x, retained=100.00%, mean codec=9.688s
+  contextual: score=42.50, relative=44.16, substring=50.00, ratio=100.668x, retained=100.00%, mean codec=9.964s
+RULER requested 8192 (3 cases): BF16=96.67
+  dckv-autocache-100x: score=78.33, relative=81.03, substring=100.00, ratio=102.260x, retained=100.00%, mean codec=8.777s
+  contextual: score=86.67, relative=89.66, substring=100.00, ratio=101.039x, retained=100.00%, mean codec=8.796s
+RULER requested 16384 (5 cases): BF16=96.00
+  dckv-autocache-100x: score=6.00, relative=6.25, substring=20.00, ratio=102.072x, retained=100.00%, mean codec=10.232s
+  contextual: score=16.00, relative=16.67, substring=20.00, ratio=100.492x, retained=100.00%, mean codec=10.737s
+LongBench (3 cases): BF16=41.74
+  dckv-autocache-100x: score=5.33, relative=12.76, substring=33.33, ratio=101.603x, retained=100.00%, mean codec=8.803s
+  contextual: score=5.64, relative=13.52, substring=33.33, ratio=100.410x, retained=100.00%, mean codec=9.141s
+----- pilot3-summary.log -----
+Verified 11 replays with all document positions present for dckv-autocache-100x, contextual.
+RULER (8 cases), BF16=96.2500
+  dckv-autocache-100x: score=33.1250, relative=34.4156, ratio=102.1323x, substring=50.00%, first_token=5/8
+  contextual: score=42.5000, relative=44.1558, ratio=100.6682x, substring=50.00%, first_token=6/8
+LongBench (3 cases), BF16=41.7398
+  dckv-autocache-100x: score=5.3251, relative=12.7580, ratio=101.6034x, substring=33.33%, first_token=2/3
+  contextual: score=5.6437, relative=13.5213, ratio=100.4099x, substring=33.33%, first_token=2/3
+RULER retrieval (5 cases), BF16=100.0000
+  dckv-autocache-100x: score=35.0000, relative=35.0000, ratio=101.9928x, substring=40.00%, first_token=4/5
+  contextual: score=40.0000, relative=40.0000, ratio=100.6386x, substring=40.00%, first_token=4/5
+RULER with at least 12,000 document tokens (2 cases), BF16=100.0000
+  dckv-autocache-100x: score=0.0000, relative=0.0000, ratio=101.3576x, substring=0.00%, first_token=1/2
+  contextual: score=0.0000, relative=0.0000, ratio=99.4603x, substring=0.00%, first_token=1/2
+Mean seconds excluding the first case. Maximum and timeout count use every case.
+  dckv-autocache-100x: encode=8.483, restore=0.612, codec=9.095, save+load=0.062, total=25.724, max=47.070, over_60=0
+  contextual: encode=8.710, restore=0.655, codec=9.364, save+load=0.063, total=25.950, max=48.081, over_60=0

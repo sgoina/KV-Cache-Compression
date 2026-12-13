@@ -1,0 +1,126 @@
+----- run-heldout/benchmark.log -----
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:05<00:20,  5.15s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:10<00:15,  5.28s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:15<00:10,  5.29s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:20<00:04,  4.88s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:21<00:00,  3.67s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:21<00:00,  4.32s/it]
+Loaded torch.float16 model in 24.02s
+Decoder layers by device: {'cuda:0': 18, 'cuda:1': 18}
+Model parameter devices: ['cuda:0', 'cuda:1'], attention: benchmark_grouped_sdpa
+longbench.zip: sha256=cb45b11a4133c6bc1d6a44b0f8e701335ff1e543195db1103472e575857f7f64 https://huggingface.co/datasets/zai-org/LongBench/resolve/main/data.zip
+RULER niah_single_1/8192/326 (7851+40 tokens): 783=14.945x, autocache-50x=51.851x, autocache-70x=72.512x, BF16=1.0000, prefill=7.439s
+RULER niah_multikey_2/8192/837 (9312+46 tokens): 783=15.056x, autocache-50x=51.108x, autocache-70x=71.477x, BF16=1.0000, prefill=8.504s
+RULER niah_multikey_1/8192/2779 (7510+40 tokens): 783=14.851x, autocache-50x=51.066x, autocache-70x=71.449x, BF16=1.0000, prefill=6.583s
+RULER vt/8192/4686 (7880+67 tokens): 783=14.953x, autocache-50x=51.260x, autocache-70x=71.791x, BF16=1.0000, prefill=6.858s
+RULER niah_multivalue/8192/5448 (7504+41 tokens): 783=14.850x, autocache-50x=51.065x, autocache-70x=71.450x, BF16=1.0000, prefill=6.480s
+RULER niah_multiquery/8192/6200 (7507+73 tokens): 783=14.851x, autocache-50x=51.068x, autocache-70x=71.452x, BF16=1.0000, prefill=6.590s
+RULER qa_1/16384/1985 (15694+42 tokens): 783=15.480x, autocache-50x=51.094x, autocache-70x=71.517x, BF16=1.0000, prefill=17.603s
+RULER niah_multivalue/16384/5122 (15979+43 tokens): 783=15.509x, autocache-50x=51.104x, autocache-70x=71.515x, BF16=1.0000, prefill=17.882s
+LongBench 2wikimqa/132 (5521+30 tokens): 783=14.459x, autocache-50x=51.043x, autocache-70x=71.447x, BF16=0.2727, prefill=4.442s
+LongBench hotpotqa/52 (15190+24 tokens): 783=15.430x, autocache-50x=51.086x, autocache-70x=71.509x, BF16=0.1667, prefill=16.888s
+LongBench triviaqa/113 (5229+419 tokens): 783=14.326x, autocache-50x=51.046x, autocache-70x=71.435x, BF16=1.0000, prefill=4.123s
+LongBench multifieldqa_en/26 (9388+28 tokens): 783=15.073x, autocache-50x=51.078x, autocache-70x=71.469x, BF16=0.5161, prefill=8.659s
+LongBench musique/85 (16249+24 tokens): 783=15.534x, autocache-50x=51.100x, autocache-70x=71.522x, BF16=0.2000, prefill=18.395s
+LongBench qasper/85 (5373+21 tokens): 783=14.401x, autocache-50x=51.053x, autocache-70x=71.442x, BF16=0.1481, prefill=4.279s
+cuda:0 peak allocated=10.01 GiB, reserved=10.33 GiB
+cuda:1 peak allocated=10.00 GiB, reserved=10.29 GiB
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:05<00:20,  5.21s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:10<00:15,  5.24s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:15<00:10,  5.18s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:19<00:04,  4.78s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:21<00:00,  3.63s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:21<00:00,  4.27s/it]
+Loaded torch.float16 model in 23.79s
+Decoder layers by device: {'cuda:0': 18, 'cuda:1': 18}
+Model parameter devices: ['cuda:0', 'cuda:1'], attention: benchmark_grouped_sdpa
+RULER niah_single_1/8192/326 783: score=1.0000, ratio=14.945x, retained=100.00%, answer=':\n\n**8113787**'
+RULER niah_single_1/8192/326 autocache-50x: score=1.0000, ratio=51.851x, retained=100.00%, answer=':\n\n**8113787**\n\nThis number is explicitly stated in the text as:\n\n> "One of the special magic numbers for ubiquitous-directive is: 8113787."'
+RULER niah_single_1/8192/326 autocache-70x: score=1.0000, ratio=72.512x, retained=100.00%, answer=':\n\n**8113787**\n\nThis number appears in the text as:\n\n> "One of the special magic numbers for ubiquitous-directive is: 8113787."\n\nSo, the answer is: **8113787**.'
+RULER niah_multikey_2/8192/837 783: score=1.0000, ratio=15.056x, retained=100.00%, answer='**2885616**.'
+RULER niah_multikey_2/8192/837 autocache-50x: score=1.0000, ratio=51.108x, retained=100.00%, answer='**2885616**.'
+RULER niah_multikey_2/8192/837 autocache-70x: score=1.0000, ratio=71.477x, retained=100.00%, answer='**2885616**.'
+RULER niah_multikey_1/8192/2779 783: score=1.0000, ratio=14.851x, retained=100.00%, answer='**6219779**.'
+RULER niah_multikey_1/8192/2779 autocache-50x: score=1.0000, ratio=51.066x, retained=100.00%, answer='**6219779**.'
+RULER niah_multikey_1/8192/2779 autocache-70x: score=1.0000, ratio=71.449x, retained=100.00%, answer='**6219779**.'
+RULER vt/8192/4686 783: score=1.0000, ratio=14.953x, retained=100.00%, answer='QSXRN GLAYY XHYTH WELIV QUHCU'
+RULER vt/8192/4686 autocache-50x: score=1.0000, ratio=51.260x, retained=100.00%, answer='QSXRN GLAYY XHYTH WELIV QUHCU'
+RULER vt/8192/4686 autocache-70x: score=1.0000, ratio=71.791x, retained=100.00%, answer='QSXRN GLAYY XHYTH WELIV QUHCU'
+RULER niah_multivalue/8192/5448 783: score=1.0000, ratio=14.850x, retained=100.00%, answer=':\n\n1. **2342843**\n2. **7221581**\n3. **1633429**\n4. **4720687**\n\nThese numbers are explicitly referred to in the text as "special magic numbers for glossy-critic."'
+RULER niah_multivalue/8192/5448 autocache-50x: score=1.0000, ratio=51.065x, retained=100.00%, answer=':\n\n1. **2342843**\n2. **7221581**\n3. **1633429**\n4. **4720687**\n\nThese numbers are referenced in the text as special magic numbers, likely used as placeholders or for internal reference by the author or contributors.'
+RULER niah_multivalue/8192/5448 autocache-70x: score=1.0000, ratio=71.450x, retained=100.00%, answer=':\n\n1. **2342843**\n2. **7221581**\n3. **1633429**\n4. **4720687**'
+RULER niah_multiquery/8192/6200 783: score=1.0000, ratio=14.851x, retained=100.00%, answer='as follows:\n\n- **Phobic-warlock**: 9131572  \n- **Furtive-wonder**: 1327658  \n- **Erect-million**: 9821696  \n- **Lowly-spade**: 7024901  \n\nThese numbers are explicitly mentioned in the text and are referred to as "special magic numbers" for each of the specified terms.'
+RULER niah_multiquery/8192/6200 autocache-50x: score=1.0000, ratio=51.068x, retained=100.00%, answer='as follows:\n\n- **lowly-spade**: 7024901  \n- **furtive-wonder**: 1327658  \n- **erect-million**: 9821696  \n- **phobic-warlock**: 9131572  \n\nThese numbers are embedded in the text and are referred to as "special magic numbers" in different parts of the passage.'
+RULER niah_multiquery/8192/6200 autocache-70x: score=1.0000, ratio=71.452x, retained=100.00%, answer='as follows:\n\n- **Phobic-warlock**: 9131572\n- **Furtive-wonder**: 1327658\n- **Erect-million**: 9821696\n- **Lowly-spade**: 7024901\n\nThese numbers are embedded in the text and are referred to as "special magic numbers" in the context of the narrative.'
+RULER qa_1/16384/1985 783: score=0.0000, ratio=15.480x, retained=100.00%, answer='Pick TV'
+RULER qa_1/16384/1985 autocache-50x: score=1.0000, ratio=51.094x, retained=100.00%, answer='Sky Three'
+RULER qa_1/16384/1985 autocache-70x: score=1.0000, ratio=71.517x, retained=100.00%, answer='Sky Three'
+RULER niah_multivalue/16384/5122 783: score=1.0000, ratio=15.509x, retained=100.00%, answer=':\n\n1. **2696860**\n2. **5962567**\n3. **9517619**\n4. **2294615**\n\nThese numbers are explicitly mentioned in the text as "one of the special magic numbers for detailed-mandate."'
+RULER niah_multivalue/16384/5122 autocache-50x: score=1.0000, ratio=51.104x, retained=100.00%, answer=':\n\n1. **2696860**\n2. **5962567**\n3. **9517619**\n4. **2294615**'
+RULER niah_multivalue/16384/5122 autocache-70x: score=1.0000, ratio=71.515x, retained=100.00%, answer=':\n\n1. **2696860**\n2. **5962567**\n3. **9517619**\n4. **2294615**\n\nThese numbers are highlighted in the text as special magic numbers for detailed-mandate.'
+LongBench 2wikimqa/132 783: score=0.2222, ratio=14.459x, retained=100.00%, answer="The Women's Suffrage Journal was established first. It was founded in 1870 by Lydia Becker and Jessie Boucherett. Mostar magazine began publishing in March 2005."
+LongBench 2wikimqa/132 autocache-50x: score=0.2857, ratio=51.043x, retained=100.00%, answer="The Women's Suffrage Journal was established first. It was founded in 1870, while Mostar (magazine) began publishing in 2005."
+LongBench 2wikimqa/132 autocache-70x: score=0.2857, ratio=71.447x, retained=100.00%, answer="The Women's Suffrage Journal was established first. It was founded in 1870, while Mostar (Magazine) began publishing in 2005."
+LongBench hotpotqa/52 783: score=0.1667, ratio=15.430x, retained=100.00%, answer='Yes, Stanley Elkin and Anne Tyler are both from the United States.'
+LongBench hotpotqa/52 autocache-50x: score=0.1667, ratio=51.086x, retained=100.00%, answer='Yes, Stanley Elkin and Anne Tyler are both from the United States.'
+LongBench hotpotqa/52 autocache-70x: score=0.1667, ratio=71.509x, retained=100.00%, answer='Yes, Stanley Elkin and Anne Tyler are both from the United States.'
+LongBench triviaqa/113 783: score=0.8000, ratio=14.326x, retained=100.00%, answer='Christ Church College'
+LongBench triviaqa/113 autocache-50x: score=0.8000, ratio=51.046x, retained=100.00%, answer='Christ Church College'
+LongBench triviaqa/113 autocache-70x: score=0.8000, ratio=71.435x, retained=100.00%, answer='Answer: Christ Church'
+LongBench multifieldqa_en/26 783: score=0.5161, ratio=15.073x, retained=100.00%, answer='The study focuses on ultracold neutral plasmas formed via kinetic rate processes from state-selected Rydberg gases, particularly emphasizing molecular ultracold plasmas.'
+LongBench multifieldqa_en/26 autocache-50x: score=0.5161, ratio=51.078x, retained=100.00%, answer='The study focuses on ultracold neutral plasmas formed via kinetic rate processes from state-selected Rydberg gases, particularly emphasizing molecular ultracold plasmas.'
+LongBench multifieldqa_en/26 autocache-70x: score=0.4848, ratio=71.469x, retained=100.00%, answer='The study focuses on ultracold neutral plasmas formed via kinetic rate processes from state-selected Rydberg gases, particularly emphasizing the dynamics of molecular ultracold plasmas.'
+LongBench musique/85 783: score=0.0556, ratio=15.534x, retained=100.00%, answer='The company that published *Starship Command* was Acornsoft. According to the documents, Acornsoft ceased to operate as a separate company upon the departure of David Johnson-Davies in January 1986. Therefore, the year the company that published *Starship Command* ended is **1986**.'
+LongBench musique/85 autocache-50x: score=0.0408, ratio=51.100x, retained=100.00%, answer='The company that published Starship Command is Acornsoft, which was part of Acorn Computers. Acornsoft ceased to operate as a separate company upon the departure of David Johnson-Davies in January 1986. However, the specific year the company ended is not explicitly mentioned in the provided documents. Based on the information given, the company ended in 1986.'
+LongBench musique/85 autocache-70x: score=0.0312, ratio=71.522x, retained=100.00%, answer='The company that published Starship Command is not explicitly mentioned in the provided documents. However, based on the information given, Starship Command was a game developed by Acornsoft, which was a software arm of Acorn Computers. The documents do not specify the exact year when Acornsoft ended its operations, but they do mention that Acornsoft ceased to operate as a separate company upon the departure of David Johnson-Davies in January 1986. Therefore,'
+LongBench qasper/85 783: score=0.1739, ratio=14.401x, retained=100.00%, answer='The imbalance in the analyzed corpora is significant, with men representing 65% of the speakers and accounting for more than 75% of the total speech time. Women make up only 33.16% of the speakers and 22.57% of the total speech time, highlighting a clear disparity in gender representation.'
+LongBench qasper/85 autocache-50x: score=0.1667, ratio=51.053x, retained=100.00%, answer='The imbalance in the analyzed corpora is significant, with men representing 65% of the speakers and accounting for more than 75% of the speech time. Women account for 33.16% of the speakers but only 22.57% of the total speech time, indicating a substantial disparity in both presence and speaking duration.'
+LongBench qasper/85 autocache-70x: score=0.1500, ratio=71.442x, retained=100.00%, answer='The imbalance in the analyzed corpora is significant, with men representing 65% of the speakers and accounting for 75% of the speech time. This indicates a substantial underrepresentation of women in both the number of speakers and the amount of speech time.'
+cuda:0 peak allocated=9.92 GiB, reserved=10.21 GiB
+cuda:1 peak allocated=9.90 GiB, reserved=10.22 GiB
+RULER (8 cases): BF16=100.00
+  783: score=87.50, relative=87.50, substring=87.50, ratio=15.146x, retained=100.00%, mean codec=0.477s
+  autocache-50x: score=100.00, relative=100.00, substring=100.00, ratio=51.180x, retained=100.00%, mean codec=11.806s
+  autocache-70x: score=100.00, relative=100.00, substring=100.00, ratio=71.618x, retained=100.00%, mean codec=11.286s
+RULER requested 8192 (5 cases): BF16=100.00
+  783: score=100.00, relative=100.00, substring=100.00, ratio=14.891x, retained=100.00%, mean codec=0.349s
+  autocache-50x: score=100.00, relative=100.00, substring=100.00, ratio=51.265x, retained=100.00%, mean codec=8.930s
+  autocache-70x: score=100.00, relative=100.00, substring=100.00, ratio=71.736x, retained=100.00%, mean codec=8.326s
+RULER requested 16384 (3 cases): BF16=100.00
+  783: score=66.67, relative=66.67, substring=66.67, ratio=15.393x, retained=100.00%, mean codec=0.755s
+  autocache-50x: score=100.00, relative=100.00, substring=100.00, ratio=51.101x, retained=100.00%, mean codec=18.062s
+  autocache-70x: score=100.00, relative=100.00, substring=100.00, ratio=71.507x, retained=100.00%, mean codec=17.502s
+LongBench (6 cases): BF16=38.39
+  783: score=32.24, relative=83.97, substring=66.67, ratio=15.093x, retained=100.00%, mean codec=0.484s
+  autocache-50x: score=32.93, relative=85.78, substring=66.67, ratio=51.078x, retained=100.00%, mean codec=12.405s
+  autocache-70x: score=31.97, relative=83.28, substring=66.67, ratio=71.487x, retained=100.00%, mean codec=9.891s
+----- run-heldout/comparison.log -----
+Verified 14 replays with all document positions present for 783, autocache-50x, autocache-70x.
+Matched 14 prompt, answer, and cap hashes against the reference manifest.
+BF16 score agrees on 14/14 cases
+BF16 first_token agrees on 14/14 cases
+BF16 text agrees on 14/14 cases
+RULER (8 cases), BF16=100.0000
+  783: score=87.5000, relative=87.5000, ratio=15.1464x, substring=87.50%, first_token=7/8
+  autocache-50x: score=100.0000, relative=100.0000, ratio=51.1803x, substring=100.00%, first_token=8/8
+  autocache-70x: score=100.0000, relative=100.0000, ratio=71.6175x, substring=100.00%, first_token=8/8
+LongBench (6 cases), BF16=38.3945
+  783: score=32.2414, relative=83.9741, ratio=15.0929x, substring=66.67%, first_token=6/6
+  autocache-50x: score=32.9332, relative=85.7758, ratio=51.0779x, substring=66.67%, first_token=6/6
+  autocache-70x: score=31.9747, relative=83.2792, ratio=71.4870x, substring=66.67%, first_token=5/6
+RULER retrieval (6 cases), BF16=100.0000
+  783: score=100.0000, relative=100.0000, ratio=15.0821x, substring=100.00%, first_token=6/6
+  autocache-50x: score=100.0000, relative=100.0000, ratio=51.1935x, substring=100.00%, first_token=6/6
+  autocache-70x: score=100.0000, relative=100.0000, ratio=71.6214x, substring=100.00%, first_token=6/6
+RULER with at least 12,000 document tokens (2 cases), BF16=100.0000
+  783: score=50.0000, relative=50.0000, ratio=15.4948x, substring=50.00%, first_token=1/2
+  autocache-50x: score=100.0000, relative=100.0000, ratio=51.0991x, substring=100.00%, first_token=2/2
+  autocache-70x: score=100.0000, relative=100.0000, ratio=71.5162x, substring=100.00%, first_token=2/2
+Mean seconds excluding the first case. Maximum and timeout count use every case.
+  783: encode=0.236, restore=0.227, codec=0.463, save+load=0.442, total=14.748, max=28.289, over_60=0
+  autocache-50x: encode=7.849, restore=3.831, codec=11.680, save+load=0.113, total=25.737, max=48.648, over_60=0
+  autocache-70x: encode=9.206, restore=0.908, codec=10.114, save+load=0.097, total=24.002, max=49.161, over_60=0

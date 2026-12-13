@@ -1,0 +1,56 @@
+--- full-summary.log ---
+Verified 32 replays with all document positions present for 783, full-length-dckv-70x, predictive-head.
+Matched 32 prompt, answer, and cap hashes against the reference manifest.
+BF16 score agrees on 32/32 cases
+BF16 first_token agrees on 32/32 cases
+BF16 text agrees on 32/32 cases
+RULER (26 cases), BF16=87.3077
+  783: score=86.9231, relative=99.5595, ratio=15.2372x, substring=88.46%, first_token=26/26
+  full-length-dckv-70x: score=76.5385, relative=87.6652, ratio=73.5193x, substring=84.62%, first_token=25/26
+  predictive-head: score=67.1154, relative=76.8722, ratio=73.2460x, substring=73.08%, first_token=24/26
+LongBench (6 cases), BF16=32.3787
+  783: score=30.8991, relative=95.4304, ratio=14.9950x, substring=66.67%, first_token=6/6
+  full-length-dckv-70x: score=12.2004, relative=37.6804, ratio=65.1134x, substring=16.67%, first_token=5/6
+  predictive-head: score=17.4868, relative=54.0071, ratio=64.6663x, substring=16.67%, first_token=6/6
+RULER retrieval (16 cases), BF16=100.0000
+  783: score=100.0000, relative=100.0000, ratio=15.2573x, substring=100.00%, first_token=16/16
+  full-length-dckv-70x: score=87.5000, relative=87.5000, ratio=70.2608x, substring=93.75%, first_token=16/16
+  predictive-head: score=67.1875, relative=67.1875, ratio=70.0504x, substring=75.00%, first_token=15/16
+RULER with at least 12,000 document tokens (10 cases), BF16=90.0000
+  783: score=90.0000, relative=100.0000, ratio=15.4674x, substring=90.00%, first_token=10/10
+  full-length-dckv-70x: score=85.0000, relative=94.4444, ratio=70.9171x, substring=90.00%, first_token=9/10
+  predictive-head: score=77.5000, relative=86.1111, ratio=70.8122x, substring=90.00%, first_token=8/10
+Mean seconds excluding the first case. Maximum and timeout count use every case.
+  783: encode=0.154, restore=0.128, codec=0.282, save+load=0.402, total=14.952, max=30.421, over_60=0
+  full-length-dckv-70x: encode=4.826, restore=0.696, codec=5.522, save+load=0.147, total=20.724, max=39.061, over_60=0
+  predictive-head: encode=4.941, restore=0.684, codec=5.625, save+load=0.135, total=21.312, max=41.682, over_60=0
+783 pooled ratio=15.1985x, range=[13.8253x, 15.5370x]
+  RULER vs 783=100.0000, score Δ=+0.0000 points, win/tie/loss=0/26/0
+  LongBench vs 783=100.0000, score Δ=+0.0000 points, win/tie/loss=0/6/0
+full-length-dckv-70x pooled ratio=72.0511x, range=[60.2486x, 96.2447x]
+  RULER vs 783=88.0531, score Δ=-10.3846 points, win/tie/loss=1/20/5
+    niah_multikey_1/8192/2803 Δ=-1.00
+    vt/8192/4850 Δ=-0.80
+    niah_multiquery/8192/6158 Δ=-0.50
+    niah_multiquery/16384/6154 Δ=-0.50
+  LongBench vs 783=39.4847, score Δ=-18.6987 points, win/tie/loss=0/0/6
+    triviaqa/27 Δ=-0.57
+predictive-head pooled ratio=71.7436x, range=[59.5737x, 96.8441x]
+  RULER vs 783=77.2124, score Δ=-19.8077 points, win/tie/loss=1/19/6
+    niah_multikey_1/8192/2803 Δ=-1.00
+    niah_single_2/8192/3306 Δ=-1.00
+    niah_multivalue/8192/5113 Δ=-1.00
+    niah_multiquery/8192/6158 Δ=-1.00
+    niah_multivalue/16384/5164 Δ=-0.50
+    niah_multiquery/16384/6154 Δ=-0.75
+  LongBench vs 783=56.5932, score Δ=-13.4123 points, win/tie/loss=0/1/5
+--- evaluated-files.sha256 ---
+06d33535382ea82ecca7e77e88383e8c85e53bcf1e5f1cba9e56b724b5d27ce2  submissions/full-length-dckv-70x/compress.py
+a28de6def84030d98ec7a5c5b105ba83adddd213e6f13b9fa9bf1d01398127e9  .cache/full-length-dckv-70x/predictive-head/compress.py
+20d65ee5b60430ef8e46b1d56fdc3215b5b17821f6c1dcc17beec3522e51addb  .cache/ruler-xkv/783/compress.py
+401f83366c7a37465dc9232b0551ac28cfb9fd382dc5da82320962e97128dcae  .cache/ruler-xkv/783/assets.pt
+--- fingerprints.log ---
+submissions/full-length-dckv-70x/compress.py: OK
+.cache/full-length-dckv-70x/predictive-head/compress.py: OK
+.cache/ruler-xkv/783/compress.py: OK
+.cache/ruler-xkv/783/assets.pt: OK

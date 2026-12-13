@@ -1,0 +1,105 @@
+----- rans.log -----
+1 symbols estimated 519, rANS 519, DEFLATE 9, 0.787s encode 0.136s decode
+1 symbols estimated 518, rANS 518, DEFLATE 9, 0.007s encode 0.008s decode
+511 symbols estimated 1004, rANS 1003, DEFLATE 522, 0.012s encode 0.012s decode
+511 symbols estimated 587, rANS 587, DEFLATE 152, 0.007s encode 0.008s decode
+513 symbols estimated 1521, rANS 1520, DEFLATE 524, 0.012s encode 0.012s decode
+513 symbols estimated 1111, rANS 1110, DEFLATE 160, 0.007s encode 0.008s decode
+65537 symbols estimated 70559, rANS 70496, DEFLATE 65563, 0.020s encode 0.017s decode
+65537 symbols estimated 13667, rANS 13606, DEFLATE 16564, 0.013s encode 0.012s decode
+8000000 symbols estimated 8097827, rANS 8089958, DEFLATE 8002441, 0.678s encode 0.392s decode
+8000000 symbols estimated 1164763, rANS 1156911, DEFLATE 2011624, 0.429s encode 0.266s decode
+----- rans-chunks.log -----
+512 2107622 0.632 0.297
+1024 2064752 0.762 0.268
+2048 2043369 0.582 0.365
+4096 2032901 0.809 0.395
+----- entropy-probe.log -----
+0-rate50.pt: 15522054 to 13423098 coefficient bytes, 13.52% smaller, 3.544s rANS encode, 2.025s rANS decode
+0-rate70.pt: 10614785 to 9418309 coefficient bytes, 11.27% smaller, 4.032s rANS encode, 1.935s rANS decode
+8-rate50.pt: 10216685 to 8876211 coefficient bytes, 13.12% smaller, 2.267s rANS encode, 1.320s rANS decode
+8-rate70.pt: 6918163 to 6179878 coefficient bytes, 10.67% smaller, 2.512s rANS encode, 1.401s rANS decode
+----- ans-codec-unit.log -----
+test_prediction_inverts_int8_wrap_and_segment_boundaries (checks.AutoCacheTests.test_prediction_inverts_int8_wrap_and_segment_boundaries) ... ok
+test_serialized_cache_restores_norms_rope_and_all_original_positions (checks.AutoCacheTests.test_serialized_cache_restores_norms_rope_and_all_original_positions) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.255s
+
+OK
+----- pilot-ans.log -----
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:05<00:21,  5.44s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:11<00:17,  5.74s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:17<00:11,  5.84s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:21<00:05,  5.36s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:23<00:00,  4.06s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:23<00:00,  4.74s/it]
+Loaded torch.float16 model in 26.24s
+Decoder layers by device: {'cuda:0': 18, 'cuda:1': 18}
+Model parameter devices: ['cuda:0', 'cuda:1'], attention: benchmark_grouped_sdpa
+longbench.zip: sha256=cb45b11a4133c6bc1d6a44b0f8e701335ff1e543195db1103472e575857f7f64 https://huggingface.co/datasets/zai-org/LongBench/resolve/main/data.zip
+RULER niah_multikey_2/8192/958 (9299+40 tokens): ans50=51.116x, ans70=71.473x, BF16=1.0000, prefill=9.213s
+RULER niah_multiquery/8192/6377 (7508+75 tokens): ans50=51.065x, ans70=71.450x, BF16=1.0000, prefill=6.566s
+RULER vt/8192/4502 (7880+67 tokens): ans50=51.280x, ans70=71.540x, BF16=1.0000, prefill=6.880s
+RULER cwe/8192/3671 (10981+43 tokens): ans50=51.096x, ans70=71.470x, BF16=1.0000, prefill=10.690s
+RULER qa_1/8192/1838 (6092+58 tokens): ans50=51.065x, ans70=71.442x, BF16=1.0000, prefill=5.053s
+LongBench 2wikimqa/116 (5039+31 tokens): ans50=51.060x, ans70=71.408x, BF16=0.1176, prefill=4.004s
+LongBench hotpotqa/66 (13625+42 tokens): ans50=51.098x, ans70=71.491x, BF16=0.4000, prefill=14.411s
+LongBench triviaqa/0 (5509+172 tokens): ans50=51.061x, ans70=71.416x, BF16=1.0000, prefill=4.398s
+LongBench qasper/34 (4612+27 tokens): ans50=51.035x, ans70=71.382x, BF16=0.0000, prefill=3.643s
+cuda:0 peak allocated=9.59 GiB, reserved=9.73 GiB
+cuda:1 peak allocated=9.59 GiB, reserved=9.81 GiB
+RULER niah_multikey_2/8192/958 ans50: score=1.0000, ratio=51.116x, retained=100.00%, answer='**5023680**.'
+RULER niah_multikey_2/8192/958 ans70: score=1.0000, ratio=71.473x, retained=100.00%, answer='**5023680**.'
+RULER niah_multiquery/8192/6377 ans50: score=1.0000, ratio=51.065x, retained=100.00%, answer='as follows:\n\n- **languid-galley**: 8000050  \n- **sedate-netsuke**: 7452434  \n- **deserted-propaganda**: 5839738  \n- **dark-toilet**: 4157922  \n\nThese numbers are explicitly labeled in the text and are referred to as "special magic numbers" for each of the respective terms.'
+RULER niah_multiquery/8192/6377 ans70: score=1.0000, ratio=71.450x, retained=100.00%, answer='as follows:\n\n1. **languid-galley**: **8000050**\n2. **sedate-netsuke**: **7452434**\n3. **deserted-propaganda**: **5839738**\n4. **dark-toilet**: **4157922**\n\nThese numbers are explicitly mentioned in the text and are associated with the respective terms.'
+RULER vt/8192/4502 ans50: score=1.0000, ratio=51.280x, retained=100.00%, answer='BHQOI ZNLPC SWQTS FLFIL KCLRJ'
+RULER vt/8192/4502 ans70: score=1.0000, ratio=71.540x, retained=100.00%, answer='BHQOI ZNLPC SWQTS FLFIL KCLRJ'
+RULER cwe/8192/3671 ans50: score=0.9000, ratio=51.096x, retained=100.00%, answer='1. clogs  \n2. acupuncture  \n3. unit  \n4. tabletop  \n5. advantage  \n6. gender  \n7. particle  \n8. catalogue  \n9. miscellaneous  \n10. pyridine'
+RULER cwe/8192/3671 ans70: score=1.0000, ratio=71.470x, retained=100.00%, answer='1. **acupuncture**  \n2. **clogs**  \n3. **unit**  \n4. **tabletop**  \n5. **advantage**  \n6. **pyridine**  \n7. **miscarriage**  \n8. **gender**  \n9. **particle**  \n10. **catalogue**'
+RULER qa_1/8192/1838 ans50: score=1.0000, ratio=51.065x, retained=100.00%, answer='ten'
+RULER qa_1/8192/1838 ans70: score=1.0000, ratio=71.442x, retained=100.00%, answer='ten'
+LongBench 2wikimqa/116 ans50: score=0.0526, ratio=51.060x, retained=100.00%, answer='The director of the film *Ninamaninja Kalpadukal* is N. N. Pisharody. According to Passage 3, he was born into a family known as "Kallil" in Methala, near Perumbavoor in Kerala. Therefore, his place of birth is Methala, near Perumbavoor, Kerala.'
+LongBench 2wikimqa/116 ans70: score=0.0556, ratio=71.408x, retained=100.00%, answer='The director of the film *Ninamaninja Kalpadukal* is N. N. Pisharody. According to Passage 3, he was born into a family known as "Kallil" in Methala, near Perumbavoor in Kerala. Therefore, his place of birth is Methala, Kerala.'
+LongBench hotpotqa/66 ans50: score=0.4000, ratio=51.098x, retained=100.00%, answer='The California band is Deftones.'
+LongBench hotpotqa/66 ans70: score=0.0488, ratio=71.491x, retained=100.00%, answer='The California band is Deftones. They were referred to as "the Radiohead of metal" due to their experimental and innovative approach to alternative metal. Their debut album, Adrenaline, was released in 1995 and marked the beginning of their influential career in the music scene.'
+LongBench triviaqa/0 ans50: score=1.0000, ratio=51.061x, retained=100.00%, answer='United States of America'
+LongBench triviaqa/0 ans70: score=1.0000, ratio=71.416x, retained=100.00%, answer='United States of America'
+LongBench qasper/34 ans50: score=0.0435, ratio=51.035x, retained=100.00%, answer='The improvement in performance for Estonian in the NER task is not explicitly stated in the provided text. However, it is mentioned that ELMo embeddings improve results for most languages, including Estonian, compared to fastText embeddings. The exact improvement metric (e.g., percentage or F1 score) is not provided.'
+LongBench qasper/34 ans70: score=0.0488, ratio=71.382x, retained=100.00%, answer='The Estonian ELMo embeddings show significant improvement over the fastText baseline in the Named Entity Recognition (NER) task, as demonstrated by the results in the evaluation section. However, the exact improvement in performance metrics (such as F1 score) is not explicitly stated in the provided text.'
+cuda:0 peak allocated=9.59 GiB, reserved=9.73 GiB
+cuda:1 peak allocated=9.59 GiB, reserved=9.81 GiB
+RULER (5 cases): BF16=100.00
+  ans50: score=98.00, relative=98.00, substring=100.00, ratio=51.125x, retained=100.00%, mean codec=13.274s
+  ans70: score=100.00, relative=100.00, substring=100.00, ratio=71.476x, retained=100.00%, mean codec=12.900s
+RULER requested 8192 (5 cases): BF16=100.00
+  ans50: score=98.00, relative=98.00, substring=100.00, ratio=51.125x, retained=100.00%, mean codec=13.274s
+  ans70: score=100.00, relative=100.00, substring=100.00, ratio=71.476x, retained=100.00%, mean codec=12.900s
+LongBench (4 cases): BF16=37.94
+  ans50: score=37.40, relative=98.58, substring=75.00, ratio=51.074x, retained=100.00%, mean codec=12.023s
+  ans70: score=28.83, relative=75.98, substring=75.00, ratio=71.445x, retained=100.00%, mean codec=11.381s
+----- pilot-ans-summary.log -----
+Verified 9 replays with all document positions present for ans50, ans70.
+RULER (5 cases), BF16=100.0000
+  ans50: score=98.0000, relative=98.0000, ratio=51.1251x, substring=100.00%, first_token=5/5
+  ans70: score=100.0000, relative=100.0000, ratio=71.4763x, substring=100.00%, first_token=5/5
+LongBench (4 cases), BF16=37.9412
+  ans50: score=37.4027, relative=98.5809, ratio=51.0740x, substring=75.00%, first_token=4/4
+  ans70: score=28.8279, relative=75.9805, ratio=71.4447x, substring=75.00%, first_token=4/4
+RULER retrieval (2 cases), BF16=100.0000
+  ans50: score=100.0000, relative=100.0000, ratio=51.0936x, substring=100.00%, first_token=2/2
+  ans70: score=100.0000, relative=100.0000, ratio=71.4628x, substring=100.00%, first_token=2/2
+Mean seconds excluding the first case. Maximum and timeout count use every case.
+  ans50: encode=8.531, restore=3.554, codec=12.085, save+load=0.095, total=23.146, max=37.244, over_60=0
+  ans70: encode=8.288, restore=3.341, codec=11.629, save+load=0.084, total=23.548, max=42.008, over_60=0
+----- dev-comparison.log -----
+783: 14.890x, RULER 98.00 (100.00% of #783), LongBench F1 36.35 (100.00% of #783), max 16.635s
+rate50: 51.143x, RULER 100.00 (102.04% of #783), LongBench F1 29.09 (80.02% of #783), max 44.352s
+rate70: 71.514x, RULER 100.00 (102.04% of #783), LongBench F1 27.35 (75.24% of #783), max 37.808s
+mix70: 71.513x, RULER 98.00 (100.00% of #783), LongBench F1 36.39 (100.10% of #783), max 45.564s
+ans50: 51.104x, RULER 98.00 (100.00% of #783), LongBench F1 37.40 (102.89% of #783), max 37.185s
+ans70: 71.463x, RULER 100.00 (102.04% of #783), LongBench F1 28.83 (79.30% of #783), max 41.950s
+Budget 50: ranking by lower score relative to #783: ans50, rate50
+Budget 70: ranking by lower score relative to #783: mix70, ans70, rate70

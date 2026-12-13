@@ -1,0 +1,157 @@
+----- run-main/benchmark.log -----
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:05<00:20,  5.11s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:10<00:15,  5.12s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:15<00:10,  5.14s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:19<00:04,  4.77s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:21<00:00,  3.59s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:21<00:00,  4.22s/it]
+Loaded torch.float16 model in 23.51s
+Decoder layers by device: {'cuda:0': 18, 'cuda:1': 18}
+Model parameter devices: ['cuda:0', 'cuda:1'], attention: benchmark_grouped_sdpa
+longbench.zip: sha256=cb45b11a4133c6bc1d6a44b0f8e701335ff1e543195db1103472e575857f7f64 https://huggingface.co/datasets/zai-org/LongBench/resolve/main/data.zip
+RULER niah_single_1/8192/157 (7851+40 tokens): 783=14.945x, dckv-autocache-100x=120.194x, BF16=1.0000, prefill=7.530s
+RULER niah_multikey_2/8192/757 (9325+42 tokens): 783=15.059x, dckv-autocache-100x=102.485x, BF16=1.0000, prefill=8.685s
+RULER fwe/8192/1052 (8031+56 tokens): 783=14.984x, dckv-autocache-100x=102.905x, BF16=1.0000, prefill=7.148s
+RULER qa_1/8192/1657 (6037+53 tokens): 783=14.658x, dckv-autocache-100x=102.214x, BF16=0.0000, prefill=5.122s
+RULER niah_single_3/8192/2060 (8055+40 tokens): 783=14.991x, dckv-autocache-100x=100.962x, BF16=1.0000, prefill=7.204s
+RULER niah_multikey_1/8192/2803 (7510+42 tokens): 783=14.851x, dckv-autocache-100x=101.264x, BF16=1.0000, prefill=6.677s
+RULER niah_single_2/8192/3306 (8033+44 tokens): 783=14.985x, dckv-autocache-100x=101.550x, BF16=1.0000, prefill=7.193s
+RULER cwe/8192/3840 (11075+43 tokens): 783=15.190x, dckv-autocache-100x=102.720x, BF16=0.9000, prefill=10.979s
+RULER qa_2/8192/4007 (6601+55 tokens): 783=14.585x, dckv-autocache-100x=102.081x, BF16=0.0000, prefill=5.638s
+RULER vt/8192/4850 (7884+67 tokens): 783=14.955x, dckv-autocache-100x=112.268x, BF16=1.0000, prefill=6.997s
+RULER niah_multivalue/8192/5113 (7516+47 tokens): 783=14.851x, dckv-autocache-100x=100.656x, BF16=1.0000, prefill=6.659s
+RULER niah_multikey_3/8192/5931 (9618+98 tokens): 783=15.117x, dckv-autocache-100x=102.608x, BF16=1.0000, prefill=9.049s
+RULER niah_multiquery/8192/6158 (7510+79 tokens): 783=14.849x, dckv-autocache-100x=101.312x, BF16=1.0000, prefill=6.661s
+RULER niah_single_1/16384/470 (15651+40 tokens): 783=15.482x, dckv-autocache-100x=128.266x, BF16=1.0000, prefill=17.709s
+RULER niah_multikey_2/8192/655 (9327+42 tokens): 783=15.058x, dckv-autocache-100x=102.197x, BF16=1.0000, prefill=8.719s
+RULER fwe/16384/1434 (13920+56 tokens): 783=15.422x, dckv-autocache-100x=103.196x, BF16=1.0000, prefill=14.804s
+RULER qa_1/16384/1968 (12548+47 tokens): 783=15.256x, dckv-autocache-100x=101.605x, BF16=1.0000, prefill=12.960s
+RULER niah_single_3/16384/2301 (15940+42 tokens): 783=15.503x, dckv-autocache-100x=101.011x, BF16=1.0000, prefill=18.025s
+RULER niah_multikey_1/16384/2959 (15979+44 tokens): 783=15.508x, dckv-autocache-100x=101.163x, BF16=1.0000, prefill=18.198s
+RULER niah_single_2/16384/3093 (15914+44 tokens): 783=15.500x, dckv-autocache-100x=101.273x, BF16=1.0000, prefill=18.176s
+RULER cwe/8192/3862 (11023+43 tokens): 783=15.188x, dckv-autocache-100x=102.806x, BF16=0.8000, prefill=10.956s
+RULER qa_2/16384/4459 (14910+70 tokens): 783=15.398x, dckv-autocache-100x=101.615x, BF16=0.0000, prefill=16.602s
+RULER vt/16384/4826 (16278+67 tokens): 783=15.537x, dckv-autocache-100x=120.855x, BF16=1.0000, prefill=18.640s
+RULER niah_multivalue/16384/5164 (15979+43 tokens): 783=15.508x, dckv-autocache-100x=101.150x, BF16=1.0000, prefill=18.212s
+RULER niah_multikey_3/8192/5843 (9565+94 tokens): 783=15.104x, dckv-autocache-100x=103.264x, BF16=1.0000, prefill=9.066s
+RULER niah_multiquery/16384/6154 (15979+75 tokens): 783=15.508x, dckv-autocache-100x=101.157x, BF16=1.0000, prefill=18.234s
+LongBench 2wikimqa/11 (5693+27 tokens): 783=14.520x, dckv-autocache-100x=101.897x, BF16=0.3750, prefill=4.720s
+LongBench hotpotqa/31 (15282+34 tokens): 783=15.441x, dckv-autocache-100x=101.803x, BF16=0.2105, prefill=17.255s
+LongBench triviaqa/27 (4376+1389 tokens): 783=13.890x, dckv-autocache-100x=100.531x, BF16=0.6667, prefill=3.511s
+LongBench multifieldqa_en/118 (8976+25 tokens): 783=14.993x, dckv-autocache-100x=101.197x, BF16=0.4000, prefill=8.318s
+LongBench musique/114 (15377+30 tokens): 783=15.454x, dckv-autocache-100x=101.463x, BF16=0.0800, prefill=17.379s
+LongBench qasper/144 (4285+20 tokens): 783=13.825x, dckv-autocache-100x=102.073x, BF16=0.2105, prefill=3.363s
+cuda:0 peak allocated=9.92 GiB, reserved=10.24 GiB
+cuda:1 peak allocated=9.91 GiB, reserved=10.17 GiB
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:05<00:21,  5.30s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:10<00:15,  5.25s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:15<00:10,  5.23s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:20<00:04,  4.91s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:21<00:00,  3.69s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:21<00:00,  4.33s/it]
+Loaded torch.float16 model in 24.01s
+Decoder layers by device: {'cuda:0': 18, 'cuda:1': 18}
+Model parameter devices: ['cuda:0', 'cuda:1'], attention: benchmark_grouped_sdpa
+RULER niah_single_1/8192/157 783: score=1.0000, ratio=14.945x, retained=100.00%, answer=':\n\n**5679639**'
+RULER niah_single_1/8192/157 dckv-autocache-100x: score=1.0000, ratio=120.194x, retained=100.00%, answer=':\n\n**5679639**'
+RULER niah_multikey_2/8192/757 783: score=1.0000, ratio=15.059x, retained=100.00%, answer='**2189767**.'
+RULER niah_multikey_2/8192/757 dckv-autocache-100x: score=1.0000, ratio=102.485x, retained=100.00%, answer='**2189767**.'
+RULER fwe/8192/1052 783: score=1.0000, ratio=14.984x, retained=100.00%, answer='pzmfrh, qciuhk, eiytae.'
+RULER fwe/8192/1052 dckv-autocache-100x: score=1.0000, ratio=102.905x, retained=100.00%, answer='pzmfrh, qciuhk, eiytae.'
+RULER qa_1/8192/1657 783: score=0.0000, ratio=14.658x, retained=100.00%, answer='Deterministic Turing machines, non-deterministic Turing machines'
+RULER qa_1/8192/1657 dckv-autocache-100x: score=0.0000, ratio=102.214x, retained=100.00%, answer='Deterministic Turing Machine, Non-Deterministic Turing Machine'
+RULER niah_single_3/8192/2060 783: score=1.0000, ratio=14.991x, retained=100.00%, answer=':\n\n**3f87e362-cf8d-446a-bc2c-bb0ddd334cc7**'
+RULER niah_single_3/8192/2060 dckv-autocache-100x: score=1.0000, ratio=100.962x, retained=100.00%, answer=":\n\n**3f87e362-cf8d-446a-bc2c-bb0ddd334cc7**\n\nThis UUID is explicitly stated in the text under the section discussing the App Store and the App Store's impact on programmers and startups."
+RULER niah_multikey_1/8192/2803 783: score=1.0000, ratio=14.851x, retained=100.00%, answer='**2944497**.'
+RULER niah_multikey_1/8192/2803 dckv-autocache-100x: score=1.0000, ratio=101.264x, retained=100.00%, answer='**2944497**.'
+RULER niah_single_2/8192/3306 783: score=1.0000, ratio=14.985x, retained=100.00%, answer='**8956894**.'
+RULER niah_single_2/8192/3306 dckv-autocache-100x: score=1.0000, ratio=101.550x, retained=100.00%, answer='**8956894**.'
+RULER cwe/8192/3840 783: score=0.8000, ratio=15.190x, retained=100.00%, answer='1. overjoyed  \n2. sideboard  \n3. armchair  \n4. hardcover  \n5. do  \n6. robin  \n7. colt  \n8. motivation  \n9. do  \n10. do'
+RULER cwe/8192/3840 dckv-autocache-100x: score=0.6000, ratio=102.720x, retained=100.00%, answer='1. overjoyed 2. do 3. sideboard 4. motivation 5. armchair 6. colt 7. do 8. sideboard 9. sideboard 10. sideboard'
+RULER qa_2/8192/4007 783: score=0.0000, ratio=14.585x, retained=100.00%, answer='4,000'
+RULER qa_2/8192/4007 dckv-autocache-100x: score=0.0000, ratio=102.081x, retained=100.00%, answer='4000'
+RULER vt/8192/4850 783: score=1.0000, ratio=14.955x, retained=100.00%, answer='KFCHW TZZOJ FXHUQ RRQQN NFKTH'
+RULER vt/8192/4850 dckv-autocache-100x: score=1.0000, ratio=112.268x, retained=100.00%, answer='KFCHW TZZOJ FXHUQ RRQQN NFKTH'
+RULER niah_multivalue/8192/5113 783: score=1.0000, ratio=14.851x, retained=100.00%, answer=':\n\n1. **5673599**\n2. **2927455**\n3. **4794319**\n4. **7166651**'
+RULER niah_multivalue/8192/5113 dckv-autocache-100x: score=1.0000, ratio=100.656x, retained=100.00%, answer=':\n\n1. **5673599**  \n2. **2927455**  \n3. **4794319**  \n4. **7166651**  \n\nThese numbers are explicitly referenced in the text as "special magic numbers for jumpy-shoe-horn."'
+RULER niah_multikey_3/8192/5931 783: score=1.0000, ratio=15.117x, retained=100.00%, answer=':\n\n**e97e87d1-dab9-4ef8-8e86-fc951d89bcdf**'
+RULER niah_multikey_3/8192/5931 dckv-autocache-100x: score=1.0000, ratio=102.608x, retained=100.00%, answer='**e97e87d1-dab9-4ef8-8e86-fc951d89bcdf**.'
+RULER niah_multiquery/8192/6158 783: score=1.0000, ratio=14.849x, retained=100.00%, answer='as follows:\n\n- **Obtainable-cabbage**: 9040224  \n- **Soft-revitalization**: 7724393  \n- **Wiry-charity**: 8098909  \n- **Lopsided-almond**: 2240929  \n\nThese numbers are explicitly mentioned in the text and are referred to as "special magic numbers."'
+RULER niah_multiquery/8192/6158 dckv-autocache-100x: score=0.7500, ratio=101.312x, retained=100.00%, answer='as follows:\n\n1. **Obtainable-cabbage**: 904024\n2. **Soft-revitalization**: 7724393\n3. **Wiry-charity**: 8098909\n4. **Lopsided-almond**: 2240929\n\nThese numbers are mentioned in the text as special magic numbers associated with the respective terms.'
+RULER niah_single_1/16384/470 783: score=1.0000, ratio=15.482x, retained=100.00%, answer=':\n\n**5437118**'
+RULER niah_single_1/16384/470 dckv-autocache-100x: score=1.0000, ratio=128.266x, retained=100.00%, answer=':\n\n**5437118**'
+RULER niah_multikey_2/8192/655 783: score=1.0000, ratio=15.058x, retained=100.00%, answer='**9911288**.'
+RULER niah_multikey_2/8192/655 dckv-autocache-100x: score=0.0000, ratio=102.197x, retained=100.00%, answer='**1594203**.'
+RULER fwe/16384/1434 783: score=1.0000, ratio=15.422x, retained=100.00%, answer='lsjjsg, mlqbzu, and knujiz.'
+RULER fwe/16384/1434 dckv-autocache-100x: score=1.0000, ratio=103.196x, retained=100.00%, answer='lsjjsg, knujiz, and mlqbzu.'
+RULER qa_1/16384/1968 783: score=1.0000, ratio=15.256x, retained=100.00%, answer='Pac-12 Conference'
+RULER qa_1/16384/1968 dckv-autocache-100x: score=0.0000, ratio=101.605x, retained=100.00%, answer='The teams in southern California play in the Pacific Coast Conference (PCC).'
+RULER niah_single_3/16384/2301 783: score=1.0000, ratio=15.503x, retained=100.00%, answer=':\n\n**cca1b45c-1fdd-480a-85f1-861954f90429**'
+RULER niah_single_3/16384/2301 dckv-autocache-100x: score=1.0000, ratio=101.011x, retained=100.00%, answer='**cca1b45c-1fdd-480a-85f1-861954f90429**.'
+RULER niah_multikey_1/16384/2959 783: score=1.0000, ratio=15.508x, retained=100.00%, answer='**7452434**.'
+RULER niah_multikey_1/16384/2959 dckv-autocache-100x: score=0.0000, ratio=101.163x, retained=100.00%, answer='**not explicitly stated** in the text. \n\nHowever, the text does mention several "special magic numbers" for different entities, such as:\n\n- **sedate-netsuke**: Not mentioned.\n- **languid-galley**: 8000050\n- **sedate-netsuke**: Not mentioned.\n- **sedate-netsuke**: Not mentioned.\n- **sedate-netsuke**: Not mentioned.\n- **sedate-netsuke**: Not mentioned.\n- **sedate-netsuke**: Not mentioned.\n- **sedate-netsuke**: Not mentioned.\n- **sedate-n'
+RULER niah_single_2/16384/3093 783: score=1.0000, ratio=15.500x, retained=100.00%, answer='**3846949**.'
+RULER niah_single_2/16384/3093 dckv-autocache-100x: score=1.0000, ratio=101.273x, retained=100.00%, answer='**3846949**.'
+RULER cwe/8192/3862 783: score=0.8000, ratio=15.188x, retained=100.00%, answer='1. mitten  \n2. refrigerator  \n3. dinosaur  \n4. possession  \n5. driveway  \n6. fringe  \n7. anybody  \n8. transaction  \n9. refrigerator  \n10. mitten'
+RULER cwe/8192/3862 dckv-autocache-100x: score=0.3000, ratio=102.806x, retained=100.00%, answer='1. **mitten**  \n2. **dinosaur**  \n3. **fridge**  \n4. **transaction**  \n5. **fridge**  \n6. **fridge**  \n7. **fridge**  \n8. **fridge**  \n9. **fridge**  \n10. **fridge**  \n\n(Note: The list contains repeated entries, and "fridge" appears multiple times, but the actual most common words are "mitten," "dinosaur," and "fridge" with "fridge" being the most frequent.)'
+RULER qa_2/16384/4459 783: score=0.0000, ratio=15.398x, retained=100.00%, answer='Captain of the Yeomen of the Guard'
+RULER qa_2/16384/4459 dckv-autocache-100x: score=0.0000, ratio=101.615x, retained=100.00%, answer='Lord Lieutenant of Ireland'
+RULER vt/16384/4826 783: score=1.0000, ratio=15.537x, retained=100.00%, answer='FGTMC WBUBM LMCPP HALXS LQPQT'
+RULER vt/16384/4826 dckv-autocache-100x: score=1.0000, ratio=120.855x, retained=100.00%, answer='FGTMC WBUBM LMCPP HALXS LQPQT'
+RULER niah_multivalue/16384/5164 783: score=1.0000, ratio=15.508x, retained=100.00%, answer=':\n\n1. **8229768**\n2. **2803501**\n3. **3247055**\n4. **1137194**\n\nThese numbers are explicitly mentioned in the text and are referred to as "special magic numbers for roomy-hound."'
+RULER niah_multivalue/16384/5164 dckv-autocache-100x: score=1.0000, ratio=101.150x, retained=100.00%, answer=':\n\n1. **8229768**  \n2. **2803501**  \n3. **3247055**  \n4. **1137194**  \n\nThese numbers are referenced in the text as "special magic numbers for roomy-hound," and they appear in different parts of the text.'
+RULER niah_multikey_3/8192/5843 783: score=1.0000, ratio=15.104x, retained=100.00%, answer=':\n\n**4916c9a3-898b-4ebc-aa00-baead647d1ee**'
+RULER niah_multikey_3/8192/5843 dckv-autocache-100x: score=0.0000, ratio=103.264x, retained=100.00%, answer='**7fda7949-4437-414b-80d2-6096afbbac6a**.'
+RULER niah_multiquery/16384/6154 783: score=1.0000, ratio=15.508x, retained=100.00%, answer='as follows:\n\n- **Breakable-conference**: 1517756  \n- **Whispering-stepdaughter**: 8446596  \n- **Poor-buffet**: 3806047  \n- **Faulty-omelet**: 5900455  \n\nThese numbers are explicitly mentioned in the text and are referred to as "special magic numbers" in different contexts.'
+RULER niah_multiquery/16384/6154 dckv-autocache-100x: score=1.0000, ratio=101.157x, retained=100.00%, answer=':\n\n1. **Breakable-Conference**: 1517756  \n2. **Whispering-Stepdaughter**: 8446596  \n3. **Poor-Buffet**: 3806047  \n4. **Faulty-Omelet**: 5900455  \n\nThese numbers are referenced in the text as "special magic numbers" associated with specific contexts or themes.'
+LongBench 2wikimqa/11 783: score=0.3750, ratio=14.520x, retained=100.00%, answer='The paternal grandmother of Marie of Brabant, Queen of France, was Marie of Hohenstaufen.'
+LongBench 2wikimqa/11 dckv-autocache-100x: score=0.0645, ratio=101.897x, retained=100.00%, answer='The paternal grandmother of Marie of Brabant, Queen of France, is **Margaret of Flanders**. \n\nMarie of Brabant was the daughter of **Louis of France** (the son of King Philip III of France) and **Margaret of Flanders**. Margaret of Flanders was the daughter of **Robert III, Duke of Burgundy**, and **Margaret of France** (the daughter of King Philip III of France). Thus, Margaret of Flanders'
+LongBench hotpotqa/31 783: score=0.2353, ratio=15.441x, retained=100.00%, answer='Spider9 was founded in 2011 by the head of the A123 Systems subsidiary of Wanxiang Group.'
+LongBench hotpotqa/31 dckv-autocache-100x: score=0.0000, ratio=101.803x, retained=100.00%, answer="Spider9 was founded in 2011 by the head of the **Wanxiang Group's subsidiary, Wanxiang Capital**."
+LongBench triviaqa/27 783: score=0.6667, ratio=13.890x, retained=100.00%, answer='River Trent'
+LongBench triviaqa/27 dckv-autocache-100x: score=0.0952, ratio=100.531x, retained=100.00%, answer='The advance south into England by Bonnie Prince Charlie in 1745 reached approximately as far as the Swarkestone Bridge on the **River Trent**.'
+LongBench multifieldqa_en/118 783: score=0.4000, ratio=14.993x, retained=100.00%, answer='The tail distributions of price returns follow power-law functions.'
+LongBench multifieldqa_en/118 dckv-autocache-100x: score=0.0606, ratio=101.197x, retained=100.00%, answer='The tail distributions of price returns for cryptocurrencies follow a power-law distribution. This is evidenced by the findings that the tail distributions of price returns for cryptocurrencies are well described by power-law functions, with the results indicating that the distributions of price returns for cryptocurrencies are asymmetric, with the positive tail being more likely to have smaller exponents, implying that large positive price variations are more likely than large negative ones.'
+LongBench musique/114 783: score=0.0500, ratio=15.454x, retained=100.00%, answer='The Mara Region is named after the Mara River, which flows through it. The Mara River is a tributary of the Talek River, which in turn flows into the Lake Victoria. Therefore, the country that has a body of water inspiring the name of the Mara Region is Tanzania.'
+LongBench musique/114 dckv-autocache-100x: score=0.0000, ratio=101.463x, retained=100.00%, answer='The Mara Region is named after the Mara River, which is a significant body of water in the region. The Mara River is located in Kenya, flowing through the Maasai Mara National Reserve and the Serengeti National Park. Therefore, the country that has a body of water inspiring the name of the Mara Region is **Kenya**.'
+LongBench qasper/144 783: score=0.1270, ratio=13.825x, retained=100.00%, answer='The dataset contains sentences collected from daily newspapers of the year 2015-2016. It has three major classes: Person (PER), Location (LOC), and Organization (ORG). The dataset is in standard CoNLL-2003 IO format. The dataset is divided into three parts with 64% for training, 16% for development, and 20% for testing. The exact number of sentences or words is not'
+LongBench qasper/144 dckv-autocache-100x: score=0.1176, ratio=102.073x, retained=100.00%, answer='The size of the dataset is not explicitly mentioned in the provided text. However, it is noted that the dataset used for training and evaluation is divided into three parts: training, development, and testing, with the training set being 64% of the total dataset, the development set being 16%, and the testing set being 20%. The exact number of samples or the total volume of the dataset is not specified.'
+cuda:0 peak allocated=9.59 GiB, reserved=9.98 GiB
+cuda:1 peak allocated=9.49 GiB, reserved=9.83 GiB
+RULER (26 cases): BF16=87.31
+  783: score=86.92, relative=99.56, substring=88.46, ratio=15.237x, retained=100.00%, mean codec=0.534s
+  dckv-autocache-100x: score=67.88, relative=77.75, substring=73.08, ratio=104.616x, retained=100.00%, mean codec=9.416s
+RULER requested 8192 (13 cases): BF16=83.85
+  783: score=83.08, relative=99.08, substring=84.62, ratio=14.946x, retained=100.00%, mean codec=0.380s
+  dckv-autocache-100x: score=79.62, relative=94.95, substring=84.62, ratio=103.831x, retained=100.00%, mean codec=7.419s
+RULER requested 16384 (13 cases): BF16=90.77
+  783: score=90.77, relative=100.00, substring=92.31, ratio=15.410x, retained=100.00%, mean codec=0.668s
+  dckv-autocache-100x: score=56.15, relative=61.86, substring=61.54, ratio=105.073x, retained=100.00%, mean codec=11.576s
+LongBench (6 cases): BF16=32.38
+  783: score=30.90, relative=95.43, substring=66.67, ratio=14.995x, retained=100.00%, mean codec=0.457s
+  dckv-autocache-100x: score=5.63, relative=17.40, substring=16.67, ratio=101.532x, retained=100.00%, mean codec=9.049s
+----- main-summary.log -----
+Verified 32 replays with all document positions present for 783, dckv-autocache-100x.
+Matched 32 prompt, answer, and cap hashes against the reference manifest.
+BF16 score agrees on 32/32 cases
+BF16 first_token agrees on 32/32 cases
+BF16 text agrees on 32/32 cases
+RULER (26 cases), BF16=87.3077
+  783: score=86.9231, relative=99.5595, ratio=15.2372x, substring=88.46%, first_token=26/26
+  dckv-autocache-100x: score=67.8846, relative=77.7533, ratio=104.6164x, substring=73.08%, first_token=19/26
+LongBench (6 cases), BF16=32.3787
+  783: score=30.8991, relative=95.4304, ratio=14.9950x, substring=66.67%, first_token=6/6
+  dckv-autocache-100x: score=5.6335, relative=17.3987, ratio=101.5322x, substring=16.67%, first_token=5/6
+RULER retrieval (16 cases), BF16=100.0000
+  783: score=100.0000, relative=100.0000, ratio=15.2573x, substring=100.00%, first_token=16/16
+  dckv-autocache-100x: score=79.6875, relative=79.6875, ratio=104.1054x, substring=81.25%, first_token=12/16
+RULER with at least 12,000 document tokens (10 cases), BF16=90.0000
+  783: score=90.0000, relative=100.0000, ratio=15.4674x, substring=90.00%, first_token=10/10
+  dckv-autocache-100x: score=70.0000, relative=77.7778, ratio=105.5368x, substring=70.00%, first_token=6/10
+Mean seconds excluding the first case. Maximum and timeout count use every case.
+  783: encode=0.261, restore=0.251, codec=0.513, save+load=0.391, total=15.231, max=30.825, over_60=0
+  dckv-autocache-100x: encode=8.605, restore=0.629, codec=9.234, save+load=0.071, total=25.112, max=47.563, over_60=0

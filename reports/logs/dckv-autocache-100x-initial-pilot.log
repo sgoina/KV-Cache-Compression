@@ -1,0 +1,99 @@
+----- pilot.log -----
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:04<00:19,  4.94s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:10<00:15,  5.17s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:15<00:10,  5.20s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:19<00:04,  4.82s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:21<00:00,  3.63s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:21<00:00,  4.25s/it]
+Loaded torch.float16 model in 23.64s
+Decoder layers by device: {'cuda:0': 18, 'cuda:1': 18}
+Model parameter devices: ['cuda:0', 'cuda:1'], attention: benchmark_grouped_sdpa
+longbench.zip: sha256=cb45b11a4133c6bc1d6a44b0f8e701335ff1e543195db1103472e575857f7f64 https://huggingface.co/datasets/zai-org/LongBench/resolve/main/data.zip
+RULER niah_single_1/8192/157 (7851+40 tokens): 783=14.945x, initial=104.979x, rank512=106.065x, BF16=1.0000, prefill=7.282s
+RULER niah_multikey_2/8192/757 (9325+42 tokens): 783=15.059x, initial=105.105x, rank512=105.789x, BF16=1.0000, prefill=8.485s
+RULER niah_single_3/8192/2060 (8055+40 tokens): 783=14.991x, initial=103.805x, rank512=104.049x, BF16=1.0000, prefill=7.038s
+RULER niah_multikey_1/8192/2803 (7510+42 tokens): 783=14.851x, initial=104.340x, rank512=103.541x, BF16=1.0000, prefill=6.548s
+RULER vt/8192/4850 (7884+67 tokens): 783=14.955x, initial=104.296x, rank512=104.910x, BF16=1.0000, prefill=6.902s
+RULER niah_multivalue/8192/5113 (7516+47 tokens): 783=14.854x, initial=103.818x, rank512=103.026x, BF16=1.0000, prefill=6.603s
+RULER niah_multiquery/8192/6158 (7510+79 tokens): 783=14.851x, initial=104.619x, rank512=103.602x, BF16=1.0000, prefill=6.660s
+RULER niah_multivalue/16384/5164 (15979+43 tokens): 783=15.509x, initial=103.926x, rank512=103.535x, BF16=1.0000, prefill=18.157s
+LongBench 2wikimqa/11 (5693+27 tokens): 783=14.522x, initial=104.837x, rank512=104.341x, BF16=0.3750, prefill=4.686s
+LongBench hotpotqa/31 (15282+34 tokens): 783=15.442x, initial=104.467x, rank512=105.007x, BF16=0.2105, prefill=17.218s
+LongBench triviaqa/27 (4376+1389 tokens): 783=13.890x, initial=104.084x, rank512=103.407x, BF16=0.6667, prefill=3.516s
+cuda:0 peak allocated=9.93 GiB, reserved=10.10 GiB
+cuda:1 peak allocated=9.92 GiB, reserved=10.21 GiB
+RULER niah_single_1/8192/157 783: score=1.0000, ratio=14.945x, retained=100.00%, answer=':\n\n**5679639**'
+RULER niah_single_1/8192/157 initial: score=1.0000, ratio=104.979x, retained=100.00%, answer=':\n\n**5679639**'
+RULER niah_single_1/8192/157 rank512: score=1.0000, ratio=106.065x, retained=100.00%, answer=':\n\n**5679639**'
+RULER niah_multikey_2/8192/757 783: score=1.0000, ratio=15.059x, retained=100.00%, answer='**2189767**.'
+RULER niah_multikey_2/8192/757 initial: score=1.0000, ratio=105.105x, retained=100.00%, answer='**2189767**.'
+RULER niah_multikey_2/8192/757 rank512: score=0.0000, ratio=105.789x, retained=100.00%, answer='**not explicitly listed**.\n\nHowever, if you\'re looking for a number that might be associated with the term "panoramic-sneaker" through some pattern or logic, we can analyze the data.\n\n### Step-by-Step Analysis:\n\n1. **Observation of the Data:**\n   - The text contains a list of 100+ "magic numbers" associated with various phrases (e.g., "One of the special magic numbers for cheerful-father is: 3723893").\n   - Each line has the format:  \n     `"One of the special magic numbers for [some phrase]'
+RULER niah_single_3/8192/2060 783: score=1.0000, ratio=14.991x, retained=100.00%, answer=':\n\n**3f87e362-cf8d-446a-bc2c-bb0ddd334cc7**'
+RULER niah_single_3/8192/2060 initial: score=1.0000, ratio=103.805x, retained=100.00%, answer=':\n\n**3f87e362-cf8d-446a-bc2c-bb0ddd334cc7**'
+RULER niah_single_3/8192/2060 rank512: score=1.0000, ratio=104.049x, retained=100.00%, answer=':\n\n**3f87e362-cf8d-446a-bc2c-bb0ddd334cc7**\n\nThis UUID is explicitly stated in the text as part of a note about the "special magic uuid for uncovered-bungalow."'
+RULER niah_multikey_1/8192/2803 783: score=1.0000, ratio=14.851x, retained=100.00%, answer='**2944497**.'
+RULER niah_multikey_1/8192/2803 initial: score=1.0000, ratio=104.340x, retained=100.00%, answer='**2944497**. \n\nThis number appears in the context of the text, and it is referenced in the section that is part of the text. However, the exact context of the "special magic number" is not directly stated in the text, but it is the number that appears in the line of text that is part of the text. \n\nIf you are referring to the number that is mentioned in the text as the "special magic number for nebulous-notice," then the answer is:\n\n**2944497**'
+RULER niah_multikey_1/8192/2803 rank512: score=1.0000, ratio=103.541x, retained=100.00%, answer="**2944497**. \n\nThis number is mentioned in the context of the text, and it's one of the numbers that you might want to look for in the text. It's part of the text, and it's one of the numbers that you might want to look for in the text."
+RULER vt/8192/4850 783: score=1.0000, ratio=14.955x, retained=100.00%, answer='KFCHW TZZOJ FXHUQ RRQQN NFKTH'
+RULER vt/8192/4850 initial: score=0.0000, ratio=104.296x, retained=100.00%, answer='Q\n\nOkay, and the text is.\n\n\n\nOkay, and the text is: \n\n\n\nOkay, and the\n\nOkay, and the'
+RULER vt/8192/4850 rank512: score=0.0000, ratio=104.910x, retained=100.00%, answer='QPE SEJ ZQO RVU FAI\n\n\n\nOkay, and the\n\nOkay, and the\n\n\n\nOkay, and the'
+RULER niah_multivalue/8192/5113 783: score=1.0000, ratio=14.854x, retained=100.00%, answer=':\n\n1. **5673599**\n2. **2927455**\n3. **4794319**\n4. **7166651**'
+RULER niah_multivalue/8192/5113 initial: score=0.7500, ratio=103.818x, retained=100.00%, answer='the numbers that appear in the context of the "special magic numbers for jumpy-shoe-horn" section. These numbers are likely to be the numbers that are mentioned in the text, but since the text is,,, and the numbers are not clearly defined, I will provide the numbers that are mentioned in the text.\n\nThe special magic numbers for jumpy-shoe-horn mentioned in the text are:\n\n1. 5673599\n2. 2927455\n3. 4743319\n4. 7166651\n\nThese'
+RULER niah_multivalue/8192/5113 rank512: score=0.7500, ratio=103.026x, retained=100.00%, answer=':\n\n1. **5673599** – Mentioned in the text as the first special magic number for j. This is the key number that is mentioned in the text,, and it is the first one that is mentioned in the text.\n\n2. **2927455** – This is the second special magic number for jumpy-shoe-h. It is mentioned in the text as the second number.\n\n3. **4794319** – This is the third special magic number for j. It is mentioned in the text as the third number.\n\n4. **71'
+RULER niah_multiquery/8192/6158 783: score=1.0000, ratio=14.851x, retained=100.00%, answer='as follows:\n\n- **Obtainable-cabbage**: 9040224  \n- **Soft-revitalization**: 7724393  \n- **Wiry-charity**: 8098909  \n- **Lopsided-almond**: 2240929  \n\nThese numbers are explicitly mentioned in the text and are referred to as "special magic numbers."'
+RULER niah_multiquery/8192/6158 initial: score=0.2500, ratio=104.619x, retained=100.00%, answer='as follows:\n\n### 1. **Obtainable-Cabbage (Magic Number for the text)**  \n- **Magic Number:** 9040224  \n  \n  This number is mentioned in the text as a reference, but it is not explicitly labeled as a "magic number" for obtainable-cabbage. However, based on the context and the structure of the text, this number is associated with obtainable-cabbage, which is a key point in the text.\n\n### **Note:**  \nThe term "magic number" is used in the text to, but it is not explicitly labeled. However, the number'
+RULER niah_multiquery/8192/6158 rank512: score=0.7500, ratio=103.602x, retained=100.00%, answer=':\n\n- **Obtainable-cabbage**: 9040224 (from the number is a magic number for obtainable-cabbage)\n- **Soft-revitalization**: 7724393 (from the text, this is the magic number for soft-revitalization)\n- **Wiry-charity**: 8098909 (from the magic number for wiry-charity)\n- **Lopsided-almond**: 224 (from the magic number for lopsided-al\n\nNote: The term "magic numbers" is not a term that is not'
+RULER niah_multivalue/16384/5164 783: score=1.0000, ratio=15.509x, retained=100.00%, answer=':\n\n1. **8229768**\n2. **2803501**\n3. **3247055**\n4. **1137194**\n\nThese numbers are explicitly mentioned in the text and are referred to as "special magic numbers for roomy-hound."'
+RULER niah_multivalue/16384/5164 initial: score=0.5000, ratio=103.926x, retained=100.00%, answer=':\n\n1. **8222768**  \n2. **2803501**  \n3. **1137194**  \n  \nThese numbers are highlighted in, but not directly mentioned in the text. They are mentioned in the text as "special magic numbers" in the context of the magic numbers for roomy-hound. However, the key point is that these numbers are part of the magic numbers, and they are all part of the magic numbers. The text also mentions that the magic numbers are part of a larger set of numbers, and that they are all part of the'
+RULER niah_multivalue/16384/5164 rank512: score=1.0000, ratio=103.535x, retained=100.00%, answer=':\n\n1. **8229768** – This number is mentioned in the context of a magic number and is associated with the roomy-hound.\n2. **2803501** – Another magic number mentioned in the text, also related to roomy-hound.\n3. **3247055** – A third magic number associated with roomy-hound.\n4. **1137194** – A fourth magic number mentioned in the text, connected to roomy-hound.\n\nThese numbers are part of the "magic" that the text discusses and are'
+LongBench 2wikimqa/11 783: score=0.3750, ratio=14.522x, retained=100.00%, answer='The paternal grandmother of Marie of Brabant, Queen of France, was Marie of Hohenstaufen.'
+LongBench 2wikimqa/11 initial: score=0.0000, ratio=104.837x, retained=100.00%, answer='**Answer:**\nThe question is not the question, but the answer is not the answer. However, the user asked for the answer, but the answer is not provided in the text. So the original answer is not applicable.'
+LongBench 2wikimqa/11 rank512: score=0.0580, ratio=104.341x, retained=100.00%, answer='The question is about the **paternal grandmother** of Marie Of Brabant, Queen Of France. However, the provided text does not mention this individual.\n\n### The **paternal grandmother of the person** is **the user has not provided**.\n\nThe user has not provided any specific documents related to this query. The user has not provided any specific documents. The user has not provided any specific documents. The user has not provided any specific documents. The user has not provided any'
+LongBench hotpotqa/31 783: score=0.2353, ratio=15.442x, retained=100.00%, answer='Spider9 was founded in 2011 by the head of the A123 Systems subsidiary of Wanxiang Group.'
+LongBench hotpotqa/31 initial: score=0.0000, ratio=104.467x, retained=100.00%, answer="**Answer:**\n\nThe question is about the founding of Spider9, which is actually a reference, but the user provided a detailed passage about Spider9. The user is asking for a specific answer, which is a short answer. The user's query is about the founding of Spider9, which is actually a reference to the Spider9 company, but the user's query is about the founding of Spider9. The user is asking for a specific answer, which is a short answer"
+LongBench hotpotqa/31 rank512: score=0.0000, ratio=105.007x, retained=100.00%, answer='The head of the subsidiary of Wanxiang Group that was founded in the year 2011 is the one that is referenced in the question. The answer to the question is:\n\n**The answer is:**\n\n**[Note: The answer is not fully provided in the text, as the documents are not fully provided in the text. The answer is not fully provided in the text.]** \n\n**[Note: The answer is not fully provided in the question. The'
+LongBench triviaqa/27 783: score=0.6667, ratio=13.890x, retained=100.00%, answer='River Trent'
+LongBench triviaqa/27 initial: score=0.0500, ratio=104.084x, retained=100.00%, answer="**Answer:**\n\nThe bridge in question is **Swarkestone Bridge**, which crosses the **River Trent**. The text mentions the bridge's historical significance, including its role in the local **Swarkstone** area, as well as local legends and historical events tied to it. The bridge is noted for its"
+LongBench triviaqa/27 rank512: score=0.0000, ratio=103.407x, retained=100.00%, answer='The answer is **Swarkestone Bridge**.'
+cuda:0 peak allocated=9.93 GiB, reserved=10.10 GiB
+cuda:1 peak allocated=9.92 GiB, reserved=10.21 GiB
+RULER (8 cases): BF16=100.00
+  783: score=100.00, relative=100.00, substring=100.00, ratio=15.059x, retained=100.00%, mean codec=0.429s
+  initial: score=68.75, relative=68.75, substring=87.50, ratio=104.325x, retained=100.00%, mean codec=4.724s
+  rank512: score=68.75, relative=68.75, substring=75.00, ratio=104.259x, retained=100.00%, mean codec=3.482s
+RULER requested 8192 (7 cases): BF16=100.00
+  783: score=100.00, relative=100.00, substring=100.00, ratio=14.934x, retained=100.00%, mean codec=0.370s
+  initial: score=71.43, relative=71.43, substring=85.71, ratio=104.440x, retained=100.00%, mean codec=4.298s
+  rank512: score=64.29, relative=64.29, substring=71.43, ratio=104.468x, retained=100.00%, mean codec=3.308s
+RULER requested 16384 (1 cases): BF16=100.00
+  783: score=100.00, relative=100.00, substring=100.00, ratio=15.509x, retained=100.00%, mean codec=0.782s
+  initial: score=50.00, relative=50.00, substring=100.00, ratio=103.926x, retained=100.00%, mean codec=7.285s
+  rank512: score=100.00, relative=100.00, substring=100.00, ratio=103.535x, retained=100.00%, mean codec=4.524s
+LongBench (3 cases): BF16=41.74
+  783: score=42.57, relative=101.98, substring=66.67, ratio=14.941x, retained=100.00%, mean codec=0.461s
+  initial: score=1.67, relative=3.99, substring=33.33, ratio=104.483x, retained=100.00%, mean codec=5.128s
+  rank512: score=1.93, relative=4.63, substring=0.00, ratio=104.578x, retained=100.00%, mean codec=4.047s
+----- pilot-summary.log -----
+Verified 11 replays with all document positions present for 783, initial, rank512.
+RULER (8 cases), BF16=100.0000
+  783: score=100.0000, relative=100.0000, ratio=15.0586x, substring=100.00%, first_token=8/8
+  initial: score=68.7500, relative=68.7500, ratio=104.3245x, substring=87.50%, first_token=6/8
+  rank512: score=68.7500, relative=68.7500, ratio=104.2587x, substring=75.00%, first_token=6/8
+LongBench (3 cases), BF16=41.7398
+  783: score=42.5654, relative=101.9780, ratio=14.9413x, substring=66.67%, first_token=3/3
+  initial: score=1.6667, relative=3.9930, ratio=104.4833x, substring=33.33%, first_token=0/3
+  rank512: score=1.9324, relative=4.6296, ratio=104.5777x, substring=0.00%, first_token=0/3
+RULER retrieval (7 cases), BF16=100.0000
+  783: score=100.0000, relative=100.0000, ratio=15.0715x, substring=100.00%, first_token=7/7
+  initial: score=78.5714, relative=78.5714, ratio=104.3281x, substring=100.00%, first_token=6/7
+  rank512: score=78.5714, relative=78.5714, ratio=104.1787x, substring=85.71%, first_token=6/7
+RULER with at least 12,000 document tokens (1 cases), BF16=100.0000
+  783: score=100.0000, relative=100.0000, ratio=15.5088x, substring=100.00%, first_token=1/1
+  initial: score=50.0000, relative=50.0000, ratio=103.9261x, substring=100.00%, first_token=1/1
+  rank512: score=100.0000, relative=100.0000, ratio=103.5347x, substring=100.00%, first_token=1/1
+Mean seconds excluding the first case. Maximum and timeout count use every case.
+  783: encode=0.213, restore=0.206, codec=0.419, save+load=0.360, total=12.941, max=28.006, over_60=0
+  initial: encode=4.141, restore=0.507, codec=4.648, save+load=0.069, total=21.353, max=41.269, over_60=0
+  rank512: encode=3.048, restore=0.414, codec=3.462, save+load=0.069, total=21.081, max=38.503, over_60=0

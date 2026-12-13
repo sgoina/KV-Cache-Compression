@@ -9,6 +9,59 @@
 - PDF 所列排名門檻為 Performance 95，通過門檻後依壓縮率排序。官方 RTX 5090 的單筆時限為 60 秒，涵蓋 prefill、壓縮、序列化、解壓及生成。
 - `assets.pt` 包含以公開文本校準的固定投影、正規化係數、位寬表及公開的 Qwen3-8B KVzap 線性權重。解壓依賴序列化資料、固定參數與模型設定。PDF 的上限為 `compress.py` 1 MiB、`assets.pt` 100 MiB。 [KVzap 權重來源](https://huggingface.co/nvidia/KVzap-linear-Qwen3-8B)
 
+## AutoCache 50× 與 70× 全長候選
+
+兩個預算共用 90.02 MiB 的校準字典。壓縮端逆轉 RoPE，依 head 敏感度調整尺度，再做聯合投影、係數預測、均勻量化與熵編碼。前四個 sink 精確保留，解壓恢復所有原始位置。RULER 與 LongBench 都以 #783 同批對照。 [實測與繳交方法](reports/autocache-50-70x.md) · [套件匯出工具](package_autocache.py)
+
+```sh
+CUDA_VISIBLE_DEVICES=0,1 sh benchmark_autocache.sh "$(mktemp -d)" Qwen3-8B
+```
+
+## 約 100× DCKV 與 AutoCache 全長候選
+
+每六層使用聯合 K/V 字典。離線以 Qwen3-8B 續寫 logits 蒸餾投影與重建矩陣。壓縮端先逆轉 RoPE，再選字典或文件內線性組合、均勻量化與 DEFLATE 熵編碼。前四個 sink 保留原始 BF16，解壓以相同位置還原全部文件 token。繳交檔是候選目錄內的 `compress.py` 和 90.16 MiB 的 `assets.pt`。 [繳交包](submissions/dckv-autocache-100x) · [成績、時間與校準方法](reports/dckv-autocache-100x.md)
+
+下列批次用 #783 的 `c09e839` 對跑先前兩批 RULER 與 LongBench。指定的工作目錄會保存詳細日誌、逐題結果與序列化 payload。
+
+```sh
+CUDA_VISIBLE_DEVICES=0,1 PYTORCH_ALLOC_CONF=expandable_segments:True \
+  sh benchmark_dckv_autocache.sh "$(mktemp -d)" Qwen3-8B
+```
+
+## 約 70× 全長文件預測候選
+
+候選採用 AutoCache 的低秩投影、預測和熵編碼，以文件重複度調整預算。Key 先逆轉 RoPE，前四個 sink 保留原始 BF16。解壓還原每層的全部位置，測試從位置 T 接入問題。同批對照使用 #783 的 `c09e839`。候選只需上傳目錄內的 `compress.py`。 [候選程式](submissions/full-length-dckv-70x/compress.py) · [評測報告](reports/full-length-dckv-70x.md)
+
+```sh
+mkdir -p .cache/783
+git archive c09e839 compress.py assets.pt | tar -x -C .cache/783
+CUDA_VISIBLE_DEVICES=0,1 HF_HUB_OFFLINE=1 PYTORCH_ALLOC_CONF=expandable_segments:True \
+  KV_BENCHMARK_BASELINE=.cache/783 sh benchmark_full_length.sh run \
+  .cache/document-predictive-run submissions/full-length-dckv-70x --first-gpu-layers 20
+```
+
+## 70× 全長 xKV
+
+每篇文章依四個相鄰層動態計算 xKV 共享因子。Key 投影前逆轉 RoPE，前四個 sink 保留原始 BF16。以均勻量化、DEFLATE 和 TurboQuant 式殘差保存全部位置。問題從還原後的文章末端接續輸入。 [xKV 評測報告](reports/full-length-xkv-70x.md)
+
+```sh
+CUDA_VISIBLE_DEVICES=0,1 HF_HUB_OFFLINE=1 PYTORCH_ALLOC_CONF=expandable_segments:True \
+  sh benchmark_full_length.sh run .cache/document-xkv-run submissions/full-length-xkv-70x
+```
+
+## 70× 全長固定 PCA 候選
+
+候選把 Key 逆轉 RoPE 後投影到聯合 PCA 基底，將 Key 與 Value 係數均勻量化並以 DEFLATE 壓縮，精確保留前四個 sink token。解壓僅使用模型設定與投影資產，按原位置還原完整長度的 BF16 K/V。 [繳交檔案](submissions/full-length-70x) · [評測報告](reports/full-length-kvtc-70x.md)
+
+`evaluate_ruler.py` 先對文件做 prefill，再用解壓後的 cache 接上問題。RULER 是主測，LongBench QA 是輔測。用根目錄的 #783 套件做同批對照。
+
+```sh
+CUDA_VISIBLE_DEVICES=0,1 HF_HUB_OFFLINE=1 PYTORCH_ALLOC_CONF=expandable_segments:True \
+  sh benchmark_full_length.sh run .cache/document-run submissions/full-length-70x
+```
+
+腳本準備樣本、跑完整評測與單元測試，並將詳細日誌儲存在執行目錄。以 `KV_RULER_DATA` 指定既有 RULER 清單，或用 `sh benchmark_full_length.sh verify .cache/document-run` 驗證已完成的執行。
+
 ## 安裝環境
 
 使用具備 NVIDIA GPU 的 Linux x86-64 或 WSL2 Ubuntu。在 Windows 初次安裝 WSL2 時，於 PowerShell 執行 `wsl --install -d Ubuntu-24.04`，完成 Ubuntu 帳號設定後用 `wsl -d Ubuntu-24.04` 進入 Ubuntu。用 `nvidia-smi` 確認 Linux 可看到 GPU。下列 PyTorch wheel 包含 CUDA 12.8 runtime，已於驅動 535.230.02 的雙 Tesla T4 實測。[NVIDIA CUDA 次版本相容性](https://docs.nvidia.com/deploy/cuda-compatibility/latest/minor-version-compatibility.html)
@@ -92,9 +145,9 @@ HF_HUB_OFFLINE=1 python evaluate_transform.py --model "$KV_LOCAL_DIR/Qwen3-8B" \
 
 可用 `--payload-directory` 保存逐題壓縮檔。重用相同模型、GPU 排列和投影資產後，`--resume-encode` 可繼續前填，`--decode-only` 可從記錄中的資料重跑還原與生成。雙卡可用 `--first-gpu-layers` 指定首卡放置的模型層數。
 
-## 依討論區問答校準的本機評測
+## 先前的完整 prompt 評測
 
-`compress()` 收到包含問題與 chat template 的整份 prompt，`info["context_length"]` 等於原始 `seq_len`。還原後，本機用最後一個 prompt token 在 `seq_len - 1` 重算首 token 的 logits，這次 forward 只讀還原後的 KV。生成 token 從 `seq_len` 接續 RoPE，快取則接在每層各自的 `L` 個槽位後。評測支援縮短的快取、重複槽位和每個 KV head 的可見 mask。討論區確認壓縮會影響第一個 token，官方重算的具體做法仍待確認。
+`evaluate_transform.py` 的歷史流程將包含問題與 chat template 的整份 prompt 送進 `compress()`，`info["context_length"]` 等於原始 `seq_len`。還原後用最後一個 prompt token 在 `seq_len - 1` 重算首 token 的 logits。生成 token 從 `seq_len` 接續 RoPE，快取接在每層各自的 `L` 個槽位後。歷史評測支援縮短的快取、重複槽位和每個 KV head 的可見 mask。
 
 下例使用 18 道交錯台帳題和 12 道 LongBench 題。台帳題包含版本辨識、跨記錄連結和有序多值查找。全文與只留文件末 256 tokens 的對照都重新 prefill，並保留同一問題。可用 `--codec-package` 加入本機歷史繳交包，讓各版本共用同一批題和未壓縮基準。
 

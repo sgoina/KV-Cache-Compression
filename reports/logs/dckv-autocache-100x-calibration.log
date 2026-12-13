@@ -1,0 +1,44 @@
+----- prepare-data.log -----
+longbench.zip: sha256=cb45b11a4133c6bc1d6a44b0f8e701335ff1e543195db1103472e575857f7f64 https://huggingface.co/datasets/zai-org/LongBench/resolve/main/data.zip
+main: 26 RULER manifests matched
+heldout: 8 RULER manifests matched
+austen.txt: sha256=3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75 https://www.gutenberg.org/cache/epub/1342/pg1342.txt
+darwin.txt: sha256=362142cb7c6f90850477520cfe2a62fe423ae92ea8eb6d9cd8b30ddb39de60b9 https://www.gutenberg.org/cache/epub/1228/pg1228.txt
+melville.txt: sha256=b5e88b71a1cda068e9ab1d94344c9d932338ba6da1a66def97a1aecd9cfcc87d https://www.gutenberg.org/cache/epub/2701/pg2701.txt
+argparse.py.txt: sha256=3f9d1478513251602ca62b935f9f8c8513ac8ec9508a827b29d1aedaac19ffe5 https://raw.githubusercontent.com/python/cpython/v3.13.5/Lib/argparse.py
+han.txt: sha256=ed422e10c16c19af7ca7b09ca0320012e60776b3d7cb054769b8f7d9a19aea7d https://www.gutenberg.org/cache/epub/23950/pg23950.txt
+----- calibration.log -----
+austen.txt: sha256=3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75 https://www.gutenberg.org/cache/epub/1342/pg1342.txt
+darwin.txt: sha256=362142cb7c6f90850477520cfe2a62fe423ae92ea8eb6d9cd8b30ddb39de60b9 https://www.gutenberg.org/cache/epub/1228/pg1228.txt
+melville.txt: sha256=b5e88b71a1cda068e9ab1d94344c9d932338ba6da1a66def97a1aecd9cfcc87d https://www.gutenberg.org/cache/epub/2701/pg2701.txt
+argparse.py.txt: sha256=3f9d1478513251602ca62b935f9f8c8513ac8ec9508a827b29d1aedaac19ffe5 https://raw.githubusercontent.com/python/cpython/v3.13.5/Lib/argparse.py
+han.txt: sha256=ed422e10c16c19af7ca7b09ca0320012e60776b3d7cb054769b8f7d9a19aea7d https://www.gutenberg.org/cache/epub/23950/pg23950.txt
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:05<00:20,  5.02s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:10<00:15,  5.21s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:15<00:10,  5.15s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:19<00:04,  4.69s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:20<00:00,  3.54s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:20<00:00,  4.18s/it]
+Loaded torch.float16 model in 23.12s
+Decoder layers by device: {'cuda:0': 18, 'cuda:1': 18}
+Model parameter devices: ['cuda:0', 'cuda:1'], attention: benchmark_grouped_sdpa
+Token indices sequence length is longer than the specified maximum sequence length for this model (177456 > 131072). Running this sequence through the model will result in indexing errors
+austen.txt: prefill 4096 tokens, 3.90s
+darwin.txt: prefill 4608 tokens, 3.94s
+melville.txt: prefill 4608 tokens, 4.03s
+argparse.py.txt: prefill 4608 tokens, 3.86s
+han.txt: prefill 4608 tokens, 4.02s
+darwin.txt: prefill 4608 tokens, 4.03s
+independent records 6719: prefill 4608 tokens, 3.84s
+independent records 7719: prefill 4608 tokens, 3.86s
+independent records 8719: prefill 4608 tokens, 3.88s
+independent records 9719: prefill 4608 tokens, 3.90s
+group 0: 22764 rows, energy r512=85.386%, r1024=90.577%, 1.63s
+group 1: 22764 rows, energy r512=78.220%, r1024=84.578%, 0.79s
+group 2: 22764 rows, energy r512=80.043%, r1024=85.958%, 0.79s
+group 3: 22764 rows, energy r512=79.321%, r1024=85.389%, 0.78s
+group 4: 22764 rows, energy r512=78.393%, r1024=85.217%, 0.79s
+group 5: 22764 rows, energy r512=78.770%, r1024=85.161%, 0.79s
+/tmp/kv-dckv100.XizQgb/initial-assets.pt: 75663381 bytes

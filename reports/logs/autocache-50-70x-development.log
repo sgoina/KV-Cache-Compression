@@ -1,0 +1,151 @@
+----- prepare-dev.log -----
+ruler-8192.parquet: sha256=bc1a86a21e7e91aea9c0615bd2a9704661d77147efab14faf39945cb758d04fc https://huggingface.co/datasets/simonjegou/ruler/resolve/24adceac8a0e6532936e8d721cd9e9084d2e4686/8192/test-00000-of-00001.parquet
+niah_multikey_1/8192/2634 7550 tokens, SHA-256 5dae2e723daad9c25f9d98e28e661289855e39408077f16b873207f0a1a52279
+niah_multikey_2/8192/958 9339 tokens, SHA-256 63705559184b762abd961c48946d57e92f8630798829cfe78b27bda245361143
+niah_multivalue/8192/5403 7545 tokens, SHA-256 0eb144dbd7a36ea948807d13cff92e28ec95d33a75f88ab9a64344ed518d785b
+niah_multiquery/8192/6377 7583 tokens, SHA-256 d9ee3bb34844399e7a07d692bbb71e96a5b6c8f83732334d1987cbbc1bff68de
+vt/8192/4502 7947 tokens, SHA-256 5595bcaeb13558a5e4d1e9d119b852a7d5aa738cce6c536237d676f4048593cd
+cwe/8192/3671 11024 tokens, SHA-256 340955b7d459ab18d557c971e51877e3a83d74d77dbcc9f060da3ff47b196eef
+qa_1/8192/1838 6150 tokens, SHA-256 fc5f0eafc0665412e5efd2d81e325b9b95dbdf1041f19f8b2292236a922f046e
+qa_2/8192/4150 7835 tokens, SHA-256 146c472d08297408c7348a906f7eebe2b0f2623d332cd69c967dded1d6d95767
+----- pilot.log -----
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:05<00:21,  5.45s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:11<00:16,  5.53s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:16<00:11,  5.50s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:20<00:05,  5.04s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:22<00:00,  3.83s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:22<00:00,  4.50s/it]
+Loaded torch.float16 model in 24.93s
+Decoder layers by device: {'cuda:0': 18, 'cuda:1': 18}
+Model parameter devices: ['cuda:0', 'cuda:1'], attention: benchmark_grouped_sdpa
+longbench.zip: sha256=cb45b11a4133c6bc1d6a44b0f8e701335ff1e543195db1103472e575857f7f64 https://huggingface.co/datasets/zai-org/LongBench/resolve/main/data.zip
+longbench.zip: sha256=cb45b11a4133c6bc1d6a44b0f8e701335ff1e543195db1103472e575857f7f64 https://huggingface.co/datasets/zai-org/LongBench/resolve/main/data.zip
+Development cases are disjoint from earlier main and held-out cases, seed 2026121317
+RULER niah_multikey_1/8192/2634 (7508+42 tokens): 783=14.851x, rate50=51.085x, rate70=71.487x, mix70=71.459x, BF16=1.0000, prefill=6.960s
+RULER niah_multikey_2/8192/958 (9299+40 tokens): 783=15.053x, rate50=51.130x, rate70=71.492x, mix70=71.475x, BF16=1.0000, prefill=8.452s
+RULER niah_multivalue/8192/5403 (7504+41 tokens): 783=14.850x, rate50=51.084x, rate70=71.485x, mix70=71.458x, BF16=1.0000, prefill=6.433s
+RULER niah_multiquery/8192/6377 (7508+75 tokens): 783=14.851x, rate50=51.085x, rate70=71.484x, mix70=71.459x, BF16=1.0000, prefill=6.512s
+RULER vt/8192/4502 (7880+67 tokens): 783=14.953x, rate50=51.526x, rate70=71.794x, mix70=71.797x, BF16=1.0000, prefill=6.787s
+RULER cwe/8192/3671 (10981+43 tokens): 783=15.181x, rate50=51.112x, rate70=71.515x, mix70=71.498x, BF16=1.0000, prefill=10.590s
+RULER qa_1/8192/1838 (6092+58 tokens): 783=14.682x, rate50=51.075x, rate70=71.473x, mix70=71.477x, BF16=1.0000, prefill=5.010s
+RULER qa_2/8192/4150 (7786+49 tokens): 783=14.925x, rate50=51.088x, rate70=71.486x, mix70=71.457x, BF16=1.0000, prefill=6.772s
+LongBench 2wikimqa/116 (5039+31 tokens): 783=14.244x, rate50=51.061x, rate70=71.437x, mix70=71.442x, BF16=0.1176, prefill=3.987s
+LongBench hotpotqa/66 (13625+42 tokens): 783=15.387x, rate50=51.110x, rate70=71.488x, mix70=71.513x, BF16=0.4000, prefill=14.352s
+LongBench triviaqa/0 (5509+172 tokens): 783=14.450x, rate50=51.068x, rate70=71.455x, mix70=71.456x, BF16=1.0000, prefill=4.376s
+LongBench multifieldqa_en/65 (8429+30 tokens): 783=14.868x, rate50=51.088x, rate70=71.490x, mix70=71.466x, BF16=0.2439, prefill=7.500s
+LongBench musique/174 (15773+31 tokens): 783=15.490x, rate50=51.114x, rate70=71.478x, mix70=71.523x, BF16=0.1176, prefill=17.495s
+LongBench qasper/34 (4612+27 tokens): 783=14.026x, rate50=51.054x, rate70=71.417x, mix70=71.418x, BF16=0.0000, prefill=3.649s
+cuda:0 peak allocated=10.03 GiB, reserved=10.33 GiB
+cuda:1 peak allocated=10.02 GiB, reserved=10.35 GiB
+RULER niah_multikey_1/8192/2634 783: score=0.0000, ratio=14.851x, retained=100.00%, answer='**6102363**.'
+RULER niah_multikey_1/8192/2634 rate50: score=1.0000, ratio=51.085x, retained=100.00%, answer='**9692311**.'
+RULER niah_multikey_1/8192/2634 rate70: score=1.0000, ratio=71.487x, retained=100.00%, answer='**9692311**.'
+RULER niah_multikey_1/8192/2634 mix70: score=1.0000, ratio=71.459x, retained=100.00%, answer='**9692311**.'
+RULER niah_multikey_2/8192/958 783: score=1.0000, ratio=15.053x, retained=100.00%, answer='**5023680**.'
+RULER niah_multikey_2/8192/958 rate50: score=1.0000, ratio=51.130x, retained=100.00%, answer='**5023680**.'
+RULER niah_multikey_2/8192/958 rate70: score=1.0000, ratio=71.492x, retained=100.00%, answer='**5023680**.'
+RULER niah_multikey_2/8192/958 mix70: score=1.0000, ratio=71.475x, retained=100.00%, answer='**5023680**.'
+RULER niah_multivalue/8192/5403 783: score=1.0000, ratio=14.850x, retained=100.00%, answer=':\n\n1. **5433204**\n2. **5682726**\n3. **3182154**\n4. **8189168**\n\nThese numbers are explicitly referred to as "special magic numbers for ambiguous-cup" in the text.'
+RULER niah_multivalue/8192/5403 rate50: score=1.0000, ratio=51.084x, retained=100.00%, answer=':\n\n1. **5433204**\n2. **5682726**\n3. **3182154**\n4. **8189168**\n\nThese numbers are explicitly mentioned in the text and are referred to as "special magic numbers for ambiguous-cup."'
+RULER niah_multivalue/8192/5403 rate70: score=1.0000, ratio=71.485x, retained=100.00%, answer=':\n\n1. **5433204**\n2. **5682726**\n3. **3182154**\n4. **8189168**\n\nThese numbers are explicitly mentioned in the text and are referred to as "special magic numbers for ambiguous-cup."'
+RULER niah_multivalue/8192/5403 mix70: score=1.0000, ratio=71.458x, retained=100.00%, answer=':\n\n1. **5433204**  \n2. **5682726**  \n3. **3182154**  \n4. **8189168**\n\nThese numbers are explicitly mentioned in the text and are referred to as "special magic numbers for ambiguous-cup."'
+RULER niah_multiquery/8192/6377 783: score=1.0000, ratio=14.851x, retained=100.00%, answer='as follows:\n\n- **languid-galley**: **8000050**\n- **sedate-netsuke**: **7452434**\n- **deserted-propaganda**: **5839738**\n- **dark-toilet**: **4157922**\n\nThese numbers are explicitly mentioned in the text and are associated with the respective terms.'
+RULER niah_multiquery/8192/6377 rate50: score=1.0000, ratio=51.085x, retained=100.00%, answer='as follows:\n\n- **languid-galley**: **8000050**\n- **sedate-netsuke**: **7452434**\n- **deserted-propaganda**: **5839738**\n- **dark-toilet**: **4157922**\n\nThese numbers are explicitly labeled in the text as "special magic numbers" for each of the respective terms.'
+RULER niah_multiquery/8192/6377 rate70: score=1.0000, ratio=71.484x, retained=100.00%, answer='as follows:\n\n- **languid-galley**: **8000050**\n- **sedate-netsuke**: **7452434**\n- **deserted-propaganda**: **5839738**\n- **dark-toilet**: **4157922**\n\nThese numbers are explicitly labeled in the text as "special magic numbers" for each of the respective categories.'
+RULER niah_multiquery/8192/6377 mix70: score=1.0000, ratio=71.459x, retained=100.00%, answer='as follows:\n\n- **sedate-netsuke**: 7452434  \n- **languid-galley**: 8000050  \n- **deserted-propaganda**: 5839738  \n- **dark-toilet**: 4157922  \n\nThese numbers are explicitly mentioned in the text and are associated with the respective terms.'
+RULER vt/8192/4502 783: score=1.0000, ratio=14.953x, retained=100.00%, answer='BHQOI ZNLPC SWQTS FLFIL KCLRJ'
+RULER vt/8192/4502 rate50: score=1.0000, ratio=51.526x, retained=100.00%, answer='BHQOI ZNLPC SWQTS FLFIL KCLRJ'
+RULER vt/8192/4502 rate70: score=1.0000, ratio=71.794x, retained=100.00%, answer='BHQOI ZNLPC SWQTS FLFIL KCLRJ'
+RULER vt/8192/4502 mix70: score=1.0000, ratio=71.797x, retained=100.00%, answer='BHQOI ZNLPC SWQTS FLFIL KCLRJ'
+RULER cwe/8192/3671 783: score=0.9000, ratio=15.181x, retained=100.00%, answer='1. clogs  \n2. acupuncture  \n3. unit  \n4. gender  \n5. advantage  \n6. tabletop  \n7. catalogue  \n8. miscarriage  \n9. particle  \n10. advantage'
+RULER cwe/8192/3671 rate50: score=1.0000, ratio=51.112x, retained=100.00%, answer='1. **clogs**  \n2. **acupuncture**  \n3. **unit**  \n4. **tabletop**  \n5. **advantage**  \n6. **miscarriage**  \n7. **pyridine**  \n8. **gender**  \n9. **particle**  \n10. **catalogue**'
+RULER cwe/8192/3671 rate70: score=1.0000, ratio=71.515x, retained=100.00%, answer='1. **clogs**  \n2. **acupuncture**  \n3. **unit**  \n4. **tabletop**  \n5. **advantage**  \n6. **pyridine**  \n7. **gender**  \n8. **miscarriage**  \n9. **particle**  \n10. **catalogue**'
+RULER cwe/8192/3671 mix70: score=0.9000, ratio=71.498x, retained=100.00%, answer='1. **clogs**  \n2. **acupuncture**  \n3. **unit**  \n4. **tabletop**  \n5. **advantage**  \n6. **gender**  \n7. **pyridine**  \n8. **miscarriage**  \n9. **refrigerator**  \n10. **catalogue**  \n\n(Note: "refrigerator" appears to be a typo in the original list, as it is not present in the provided list of words. If this is a mistake, the actual 10th most common word would be **'
+RULER qa_1/8192/1838 783: score=1.0000, ratio=14.682x, retained=100.00%, answer='ten'
+RULER qa_1/8192/1838 rate50: score=1.0000, ratio=51.075x, retained=100.00%, answer='ten'
+RULER qa_1/8192/1838 rate70: score=1.0000, ratio=71.473x, retained=100.00%, answer='ten'
+RULER qa_1/8192/1838 mix70: score=1.0000, ratio=71.477x, retained=100.00%, answer='ten'
+RULER qa_2/8192/4150 783: score=1.0000, ratio=14.925x, retained=100.00%, answer='film director'
+RULER qa_2/8192/4150 rate50: score=0.0000, ratio=51.088x, retained=100.00%, answer='filmmaker'
+RULER qa_2/8192/4150 rate70: score=0.0000, ratio=71.486x, retained=100.00%, answer='filmmaker'
+RULER qa_2/8192/4150 mix70: score=0.0000, ratio=71.457x, retained=100.00%, answer='filmmaker'
+LongBench 2wikimqa/116 783: score=0.0541, ratio=14.244x, retained=100.00%, answer='The director of the film *Ninamaninja Kalpadukal* is N. N. Pisharody. According to the provided documents, he was born into a feudal family known as "Kallil" in Methala, near Perumbavoor in Kerala. Therefore, his place of birth is Methala, Kerala.'
+LongBench 2wikimqa/116 rate50: score=0.0556, ratio=51.061x, retained=100.00%, answer='The director of the film *Ninamaninja Kalpadukal* is N. N. Pisharody. According to Passage 3, he was born into a family known as "Kallil" in Methala, near Perumbavoor in Kerala. Therefore, his place of birth is Methala, Kerala.'
+LongBench 2wikimqa/116 rate70: score=0.0556, ratio=71.437x, retained=100.00%, answer='The director of the film *Ninamaninja Kalpadukal* is N. N. Pisharody. According to Passage 3, he was born into a family known as "Kallil" in Methala, near Kalady in Kerala. Therefore, his place of birth is Methala, Kerala.'
+LongBench 2wikimqa/116 mix70: score=0.0556, ratio=71.442x, retained=100.00%, answer='The director of the film *Ninamaninja Kalpadukal* is N. N. Pisharody. According to Passage 3, he was born into a family known as "Kallil" in Methala, near Kalady in Kerala. Therefore, his place of birth is Methala, Kerala.'
+LongBench hotpotqa/66 783: score=0.4000, ratio=15.387x, retained=100.00%, answer='The California band is Deftones.'
+LongBench hotpotqa/66 rate50: score=0.0645, ratio=51.110x, retained=100.00%, answer='The California band is Deftones. They were referred to as "the Radiohead of metal" due to their experimental nature and innovative approach to music. Their debut album, Adrenaline, was released in 1995.'
+LongBench hotpotqa/66 rate70: score=0.0385, ratio=71.488x, retained=100.00%, answer='The California band is Deftones. They are referred to as "the Radiohead of metal" due to their experimental nature and innovative approach to music, similar to how Radiohead is known in the alternative rock scene. Their debut album, Adrenaline, was released in 1995 and marked the beginning of their influential career in the alternative metal genre.'
+LongBench hotpotqa/66 mix70: score=0.4000, ratio=71.513x, retained=100.00%, answer='The California band is Deftones.'
+LongBench triviaqa/0 783: score=1.0000, ratio=14.450x, retained=100.00%, answer='United States of America'
+LongBench triviaqa/0 rate50: score=1.0000, ratio=51.068x, retained=100.00%, answer='United States of America'
+LongBench triviaqa/0 rate70: score=1.0000, ratio=71.455x, retained=100.00%, answer='United States of America'
+LongBench triviaqa/0 mix70: score=1.0000, ratio=71.456x, retained=100.00%, answer='United States of America'
+LongBench multifieldqa_en/65 783: score=0.4211, ratio=14.868x, retained=100.00%, answer='Toby Schindelbeck observes that the police in Chico are underpaid and do not enforce the laws effectively, as indicated by the statement that "the police say they aren’t paid enough to enforce the laws in the streets, and now Dave Burkland says, he just doesn’t have to."'
+LongBench multifieldqa_en/65 rate50: score=0.4500, ratio=51.088x, retained=100.00%, answer='Toby Schindelbeck observes that the police in Chico are underpaid and not adequately enforcing the laws, as they are not paid enough to do so effectively.'
+LongBench multifieldqa_en/65 rate70: score=0.5366, ratio=71.490x, retained=100.00%, answer='Toby Schindelbeck observes that the police in Chico are underpaid and not adequately enforcing the laws, as they are not paid enough to enforce the laws in the streets.'
+LongBench multifieldqa_en/65 mix70: score=0.2105, ratio=71.466x, retained=100.00%, answer="Toby Schindelbeck observes that the police in Chico are over budget on their workman's comp claims for at least the third year in a row."
+LongBench musique/174 783: score=0.1176, ratio=15.490x, retained=100.00%, answer='The competition that the 1965 Federation Cup is part of is named after Billie Jean King.'
+LongBench musique/174 rate50: score=0.1176, ratio=51.114x, retained=100.00%, answer='The competition that the 1965 Federation Cup is part of is named after Billie Jean King.'
+LongBench musique/174 rate70: score=0.1176, ratio=71.478x, retained=100.00%, answer='The competition that the 1965 Federation Cup is part of is named after Billie Jean King.'
+LongBench musique/174 mix70: score=0.1176, ratio=71.523x, retained=100.00%, answer='The competition that the 1965 Federation Cup is part of is named after Billie Jean King.'
+LongBench qasper/34 783: score=0.0000, ratio=14.026x, retained=100.00%, answer='The improvement in performance for Estonian in the NER task is not explicitly stated in the provided text. However, it is mentioned that ELMo embeddings show significant improvements over fastText embeddings for languages with smaller NER datasets, such as Croatian and Lithuanian. For Estonian, which likely has a moderate-sized dataset, the improvement would be similar to these languages, though the exact percentage or metric is not provided.'
+LongBench qasper/34 rate50: score=0.0435, ratio=51.054x, retained=100.00%, answer='The improvement in performance for Estonian in the NER task is not explicitly stated in the provided text. However, it is mentioned that ELMo embeddings show significant improvements over fastText embeddings for several languages, including Estonian. The exact improvement metric (e.g., percentage or F1 score) is not provided.'
+LongBench qasper/34 rate70: score=0.0000, ratio=71.417x, retained=100.00%, answer='The Estonian NER task performance shows significant improvement with ELMo embeddings compared to fastText embeddings, although the exact improvement statistic is not explicitly provided in the text. The results indicate that ELMo embeddings generally outperform fastText embeddings across various languages, including Estonian.'
+LongBench qasper/34 mix70: score=0.0000, ratio=71.418x, retained=100.00%, answer='The Estonian NER task performance shows significant improvement with ELMo embeddings compared to fastText embeddings, although the exact improvement statistic is not explicitly provided in the text. The results indicate that ELMo embeddings generally outperform fastText embeddings across various languages, including Estonian.'
+cuda:0 peak allocated=10.03 GiB, reserved=10.33 GiB
+cuda:1 peak allocated=10.02 GiB, reserved=10.35 GiB
+RULER (8 cases): BF16=100.00
+  783: score=86.25, relative=86.25, substring=87.50, ratio=14.940x, retained=100.00%, mean codec=0.380s
+  rate50: score=87.50, relative=87.50, substring=87.50, ratio=51.149x, retained=100.00%, mean codec=15.015s
+  rate70: score=87.50, relative=87.50, substring=87.50, ratio=71.528x, retained=100.00%, mean codec=8.499s
+  mix70: score=86.25, relative=86.25, substring=87.50, ratio=71.510x, retained=100.00%, mean codec=15.457s
+RULER requested 8192 (8 cases): BF16=100.00
+  783: score=86.25, relative=86.25, substring=87.50, ratio=14.940x, retained=100.00%, mean codec=0.380s
+  rate50: score=87.50, relative=87.50, substring=87.50, ratio=51.149x, retained=100.00%, mean codec=15.015s
+  rate70: score=87.50, relative=87.50, substring=87.50, ratio=71.528x, retained=100.00%, mean codec=8.499s
+  mix70: score=86.25, relative=86.25, substring=87.50, ratio=71.510x, retained=100.00%, mean codec=15.457s
+LongBench (6 cases): BF16=31.32
+  783: score=33.21, relative=106.04, substring=50.00, ratio=14.991x, retained=100.00%, mean codec=0.455s
+  rate50: score=28.85, relative=92.12, substring=50.00, ratio=51.094x, retained=100.00%, mean codec=17.186s
+  rate70: score=29.14, relative=93.03, substring=50.00, ratio=71.471x, retained=100.00%, mean codec=10.136s
+  mix70: score=29.73, relative=94.92, substring=50.00, ratio=71.488x, retained=100.00%, mean codec=16.771s
+----- pilot-summary.log -----
+Verified 14 replays with all document positions present for 783, rate50, rate70, mix70.
+RULER (8 cases), BF16=100.0000
+  783: score=86.2500, relative=86.2500, ratio=14.9401x, substring=87.50%, first_token=7/8
+  rate50: score=87.5000, relative=87.5000, ratio=51.1490x, substring=87.50%, first_token=7/8
+  rate70: score=87.5000, relative=87.5000, ratio=71.5280x, substring=87.50%, first_token=7/8
+  mix70: score=86.2500, relative=86.2500, ratio=71.5105x, substring=87.50%, first_token=7/8
+LongBench (6 cases), BF16=31.3199
+  783: score=33.2126, relative=106.0429, ratio=14.9913x, substring=50.00%, first_token=6/6
+  rate50: score=28.8533, relative=92.1243, ratio=51.0938x, substring=50.00%, first_token=6/6
+  rate70: score=29.1375, relative=93.0318, ratio=71.4706x, substring=50.00%, first_token=6/6
+  mix70: score=29.7288, relative=94.9198, ratio=71.4877x, substring=50.00%, first_token=6/6
+RULER retrieval (4 cases), BF16=100.0000
+  783: score=75.0000, relative=75.0000, ratio=14.9092x, substring=75.00%, first_token=4/4
+  rate50: score=100.0000, relative=100.0000, ratio=51.0980x, substring=100.00%, first_token=4/4
+  rate70: score=100.0000, relative=100.0000, ratio=71.4874x, substring=100.00%, first_token=4/4
+  mix70: score=100.0000, relative=100.0000, ratio=71.4634x, substring=100.00%, first_token=4/4
+Mean seconds excluding the first case. Maximum and timeout count use every case.
+  783: encode=0.202, restore=0.195, codec=0.397, save+load=0.342, total=12.155, max=21.722, over_60=0
+  rate50: encode=14.194, restore=1.174, codec=15.368, save+load=0.094, total=27.159, max=48.980, over_60=0
+  rate70: encode=7.901, restore=0.953, codec=8.854, save+load=0.080, total=20.819, max=38.898, over_60=0
+  mix70: encode=14.379, restore=0.784, codec=15.163, save+load=0.083, total=26.899, max=53.002, over_60=0
+----- mix-groups.log -----
+niah_multikey_1/8192/2634 6 6
+niah_multikey_2/8192/958 5 6
+niah_multivalue/8192/5403 6 6
+niah_multiquery/8192/6377 6 6
+vt/8192/4502 3 6
+cwe/8192/3671 6 6
+qa_1/8192/1838 0 6
+qa_2/8192/4150 6 6
+2wikimqa/116 0 6
+hotpotqa/66 6 6
+triviaqa/0 0 6
+multifieldqa_en/65 6 6
+musique/174 6 6
+qasper/34 0 6

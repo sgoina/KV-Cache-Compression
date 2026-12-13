@@ -1,0 +1,21 @@
+Verified 9 replays with all document positions present for 783, full-length-xkv-70x, xkv-residual-40.
+RULER (7 cases), BF16=98.5714
+  783: score=97.1429, relative=98.5507, ratio=15.2222x, substring=100.00%, first_token=7/7
+  full-length-xkv-70x: score=82.8571, relative=84.0580, ratio=71.8346x, substring=85.71%, first_token=6/7
+  xkv-residual-40: score=68.5714, relative=69.5652, ratio=71.7826x, substring=71.43%, first_token=7/7
+LongBench (2 cases), BF16=29.2763
+  783: score=30.5147, relative=104.2300, ratio=15.1811x, substring=50.00%, first_token=2/2
+  full-length-xkv-70x: score=12.5000, relative=42.6966, ratio=72.1104x, substring=0.00%, first_token=2/2
+  xkv-residual-40: score=25.0000, relative=85.3933, ratio=71.9002x, substring=0.00%, first_token=2/2
+RULER retrieval (6 cases), BF16=100.0000
+  783: score=100.0000, relative=100.0000, ratio=15.2278x, substring=100.00%, first_token=6/6
+  full-length-xkv-70x: score=83.3333, relative=83.3333, ratio=71.8674x, substring=83.33%, first_token=5/6
+  xkv-residual-40: score=66.6667, relative=66.6667, ratio=71.8244x, substring=66.67%, first_token=6/6
+RULER with at least 12,000 document tokens (2 cases), BF16=100.0000
+  783: score=100.0000, relative=100.0000, ratio=15.5048x, substring=100.00%, first_token=2/2
+  full-length-xkv-70x: score=100.0000, relative=100.0000, ratio=71.6881x, substring=100.00%, first_token=1/2
+  xkv-residual-40: score=50.0000, relative=50.0000, ratio=71.5403x, substring=50.00%, first_token=2/2
+Mean seconds excluding the first case. Maximum and timeout count use every case.
+  783: encode=0.197, restore=0.167, codec=0.364, save+load=0.386, total=16.356, max=30.685, over_60=0
+  full-length-xkv-70x: encode=4.788, restore=0.702, codec=5.490, save+load=0.127, total=22.373, max=38.506, over_60=0
+  xkv-residual-40: encode=4.398, restore=0.631, codec=5.029, save+load=0.125, total=21.876, max=36.593, over_60=0
