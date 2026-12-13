@@ -1,0 +1,13 @@
+----- pooled.log -----
+main: 26 RULER and 6 LongBench
+  783: 15.1985x (13.825–15.537), RULER 86.9231 / relative 99.5595, LongBench F1 30.8991, codec 0.508s, total 15.082s, max 30.601s, over 60s = 0/32
+  autocache-50x: 51.2057x (51.033–52.311), RULER 85.6410 / relative 98.0910, LongBench F1 21.9885, codec 12.710s, total 27.499s, max 50.199s, over 60s = 0/32
+  autocache-70x: 71.6619x (71.403–73.216), RULER 85.6410 / relative 98.0910, LongBench F1 25.1086, codec 11.978s, total 26.679s, max 47.593s, over 60s = 0/32
+heldout: 8 RULER and 6 LongBench
+  783: 15.1240x (14.326–15.534), RULER 87.5000 / relative 87.5000, LongBench F1 32.2414, codec 0.463s, total 14.748s, max 28.289s, over 60s = 0/14
+  autocache-50x: 51.1374x (51.043–51.851), RULER 100.0000 / relative 100.0000, LongBench F1 32.9332, codec 11.680s, total 25.737s, max 48.648s, over 60s = 0/14
+  autocache-70x: 71.5629x (71.435–72.512), RULER 100.0000 / relative 100.0000, LongBench F1 31.9747, codec 10.114s, total 24.002s, max 49.161s, over 60s = 0/14
+total: 34 RULER and 12 LongBench
+  783: 15.1772x (13.825–15.537), RULER 87.0588 / relative 96.4169, LongBench F1 31.5703, codec 0.495s, total 14.983s, max 30.601s, over 60s = 0/46
+  autocache-50x: 51.1863x (51.033–52.311), RULER 89.0196 / relative 98.5885, LongBench F1 27.4609, codec 12.406s, total 26.978s, max 50.199s, over 60s = 0/46
+  autocache-70x: 71.6337x (71.403–73.216), RULER 89.0196 / relative 98.5885, LongBench F1 28.5416, codec 11.427s, total 25.888s, max 49.161s, over 60s = 0/46

@@ -1,0 +1,198 @@
+----- run-main/benchmark.log -----
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:05<00:20,  5.25s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:10<00:16,  5.44s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:16<00:11,  5.60s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:21<00:05,  5.21s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:22<00:00,  3.94s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:22<00:00,  4.59s/it]
+Loaded torch.float16 model in 25.46s
+Decoder layers by device: {'cuda:0': 18, 'cuda:1': 18}
+Model parameter devices: ['cuda:0', 'cuda:1'], attention: benchmark_grouped_sdpa
+longbench.zip: sha256=cb45b11a4133c6bc1d6a44b0f8e701335ff1e543195db1103472e575857f7f64 https://huggingface.co/datasets/zai-org/LongBench/resolve/main/data.zip
+RULER niah_single_1/8192/157 (7851+40 tokens): 783=14.945x, autocache-50x=51.826x, autocache-70x=72.506x, BF16=1.0000, prefill=7.314s
+RULER niah_multikey_2/8192/757 (9325+42 tokens): 783=15.059x, autocache-50x=51.103x, autocache-70x=71.473x, BF16=1.0000, prefill=8.440s
+RULER fwe/8192/1052 (8031+56 tokens): 783=14.984x, autocache-50x=51.157x, autocache-70x=71.492x, BF16=1.0000, prefill=6.951s
+RULER qa_1/8192/1657 (6037+53 tokens): 783=14.658x, autocache-50x=51.054x, autocache-70x=71.461x, BF16=0.0000, prefill=5.002s
+RULER niah_single_3/8192/2060 (8055+40 tokens): 783=14.991x, autocache-50x=51.073x, autocache-70x=71.459x, BF16=1.0000, prefill=7.044s
+RULER niah_multikey_1/8192/2803 (7510+42 tokens): 783=14.851x, autocache-50x=51.069x, autocache-70x=71.452x, BF16=1.0000, prefill=6.566s
+RULER niah_single_2/8192/3306 (8033+44 tokens): 783=14.985x, autocache-50x=51.070x, autocache-70x=71.455x, BF16=1.0000, prefill=7.086s
+RULER cwe/8192/3840 (11075+43 tokens): 783=15.190x, autocache-50x=51.100x, autocache-70x=71.485x, BF16=0.9000, prefill=10.783s
+RULER qa_2/8192/4007 (6601+55 tokens): 783=14.585x, autocache-50x=51.065x, autocache-70x=71.418x, BF16=0.0000, prefill=5.539s
+RULER vt/8192/4850 (7884+67 tokens): 783=14.955x, autocache-50x=51.299x, autocache-70x=71.773x, BF16=1.0000, prefill=6.883s
+RULER niah_multivalue/8192/5113 (7516+47 tokens): 783=14.851x, autocache-50x=51.069x, autocache-70x=71.449x, BF16=1.0000, prefill=6.560s
+RULER niah_multikey_3/8192/5931 (9618+98 tokens): 783=15.117x, autocache-50x=51.199x, autocache-70x=71.802x, BF16=1.0000, prefill=8.957s
+RULER niah_multiquery/8192/6158 (7510+79 tokens): 783=14.849x, autocache-50x=51.068x, autocache-70x=71.449x, BF16=1.0000, prefill=6.590s
+RULER niah_single_1/16384/470 (15651+40 tokens): 783=15.482x, autocache-50x=52.311x, autocache-70x=73.216x, BF16=1.0000, prefill=17.523s
+RULER niah_multikey_2/8192/655 (9327+42 tokens): 783=15.058x, autocache-50x=51.100x, autocache-70x=71.471x, BF16=1.0000, prefill=8.551s
+RULER fwe/16384/1434 (13920+56 tokens): 783=15.422x, autocache-50x=51.195x, autocache-70x=71.565x, BF16=1.0000, prefill=14.633s
+RULER qa_1/16384/1968 (12548+47 tokens): 783=15.256x, autocache-50x=51.087x, autocache-70x=71.500x, BF16=1.0000, prefill=12.741s
+RULER niah_single_3/16384/2301 (15940+42 tokens): 783=15.503x, autocache-50x=51.103x, autocache-70x=71.512x, BF16=1.0000, prefill=17.827s
+RULER niah_multikey_1/16384/2959 (15979+44 tokens): 783=15.508x, autocache-50x=51.101x, autocache-70x=71.517x, BF16=1.0000, prefill=17.887s
+RULER niah_single_2/16384/3093 (15914+44 tokens): 783=15.500x, autocache-50x=51.100x, autocache-70x=71.520x, BF16=1.0000, prefill=17.804s
+RULER cwe/8192/3862 (11023+43 tokens): 783=15.188x, autocache-50x=51.099x, autocache-70x=71.495x, BF16=0.8000, prefill=10.728s
+RULER qa_2/16384/4459 (14910+70 tokens): 783=15.398x, autocache-50x=51.100x, autocache-70x=71.509x, BF16=0.0000, prefill=16.296s
+RULER vt/16384/4826 (16278+67 tokens): 783=15.537x, autocache-50x=51.715x, autocache-70x=72.470x, BF16=1.0000, prefill=18.390s
+RULER niah_multivalue/16384/5164 (15979+43 tokens): 783=15.508x, autocache-50x=51.102x, autocache-70x=71.521x, BF16=1.0000, prefill=17.890s
+RULER niah_multikey_3/8192/5843 (9565+94 tokens): 783=15.104x, autocache-50x=51.189x, autocache-70x=71.766x, BF16=1.0000, prefill=8.915s
+RULER niah_multiquery/16384/6154 (15979+75 tokens): 783=15.508x, autocache-50x=51.098x, autocache-70x=71.520x, BF16=1.0000, prefill=17.934s
+LongBench 2wikimqa/11 (5693+27 tokens): 783=14.520x, autocache-50x=51.054x, autocache-70x=71.450x, BF16=0.3750, prefill=4.627s
+LongBench hotpotqa/31 (15282+34 tokens): 783=15.441x, autocache-50x=51.087x, autocache-70x=71.513x, BF16=0.2105, prefill=17.047s
+LongBench triviaqa/27 (4376+1389 tokens): 783=13.890x, autocache-50x=51.034x, autocache-70x=71.406x, BF16=0.6667, prefill=3.427s
+LongBench multifieldqa_en/118 (8976+25 tokens): 783=14.993x, autocache-50x=51.076x, autocache-70x=71.465x, BF16=0.4000, prefill=8.181s
+LongBench musique/114 (15377+30 tokens): 783=15.454x, autocache-50x=51.096x, autocache-70x=71.517x, BF16=0.0800, prefill=17.152s
+LongBench qasper/144 (4285+20 tokens): 783=13.825x, autocache-50x=51.033x, autocache-70x=71.403x, BF16=0.2105, prefill=3.303s
+cuda:0 peak allocated=10.02 GiB, reserved=10.34 GiB
+cuda:1 peak allocated=10.00 GiB, reserved=10.29 GiB
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:05<00:22,  5.68s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:11<00:17,  5.71s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:17<00:11,  5.68s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:21<00:05,  5.27s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:23<00:00,  3.99s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:23<00:00,  4.68s/it]
+Loaded torch.float16 model in 25.91s
+Decoder layers by device: {'cuda:0': 18, 'cuda:1': 18}
+Model parameter devices: ['cuda:0', 'cuda:1'], attention: benchmark_grouped_sdpa
+RULER niah_single_1/8192/157 783: score=1.0000, ratio=14.945x, retained=100.00%, answer=':\n\n**5679639**'
+RULER niah_single_1/8192/157 autocache-50x: score=1.0000, ratio=51.826x, retained=100.00%, answer=':\n\n**5679639**\n\nThis number is explicitly stated in the text:\n\n> "One of the special magic numbers for broken-captor is: 5679639."'
+RULER niah_single_1/8192/157 autocache-70x: score=1.0000, ratio=72.506x, retained=100.00%, answer=':\n\n**5679639**'
+RULER niah_multikey_2/8192/757 783: score=1.0000, ratio=15.059x, retained=100.00%, answer='**2189767**.'
+RULER niah_multikey_2/8192/757 autocache-50x: score=1.0000, ratio=51.103x, retained=100.00%, answer='**2189767**.'
+RULER niah_multikey_2/8192/757 autocache-70x: score=1.0000, ratio=71.473x, retained=100.00%, answer='**2189767**.'
+RULER fwe/8192/1052 783: score=1.0000, ratio=14.984x, retained=100.00%, answer='pzmfrh, qciuhk, eiytae.'
+RULER fwe/8192/1052 autocache-50x: score=1.0000, ratio=51.157x, retained=100.00%, answer='pzmfrh, qciuhk, eiytae.'
+RULER fwe/8192/1052 autocache-70x: score=1.0000, ratio=71.492x, retained=100.00%, answer='pzmfrh, qciuhk, eiytae.'
+RULER qa_1/8192/1657 783: score=0.0000, ratio=14.658x, retained=100.00%, answer='Deterministic Turing machines, non-deterministic Turing machines'
+RULER qa_1/8192/1657 autocache-50x: score=0.0000, ratio=51.054x, retained=100.00%, answer='Deterministic Turing machines and non-deterministic Turing machines.'
+RULER qa_1/8192/1657 autocache-70x: score=0.0000, ratio=71.461x, retained=100.00%, answer='Deterministic Turing machine, Non-deterministic Turing machine'
+RULER niah_single_3/8192/2060 783: score=1.0000, ratio=14.991x, retained=100.00%, answer=':\n\n**3f87e362-cf8d-446a-bc2c-bb0ddd334cc7**'
+RULER niah_single_3/8192/2060 autocache-50x: score=1.0000, ratio=51.073x, retained=100.00%, answer=':\n\n**3f87e362-cf8d-446a-bc2c-bb0ddd334cc7**'
+RULER niah_single_3/8192/2060 autocache-70x: score=1.0000, ratio=71.459x, retained=100.00%, answer=':\n\n**3f87e362-cf8d-446a-bc2c-bb0ddd334cc7**'
+RULER niah_multikey_1/8192/2803 783: score=1.0000, ratio=14.851x, retained=100.00%, answer='**2944497**.'
+RULER niah_multikey_1/8192/2803 autocache-50x: score=1.0000, ratio=51.069x, retained=100.00%, answer='**2944497**.'
+RULER niah_multikey_1/8192/2803 autocache-70x: score=1.0000, ratio=71.452x, retained=100.00%, answer='**2944497**.'
+RULER niah_single_2/8192/3306 783: score=1.0000, ratio=14.985x, retained=100.00%, answer='**8956894**.'
+RULER niah_single_2/8192/3306 autocache-50x: score=1.0000, ratio=51.070x, retained=100.00%, answer='**8956894**.'
+RULER niah_single_2/8192/3306 autocache-70x: score=1.0000, ratio=71.455x, retained=100.00%, answer='**8956894**.'
+RULER cwe/8192/3840 783: score=0.8000, ratio=15.190x, retained=100.00%, answer='1. overjoyed  \n2. sideboard  \n3. armchair  \n4. hardcover  \n5. do  \n6. robin  \n7. colt  \n8. motivation  \n9. do  \n10. do'
+RULER cwe/8192/3840 autocache-50x: score=0.8000, ratio=51.100x, retained=100.00%, answer='1. overjoyed  \n2. do  \n3. armchair  \n4. robin  \n5. sideboard  \n6. hardcover  \n7. motivation  \n8. colt  \n9. do  \n10. do  \n\n(Note: "do" appears multiple times, so it is counted as one word in the list of top 10, but it appears more than once in the list.)'
+RULER cwe/8192/3840 autocache-70x: score=0.8000, ratio=71.485x, retained=100.00%, answer='1. overjoyed  \n2. do  \n3. armchair  \n4. sideboard  \n5. colt  \n6. motivation  \n7. robin  \n8. hardcover  \n9. do  \n10. do  \n\n(Note: "do" appears multiple times, so it is counted as one entry in the list, but it appears more than once in the list of words.)'
+RULER qa_2/8192/4007 783: score=0.0000, ratio=14.585x, retained=100.00%, answer='4,000'
+RULER qa_2/8192/4007 autocache-50x: score=0.0000, ratio=51.065x, retained=100.00%, answer='3,677'
+RULER qa_2/8192/4007 autocache-70x: score=0.0000, ratio=71.418x, retained=100.00%, answer='3,677'
+RULER vt/8192/4850 783: score=1.0000, ratio=14.955x, retained=100.00%, answer='KFCHW TZZOJ FXHUQ RRQQN NFKTH'
+RULER vt/8192/4850 autocache-50x: score=1.0000, ratio=51.299x, retained=100.00%, answer='KFCHW TZZOJ FXHUQ RRQQN NFKTH'
+RULER vt/8192/4850 autocache-70x: score=1.0000, ratio=71.773x, retained=100.00%, answer='KFCHW TZZOJ FXHUQ RRQQN NFKTH'
+RULER niah_multivalue/8192/5113 783: score=1.0000, ratio=14.851x, retained=100.00%, answer=':\n\n1. **5673599**\n2. **2927455**\n3. **4794319**\n4. **7166651**'
+RULER niah_multivalue/8192/5113 autocache-50x: score=1.0000, ratio=51.069x, retained=100.00%, answer=':\n\n1. **5673599**  \n2. **2927455**  \n3. **4794319**  \n4. **7166651**  \n\nThese numbers are explicitly labeled as "special magic numbers for jumpy-shoe-horn" in the text.'
+RULER niah_multivalue/8192/5113 autocache-70x: score=1.0000, ratio=71.449x, retained=100.00%, answer=':\n\n1. **5673599**\n2. **2927455**\n3. **4794319**\n4. **7166651**\n\nThese numbers are explicitly mentioned in the text and are referred to as "special magic numbers for jumpy-shoe-horn."'
+RULER niah_multikey_3/8192/5931 783: score=1.0000, ratio=15.117x, retained=100.00%, answer=':\n\n**e97e87d1-dab9-4ef8-8e86-fc951d89bcdf**'
+RULER niah_multikey_3/8192/5931 autocache-50x: score=1.0000, ratio=51.199x, retained=100.00%, answer=':\n\n**e97e87d1-dab9-4ef8-8e86-fc951d89bcdf**'
+RULER niah_multikey_3/8192/5931 autocache-70x: score=1.0000, ratio=71.802x, retained=100.00%, answer=':\n\n**e97e87d1-dab9-4ef8-8e86-fc951d89bcdf**'
+RULER niah_multiquery/8192/6158 783: score=1.0000, ratio=14.849x, retained=100.00%, answer='as follows:\n\n- **Obtainable-cabbage**: 9040224  \n- **Soft-revitalization**: 7724393  \n- **Wiry-charity**: 8098909  \n- **Lopsided-almond**: 2240929  \n\nThese numbers are explicitly mentioned in the text and are referred to as "special magic numbers."'
+RULER niah_multiquery/8192/6158 autocache-50x: score=1.0000, ratio=51.068x, retained=100.00%, answer='as follows:\n\n- **Obtainable-cabbage**: 9040224  \n- **Soft-revitalization**: 7724393  \n- **Wiry-charity**: 8098909  \n- **Lopsided-almond**: 2240929  \n\nThese numbers are explicitly mentioned in the text and are referred to as "special magic numbers" in different sections.'
+RULER niah_multiquery/8192/6158 autocache-70x: score=1.0000, ratio=71.449x, retained=100.00%, answer='as follows:\n\n- **Obtainable-cabbage**: 9040224  \n- **Soft-revitalization**: 7724393  \n- **Wiry-charity**: 8098909  \n- **Lopsided-almond**: 2240929  \n\nThese numbers are embedded in the text and are referred to as "special magic numbers" in the context of the narrative.'
+RULER niah_single_1/16384/470 783: score=1.0000, ratio=15.482x, retained=100.00%, answer=':\n\n**5437118**'
+RULER niah_single_1/16384/470 autocache-50x: score=1.0000, ratio=52.311x, retained=100.00%, answer=':\n\n**5437118**\n\nThis number is explicitly stated in the text as:\n\n> "One of the special magic numbers for daily-minnow is: 5437118."\n\nSo, the answer is **5437118**.'
+RULER niah_single_1/16384/470 autocache-70x: score=1.0000, ratio=73.216x, retained=100.00%, answer=':\n\n**5437118**'
+RULER niah_multikey_2/8192/655 783: score=1.0000, ratio=15.058x, retained=100.00%, answer='**9911288**.'
+RULER niah_multikey_2/8192/655 autocache-50x: score=1.0000, ratio=51.100x, retained=100.00%, answer='**9911288**.'
+RULER niah_multikey_2/8192/655 autocache-70x: score=1.0000, ratio=71.471x, retained=100.00%, answer='**9911288**.'
+RULER fwe/16384/1434 783: score=1.0000, ratio=15.422x, retained=100.00%, answer='lsjjsg, mlqbzu, and knujiz.'
+RULER fwe/16384/1434 autocache-50x: score=0.6667, ratio=51.195x, retained=100.00%, answer='lsjjsg, mlqbzu, and nejitv.'
+RULER fwe/16384/1434 autocache-70x: score=0.6667, ratio=71.565x, retained=100.00%, answer='lsjjsg, mlqbzu, and nejitv.'
+RULER qa_1/16384/1968 783: score=1.0000, ratio=15.256x, retained=100.00%, answer='Pac-12 Conference'
+RULER qa_1/16384/1968 autocache-50x: score=1.0000, ratio=51.087x, retained=100.00%, answer='Pac-12 Conference'
+RULER qa_1/16384/1968 autocache-70x: score=1.0000, ratio=71.500x, retained=100.00%, answer='The teams in southern California play in the Pac-12 Conference.'
+RULER niah_single_3/16384/2301 783: score=1.0000, ratio=15.503x, retained=100.00%, answer=':\n\n**cca1b45c-1fdd-480a-85f1-861954f90429**'
+RULER niah_single_3/16384/2301 autocache-50x: score=1.0000, ratio=51.103x, retained=100.00%, answer=':\n\n**cca1b45c-1fdd-480a-85f1-861954f90429**'
+RULER niah_single_3/16384/2301 autocache-70x: score=1.0000, ratio=71.512x, retained=100.00%, answer=':\n\n**cca1b45c-1fdd-480a-85f1-861954f90429**'
+RULER niah_multikey_1/16384/2959 783: score=1.0000, ratio=15.508x, retained=100.00%, answer='**7452434**.'
+RULER niah_multikey_1/16384/2959 autocache-50x: score=1.0000, ratio=51.101x, retained=100.00%, answer='**7452434**.'
+RULER niah_multikey_1/16384/2959 autocache-70x: score=1.0000, ratio=71.517x, retained=100.00%, answer='**7452434**.'
+RULER niah_single_2/16384/3093 783: score=1.0000, ratio=15.500x, retained=100.00%, answer='**3846949**.'
+RULER niah_single_2/16384/3093 autocache-50x: score=1.0000, ratio=51.100x, retained=100.00%, answer='**3846949**.'
+RULER niah_single_2/16384/3093 autocache-70x: score=1.0000, ratio=71.520x, retained=100.00%, answer='**3846949**.'
+RULER cwe/8192/3862 783: score=0.8000, ratio=15.188x, retained=100.00%, answer='1. mitten  \n2. refrigerator  \n3. dinosaur  \n4. possession  \n5. driveway  \n6. fringe  \n7. anybody  \n8. transaction  \n9. refrigerator  \n10. mitten'
+RULER cwe/8192/3862 autocache-50x: score=0.8000, ratio=51.099x, retained=100.00%, answer='1. mitten  \n2. refrigerator  \n3. dinosaur  \n4. fringe  \n5. possession  \n6. transaction  \n7. driveway  \n8. anybody  \n9. refrigerator  \n10. refrigerator'
+RULER cwe/8192/3862 autocache-70x: score=0.8000, ratio=71.495x, retained=100.00%, answer='1. mitten  \n2. refrigerator  \n3. dinosaur  \n4. fringe  \n5. driveway  \n6. possession  \n7. transaction  \n8. anybody  \n9. refrigerator  \n10. refrigerator  \n\n(Note: "refrigerator" appears multiple times, so it is counted as one of the top words.)'
+RULER qa_2/16384/4459 783: score=0.0000, ratio=15.398x, retained=100.00%, answer='Captain of the Yeomen of the Guard'
+RULER qa_2/16384/4459 autocache-50x: score=0.0000, ratio=51.100x, retained=100.00%, answer='Captain of the Yeomen of the Guard'
+RULER qa_2/16384/4459 autocache-70x: score=0.0000, ratio=71.509x, retained=100.00%, answer='Captain of the Yeomen of the Guard'
+RULER vt/16384/4826 783: score=1.0000, ratio=15.537x, retained=100.00%, answer='FGTMC WBUBM LMCPP HALXS LQPQT'
+RULER vt/16384/4826 autocache-50x: score=1.0000, ratio=51.715x, retained=100.00%, answer='FGTMC WBUBM LMCPP HALXS LQPQT'
+RULER vt/16384/4826 autocache-70x: score=1.0000, ratio=72.470x, retained=100.00%, answer='FGTMC WBUBM LMCPP HALXS LQPQT'
+RULER niah_multivalue/16384/5164 783: score=1.0000, ratio=15.508x, retained=100.00%, answer=':\n\n1. **8229768**\n2. **2803501**\n3. **3247055**\n4. **1137194**\n\nThese numbers are explicitly mentioned in the text and are referred to as "special magic numbers for roomy-hound."'
+RULER niah_multivalue/16384/5164 autocache-50x: score=1.0000, ratio=51.102x, retained=100.00%, answer=':\n\n1. **8229768**\n2. **2803501**\n3. **3247055**\n4. **1137194**'
+RULER niah_multivalue/16384/5164 autocache-70x: score=1.0000, ratio=71.521x, retained=100.00%, answer=':\n\n1. **8229768**\n2. **2803501**\n3. **3247055**\n4. **1137194**\n\nThese numbers are explicitly mentioned in the text and are referred to as "special magic numbers for roomy-hound."'
+RULER niah_multikey_3/8192/5843 783: score=1.0000, ratio=15.104x, retained=100.00%, answer=':\n\n**4916c9a3-898b-4ebc-aa00-baead647d1ee**'
+RULER niah_multikey_3/8192/5843 autocache-50x: score=1.0000, ratio=51.189x, retained=100.00%, answer=': **4916c9a3-898b-4ebc-aa00-baead647d1ee**.'
+RULER niah_multikey_3/8192/5843 autocache-70x: score=1.0000, ratio=71.766x, retained=100.00%, answer=':\n\n**4916c9a3-898b-4ebc-aa00-baead647d1ee**'
+RULER niah_multiquery/16384/6154 783: score=1.0000, ratio=15.508x, retained=100.00%, answer='as follows:\n\n- **Breakable-conference**: 1517756  \n- **Whispering-stepdaughter**: 8446596  \n- **Poor-buffet**: 3806047  \n- **Faulty-omelet**: 5900455  \n\nThese numbers are explicitly mentioned in the text and are referred to as "special magic numbers" in different contexts.'
+RULER niah_multiquery/16384/6154 autocache-50x: score=1.0000, ratio=51.098x, retained=100.00%, answer=':\n\n- **Breakable-conference**: 1517756  \n- **Whispering-stepdaughter**: 8446596  \n- **Poor-buffet**: 3806047  \n- **Faulty-omelet**: 5900455  \n\nThese numbers are embedded in the text and are referenced in different sections.'
+RULER niah_multiquery/16384/6154 autocache-70x: score=1.0000, ratio=71.520x, retained=100.00%, answer='as follows:\n\n- **Breakable-conference**: 1517756  \n- **Whispering-stepdaughter**: 8446596  \n- **Poor-buffet**: 3806047  \n- **Faulty-omelet**: 5900455  \n\nThese numbers are embedded in the text and are referenced in different sections. They are likely used as placeholders or for specific internal purposes within the context of the text.'
+LongBench 2wikimqa/11 783: score=0.3750, ratio=14.520x, retained=100.00%, answer='The paternal grandmother of Marie of Brabant, Queen of France, was Marie of Hohenstaufen.'
+LongBench 2wikimqa/11 autocache-50x: score=0.3750, ratio=51.054x, retained=100.00%, answer='The paternal grandmother of Marie of Brabant, Queen of France, was Marie of Hohenstaufen.'
+LongBench 2wikimqa/11 autocache-70x: score=0.2500, ratio=71.450x, retained=100.00%, answer='The paternal grandmother of Marie of Brabant, Queen of France, was Marie of Artois.'
+LongBench hotpotqa/31 783: score=0.2353, ratio=15.441x, retained=100.00%, answer='Spider9 was founded in 2011 by the head of the A123 Systems subsidiary of Wanxiang Group.'
+LongBench hotpotqa/31 autocache-50x: score=0.2222, ratio=51.087x, retained=100.00%, answer='Spider9 was founded in 2011 by the head of the subsidiary of Wanxiang Group named A123 Systems.'
+LongBench hotpotqa/31 autocache-70x: score=0.0000, ratio=71.513x, retained=100.00%, answer='Spider9 was founded in 2011 by the head of the subsidiary of Wanxiang Group called Wangxiang Qiaochao.'
+LongBench triviaqa/27 783: score=0.6667, ratio=13.890x, retained=100.00%, answer='River Trent'
+LongBench triviaqa/27 autocache-50x: score=0.0952, ratio=51.034x, retained=100.00%, answer='The advance south into England by Bonnie Prince Charlie in 1745 reached approximately as far as the Swarkestone Bridge on the River Trent.'
+LongBench triviaqa/27 autocache-70x: score=0.6667, ratio=71.406x, retained=100.00%, answer='River Trent'
+LongBench multifieldqa_en/118 783: score=0.4000, ratio=14.993x, retained=100.00%, answer='The tail distributions of price returns follow power-law functions.'
+LongBench multifieldqa_en/118 autocache-50x: score=0.4000, ratio=51.076x, retained=100.00%, answer='The tail distributions of price returns follow power-law functions.'
+LongBench multifieldqa_en/118 autocache-70x: score=0.4000, ratio=71.465x, retained=100.00%, answer='The tail distributions of price returns follow power-law functions.'
+LongBench musique/114 783: score=0.0500, ratio=15.454x, retained=100.00%, answer='The Mara Region is named after the Mara River, which flows through it. The Mara River is a tributary of the Talek River, which in turn flows into the Lake Victoria. Therefore, the country that has a body of water inspiring the name of the Mara Region is Tanzania.'
+LongBench musique/114 autocache-50x: score=0.0417, ratio=51.096x, retained=100.00%, answer='The country that has a body of water that was inspiration for the name of the Mara Region is Tanzania. The Mara River, which flows through the Mara Region, is a significant body of water in the area. The name "Mara" is derived from the Maasai word for "river," highlighting the river\'s importance to the region\'s geography and culture.'
+LongBench musique/114 autocache-70x: score=0.0299, ratio=71.517x, retained=100.00%, answer='The country that has a body of water that was inspiration for the name of the Mara Region is Tanzania. The Mara River, which flows through the Mara Region, is a significant body of water in Tanzania. The name "Mara" is derived from the Mara River, which is a major river in the region. The Mara River is known for its role in the Great Migration of wildebeest and zebra, and it is a key feature of the Mara Triangle, which'
+LongBench qasper/144 783: score=0.1270, ratio=13.825x, retained=100.00%, answer='The dataset contains sentences collected from daily newspapers of the year 2015-2016. It has three major classes: Person (PER), Location (LOC), and Organization (ORG). The dataset is in standard CoNLL-2003 IO format. The dataset is divided into three parts with 64% for training, 16% for development, and 20% for testing. The exact number of sentences or words is not'
+LongBench qasper/144 autocache-50x: score=0.1852, ratio=51.033x, retained=100.00%, answer='The dataset contains three major classes: Person (PER), Location (LOC), and Organization (ORG). The dataset is divided into three parts with 64%, 16%, and 20% of the total dataset into training set, development set, and test set respectively. The exact number of entities is not specified in the provided text.'
+LongBench qasper/144 autocache-70x: score=0.1600, ratio=71.403x, retained=100.00%, answer='The dataset contains sentences collected from daily newspapers of the year 2015-2016. It includes three major classes: Person (PER), Location (LOC), and Organization (ORG). The dataset is in the standard CoNLL-2003 IO format. The exact number of sentences or words is not specified in the provided text.'
+cuda:0 peak allocated=9.92 GiB, reserved=10.21 GiB
+cuda:1 peak allocated=9.91 GiB, reserved=10.22 GiB
+RULER (26 cases): BF16=87.31
+  783: score=86.92, relative=99.56, substring=88.46, ratio=15.237x, retained=100.00%, mean codec=0.529s
+  autocache-50x: score=85.64, relative=98.09, substring=88.46, ratio=51.230x, retained=100.00%, mean codec=13.361s
+  autocache-70x: score=85.64, relative=98.09, substring=88.46, ratio=71.696x, retained=100.00%, mean codec=12.763s
+RULER requested 8192 (13 cases): BF16=83.85
+  783: score=83.08, relative=99.08, substring=84.62, ratio=14.946x, retained=100.00%, mean codec=0.378s
+  autocache-50x: score=83.08, relative=99.08, substring=84.62, ratio=51.166x, retained=100.00%, mean codec=9.966s
+  autocache-70x: score=83.08, relative=99.08, substring=84.62, ratio=71.593x, retained=100.00%, mean codec=9.012s
+RULER requested 16384 (13 cases): BF16=90.77
+  783: score=90.77, relative=100.00, substring=92.31, ratio=15.410x, retained=100.00%, mean codec=0.661s
+  autocache-50x: score=88.21, relative=97.18, substring=92.31, ratio=51.267x, retained=100.00%, mean codec=15.778s
+  autocache-70x: score=88.21, relative=97.18, substring=92.31, ratio=71.755x, retained=100.00%, mean codec=15.732s
+LongBench (6 cases): BF16=32.38
+  783: score=30.90, relative=95.43, substring=66.67, ratio=14.995x, retained=100.00%, mean codec=0.454s
+  autocache-50x: score=21.99, relative=67.91, substring=66.67, ratio=51.076x, retained=100.00%, mean codec=10.467s
+  autocache-70x: score=25.11, relative=77.55, substring=50.00, ratio=71.482x, retained=100.00%, mean codec=9.832s
+----- run-main/comparison.log -----
+Verified 32 replays with all document positions present for 783, autocache-50x, autocache-70x.
+Matched 32 prompt, answer, and cap hashes against the reference manifest.
+BF16 score agrees on 32/32 cases
+BF16 first_token agrees on 32/32 cases
+BF16 text agrees on 32/32 cases
+RULER (26 cases), BF16=87.3077
+  783: score=86.9231, relative=99.5595, ratio=15.2372x, substring=88.46%, first_token=26/26
+  autocache-50x: score=85.6410, relative=98.0910, ratio=51.2302x, substring=88.46%, first_token=24/26
+  autocache-70x: score=85.6410, relative=98.0910, ratio=71.6957x, substring=88.46%, first_token=25/26
+LongBench (6 cases), BF16=32.3787
+  783: score=30.8991, relative=95.4304, ratio=14.9950x, substring=66.67%, first_token=6/6
+  autocache-50x: score=21.9885, relative=67.9106, ratio=51.0756x, substring=66.67%, first_token=5/6
+  autocache-70x: score=25.1086, relative=77.5468, ratio=71.4822x, substring=50.00%, first_token=6/6
+RULER retrieval (16 cases), BF16=100.0000
+  783: score=100.0000, relative=100.0000, ratio=15.2573x, substring=100.00%, first_token=16/16
+  autocache-50x: score=100.0000, relative=100.0000, ratio=51.2386x, substring=100.00%, first_token=14/16
+  autocache-70x: score=100.0000, relative=100.0000, ratio=71.7150x, substring=100.00%, first_token=16/16
+RULER with at least 12,000 document tokens (10 cases), BF16=90.0000
+  783: score=90.0000, relative=100.0000, ratio=15.4674x, substring=90.00%, first_token=10/10
+  autocache-50x: score=86.6667, relative=96.2963, ratio=51.2942x, substring=90.00%, first_token=9/10
+  autocache-70x: score=86.6667, relative=96.2963, ratio=71.7904x, substring=90.00%, first_token=9/10
+Mean seconds excluding the first case. Maximum and timeout count use every case.
+  783: encode=0.258, restore=0.250, codec=0.508, save+load=0.420, total=15.082, max=30.601, over_60=0
+  autocache-50x: encode=8.530, restore=4.180, codec=12.710, save+load=0.116, total=27.499, max=50.199, over_60=0
+  autocache-70x: encode=10.976, restore=1.002, codec=11.978, save+load=0.096, total=26.679, max=47.593, over_60=0

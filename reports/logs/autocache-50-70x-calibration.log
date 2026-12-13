@@ -1,0 +1,81 @@
+----- model.log -----
+Verified and staged model-00001-of-00005.safetensors
+Verified and staged model-00002-of-00005.safetensors
+Verified and staged model-00003-of-00005.safetensors
+Verified and staged model-00004-of-00005.safetensors
+Verified and staged model-00005-of-00005.safetensors
+----- calibration.log -----
+austen.txt: sha256=3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75 https://www.gutenberg.org/cache/epub/1342/pg1342.txt
+darwin.txt: sha256=362142cb7c6f90850477520cfe2a62fe423ae92ea8eb6d9cd8b30ddb39de60b9 https://www.gutenberg.org/cache/epub/1228/pg1228.txt
+melville.txt: sha256=b5e88b71a1cda068e9ab1d94344c9d932338ba6da1a66def97a1aecd9cfcc87d https://www.gutenberg.org/cache/epub/2701/pg2701.txt
+argparse.py.txt: sha256=3f9d1478513251602ca62b935f9f8c8513ac8ec9508a827b29d1aedaac19ffe5 https://raw.githubusercontent.com/python/cpython/v3.13.5/Lib/argparse.py
+han.txt: sha256=ed422e10c16c19af7ca7b09ca0320012e60776b3d7cb054769b8f7d9a19aea7d https://www.gutenberg.org/cache/epub/23950/pg23950.txt
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:05<00:21,  5.31s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:10<00:15,  5.30s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:15<00:10,  5.19s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:19<00:04,  4.79s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:21<00:00,  3.60s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:21<00:00,  4.27s/it]
+Loaded torch.float16 model in 23.74s
+Decoder layers by device: {'cuda:0': 18, 'cuda:1': 18}
+Model parameter devices: ['cuda:0', 'cuda:1'], attention: benchmark_grouped_sdpa
+Sensitivity austen.txt@2048: 5.88s
+Sensitivity melville.txt@8192: 2.51s
+Sensitivity han.txt@8192: 2.50s
+Sensitivity independent records 473: 2.48s
+Sensitivity independent records 4421: 2.50s
+K and V sensitivity gains by layer
+Layer 01 K 0.6262 V 0.5581
+Layer 02 K 0.5965 V 0.5581
+Layer 03 K 0.5893 V 0.5581
+Layer 04 K 0.6616 V 0.6260
+Layer 05 K 0.6387 V 0.6397
+Layer 06 K 0.8860 V 0.6565
+Layer 07 K 0.6126 V 0.5596
+Layer 08 K 0.8682 V 1.0093
+Layer 09 K 0.8779 V 0.9828
+Layer 10 K 0.7959 V 0.9870
+Layer 11 K 0.8756 V 1.0476
+Layer 12 K 0.9704 V 0.8609
+Layer 13 K 0.9662 V 0.9021
+Layer 14 K 0.8716 V 0.9250
+Layer 15 K 0.9938 V 0.9036
+Layer 16 K 0.9260 V 0.8716
+Layer 17 K 0.9348 V 1.0130
+Layer 18 K 0.8983 V 0.8702
+Layer 19 K 0.9285 V 0.8484
+Layer 20 K 0.9834 V 0.9771
+Layer 21 K 0.9872 V 1.0375
+Layer 22 K 1.0378 V 1.0403
+Layer 23 K 1.0435 V 1.1453
+Layer 24 K 1.0313 V 1.1009
+Layer 25 K 1.0313 V 1.2313
+Layer 26 K 0.9255 V 1.2749
+Layer 27 K 0.8812 V 1.3273
+Layer 28 K 0.8327 V 1.3009
+Layer 29 K 1.0060 V 1.2355
+Layer 30 K 0.9556 V 1.4246
+Layer 31 K 0.9903 V 1.4486
+Layer 32 K 0.9930 V 1.4158
+Layer 33 K 0.9985 V 1.4481
+Layer 34 K 1.1004 V 1.4891
+Layer 35 K 1.1142 V 1.4264
+Layer 36 K 0.9074 V 1.2093
+Dictionary austen.txt@2048: 4096 tokens, 3.54s
+Dictionary darwin.txt@4096: 6144 tokens, 5.45s
+Dictionary melville.txt@8192: 6144 tokens, 5.49s
+Dictionary argparse.py.txt@2048: 6144 tokens, 5.46s
+Dictionary han.txt@8192: 6144 tokens, 5.49s
+Dictionary darwin.txt@24576: 6144 tokens, 5.48s
+Dictionary independent records 473: 6144 tokens, 5.45s
+Dictionary independent records 1387: 6144 tokens, 5.49s
+Dictionary independent records 4421: 6144 tokens, 5.60s
+Group 1: 26606 rows, r=1280, energy 93.51%, 1.25s
+Group 2: 26606 rows, r=1280, energy 88.96%, 1.14s
+Group 3: 26606 rows, r=1280, energy 90.35%, 1.15s
+Group 4: 26606 rows, r=1280, energy 90.22%, 1.16s
+Group 5: 26606 rows, r=1280, energy 89.75%, 1.12s
+Group 6: 26606 rows, r=1280, energy 89.62%, 1.15s
+/tmp/kv-autocache.eUrtan/assets.pt: 94393385 bytes

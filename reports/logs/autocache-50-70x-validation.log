@@ -1,0 +1,60 @@
+----- run-main/verify-unit.log -----
+test_prediction_inverts_int8_wrap_and_segment_boundaries (test_autocache.AutoCacheTests.test_prediction_inverts_int8_wrap_and_segment_boundaries) ... ok
+test_rans_retains_values_at_chunk_and_band_boundaries (test_autocache.AutoCacheTests.test_rans_retains_values_at_chunk_and_band_boundaries) ... ok
+test_serialized_cache_restores_norms_rope_and_all_original_positions (test_autocache.AutoCacheTests.test_serialized_cache_restores_norms_rope_and_all_original_positions) ... ok
+test_decode_rejects_a_limit_that_differs_from_the_saved_baseline (test_benchmark.BenchmarkTests.test_decode_rejects_a_limit_that_differs_from_the_saved_baseline) ... ok
+test_first_answer_uses_restored_cache (test_benchmark.BenchmarkTests.test_first_answer_uses_restored_cache) ... ok
+test_grouped_sdpa_and_preallocated_prefill_agree_with_standard_sdpa (test_benchmark.BenchmarkTests.test_grouped_sdpa_and_preallocated_prefill_agree_with_standard_sdpa) ... ok
+test_hidden_only_observer_receives_prompt_in_order (test_benchmark.BenchmarkTests.test_hidden_only_observer_receives_prompt_in_order) ... ok
+test_match_rules_distinguish_exact_substring_and_partial (test_benchmark.BenchmarkTests.test_match_rules_distinguish_exact_substring_and_partial) ... ok
+test_prefill_observer_gets_full_prompt_copies_with_chunked_prefill (test_benchmark.BenchmarkTests.test_prefill_observer_gets_full_prompt_copies_with_chunked_prefill) ... ok
+test_question_and_generated_tokens_follow_the_restored_document_positions (test_benchmark.BenchmarkTests.test_question_and_generated_tokens_follow_the_restored_document_positions) ... ok
+test_ragged_masks_keep_repeats_and_the_original_rope_positions (test_benchmark.BenchmarkTests.test_ragged_masks_keep_repeats_and_the_original_rope_positions) ... ok
+test_grouped_attention_matches_full_causal_scores (test_compress.CompressorTests.test_grouped_attention_matches_full_causal_scores) ... ok
+test_two_bit_codes_match_existing_byte_layout (test_compress.CompressorTests.test_two_bit_codes_match_existing_byte_layout) ... ok
+test_asset_and_payload_restore_original_token_and_rotary_positions (test_dckv_autocache.DCKVAutoCacheTests.test_asset_and_payload_restore_original_token_and_rotary_positions) ... ok
+test_context_differences_round_trip_across_wraps_and_boundaries (test_dckv_autocache.DCKVAutoCacheTests.test_context_differences_round_trip_across_wraps_and_boundaries) ... ok
+test_serialized_predictions_restore_original_rope_positions (test_full_length_dckv.FullLengthDCKVTests.test_serialized_predictions_restore_original_rope_positions) ... ok
+test_fresh_decoder_restores_sinks_and_absolute_rope_positions (test_full_length_kvtc.FullLengthKVTCTests.test_fresh_decoder_restores_sinks_and_absolute_rope_positions) ... ok
+test_serialized_factors_restore_every_position_with_a_fresh_decoder (test_full_length_xkv.FullLengthXKVTests.test_serialized_factors_restore_every_position_with_a_fresh_decoder) ... ok
+test_cuda_packing_matches_cpu_for_strided_latent_bands (test_kvtc.KVTCCodecTests.test_cuda_packing_matches_cpu_for_strided_latent_bands) ... ok
+test_deflate_decodes_to_the_same_centroids (test_kvtc.KVTCCodecTests.test_deflate_decodes_to_the_same_centroids) ... ok
+test_fresh_decoder_restores_every_position_and_exact_tokens (test_kvtc.KVTCCodecTests.test_fresh_decoder_restores_every_position_and_exact_tokens) ... ok
+test_rate_distortion_dp_counts_the_scale_and_can_drop_a_block (test_kvtc.KVTCCodecTests.test_rate_distortion_dp_counts_the_scale_and_can_drop_a_block) ... ok
+test_shared_kv_head_reserves_positions_for_its_queries (test_kvtc.KVTCCodecTests.test_shared_kv_head_reserves_positions_for_its_queries) ... ok
+test_all_positions_and_exact_anchors_with_residual_svd (test_svd.SVDCodecTests.test_all_positions_and_exact_anchors_with_residual_svd) ... ok
+test_bit_allocation_preserves_rank_and_budget (test_svd.SVDCodecTests.test_bit_allocation_preserves_rank_and_budget) ... ok
+test_block_centers_preserve_constant_and_partial_blocks (test_svd.SVDCodecTests.test_block_centers_preserve_constant_and_partial_blocks) ... ok
+test_generation_cache_uses_restored_tensor_storage (test_svd.SVDCodecTests.test_generation_cache_uses_restored_tensor_storage) ... ok
+test_all_positions_survive_serialization (test_transform.TransformCodecTests.test_all_positions_survive_serialization) ... ok
+test_constant_and_partial_coefficient_groups (test_transform.TransformCodecTests.test_constant_and_partial_coefficient_groups) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 3.748s
+
+OK
+----- device-order.log -----
+Parallel two-device encoding matches serial payloads, layer order and BF16 sinks.
+----- package-final-check.log -----
+autocache-50x/compress.py, 27390 bytes, SHA-256 0f4ccbb422e8c2dc07b39d8ba834defd167bbf09e5e21637a02361567dacc9ae
+autocache-50x/assets.pt, 94393385 bytes, SHA-256 1411c1007dd65c8d0d25024a8c2fa1fa8b1c24a548aef3c6e952f385b8cff15e
+autocache-70x/compress.py, 27396 bytes, SHA-256 380cd0548a53168176ff8c83e1b00ea032ac017a1bac86c14cd564dfbb7be3b9
+autocache-70x/assets.pt, 94393385 bytes, SHA-256 1411c1007dd65c8d0d25024a8c2fa1fa8b1c24a548aef3c6e952f385b8cff15e
+----- geometry/encode.log -----
+autocache-50x 4096 tokens, 603979776 to 11839013 bytes, 51.0161x, encode 4.611s
+autocache-70x 4096 tokens, 603979776 to 8464485 bytes, 71.3546x, encode 3.530s
+autocache-50x 8193 tokens, 1208107008 to 23653797 bytes, 51.0745x, encode 6.444s
+autocache-70x 8193 tokens, 1208107008 to 16915089 bytes, 71.4219x, encode 13.988s
+autocache-50x 16384 tokens, 2415919104 to 47290543 bytes, 51.0867x, encode 16.108s
+autocache-70x 16384 tokens, 2415919104 to 33791399 bytes, 71.4951x, encode 27.111s
+----- geometry/decode.log -----
+autocache-50x 4096 tokens, model-free restore 2.280s, 36 full BF16 layers and exact sinks
+autocache-70x 4096 tokens, model-free restore 0.613s, 36 full BF16 layers and exact sinks
+autocache-50x 8193 tokens, model-free restore 3.276s, 36 full BF16 layers and exact sinks
+autocache-70x 8193 tokens, model-free restore 0.810s, 36 full BF16 layers and exact sinks
+autocache-50x 16384 tokens, model-free restore 5.165s, 36 full BF16 layers and exact sinks
+autocache-70x 16384 tokens, model-free restore 1.557s, 36 full BF16 layers and exact sinks
+autocache-50x/compress.py: 27390 bytes, SHA-256 0f4ccbb422e8c2dc07b39d8ba834defd167bbf09e5e21637a02361567dacc9ae
+autocache-50x/assets.pt: 94393385 bytes, SHA-256 1411c1007dd65c8d0d25024a8c2fa1fa8b1c24a548aef3c6e952f385b8cff15e
+autocache-70x/compress.py: 27396 bytes, SHA-256 380cd0548a53168176ff8c83e1b00ea032ac017a1bac86c14cd564dfbb7be3b9
+autocache-70x/assets.pt: 94393385 bytes, SHA-256 1411c1007dd65c8d0d25024a8c2fa1fa8b1c24a548aef3c6e952f385b8cff15e

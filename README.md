@@ -9,6 +9,14 @@
 - PDF 所列排名門檻為 Performance 95，通過門檻後依壓縮率排序。官方 RTX 5090 的單筆時限為 60 秒，涵蓋 prefill、壓縮、序列化、解壓及生成。
 - `assets.pt` 包含以公開文本校準的固定投影、正規化係數、位寬表及公開的 Qwen3-8B KVzap 線性權重。解壓依賴序列化資料、固定參數與模型設定。PDF 的上限為 `compress.py` 1 MiB、`assets.pt` 100 MiB。 [KVzap 權重來源](https://huggingface.co/nvidia/KVzap-linear-Qwen3-8B)
 
+## AutoCache 50× 與 70× 全長候選
+
+兩個預算共用 90.02 MiB 的校準字典。壓縮端逆轉 RoPE，依 head 敏感度調整尺度，再做聯合投影、係數預測、均勻量化與熵編碼。前四個 sink 精確保留，解壓恢復所有原始位置。RULER 與 LongBench 都以 #783 同批對照。 [實測與繳交方法](reports/autocache-50-70x.md) · [套件匯出工具](package_autocache.py)
+
+```sh
+CUDA_VISIBLE_DEVICES=0,1 sh benchmark_autocache.sh "$(mktemp -d)" Qwen3-8B
+```
+
 ## 約 100× DCKV 與 AutoCache 全長候選
 
 每六層使用聯合 K/V 字典。離線以 Qwen3-8B 續寫 logits 蒸餾投影與重建矩陣。壓縮端先逆轉 RoPE，再選字典或文件內線性組合、均勻量化與 DEFLATE 熵編碼。前四個 sink 保留原始 BF16，解壓以相同位置還原全部文件 token。繳交檔是候選目錄內的 `compress.py` 和 90.16 MiB 的 `assets.pt`。 [繳交包](submissions/dckv-autocache-100x) · [成績、時間與校準方法](reports/dckv-autocache-100x.md)
