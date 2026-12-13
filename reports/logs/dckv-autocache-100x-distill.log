@@ -1,0 +1,48 @@
+----- train.log -----
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:05<00:21,  5.43s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:10<00:16,  5.35s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:16<00:11,  5.53s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:20<00:05,  5.05s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:22<00:00,  3.77s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:22<00:00,  4.46s/it]
+Loaded torch.float16 model in 24.69s
+Decoder layers by device: {'cuda:0': 18, 'cuda:1': 18}
+Model parameter devices: ['cuda:0', 'cuda:1'], attention: benchmark_grouped_sdpa
+austen.txt: sha256=3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75 https://www.gutenberg.org/cache/epub/1342/pg1342.txt
+darwin.txt: sha256=362142cb7c6f90850477520cfe2a62fe423ae92ea8eb6d9cd8b30ddb39de60b9 https://www.gutenberg.org/cache/epub/1228/pg1228.txt
+melville.txt: sha256=b5e88b71a1cda068e9ab1d94344c9d932338ba6da1a66def97a1aecd9cfcc87d https://www.gutenberg.org/cache/epub/2701/pg2701.txt
+argparse.py.txt: sha256=3f9d1478513251602ca62b935f9f8c8513ac8ec9508a827b29d1aedaac19ffe5 https://raw.githubusercontent.com/python/cpython/v3.13.5/Lib/argparse.py
+han.txt: sha256=ed422e10c16c19af7ca7b09ca0320012e60776b3d7cb054769b8f7d9a19aea7d https://www.gutenberg.org/cache/epub/23950/pg23950.txt
+step 01 austen.txt: T=2048, KL=0.62915, MSE=0.43706, coefficients=910.4 B/token, 18.16s
+step 02 records: T=2048, KL=0.43773, MSE=0.22936, coefficients=917.2 B/token, 3.19s
+step 03 melville.txt: T=2048, KL=1.53674, MSE=0.43949, coefficients=913.4 B/token, 3.21s
+step 04 argparse.py.txt: T=2048, KL=0.45922, MSE=0.46207, coefficients=913.4 B/token, 3.22s
+step 05 records: T=2048, KL=1.40446, MSE=0.22993, coefficients=908.6 B/token, 3.18s
+step 06 austen.txt: T=2048, KL=0.28259, MSE=0.46885, coefficients=908.9 B/token, 3.29s
+step 07 darwin.txt: T=2048, KL=0.22918, MSE=0.40625, coefficients=912.1 B/token, 3.33s
+step 08 records: T=2048, KL=0.52477, MSE=0.23759, coefficients=895.8 B/token, 3.22s
+step 09 argparse.py.txt: T=2048, KL=0.47789, MSE=0.43219, coefficients=904.4 B/token, 3.03s
+step 10 han.txt: T=2048, KL=1.32311, MSE=0.48687, coefficients=897.8 B/token, 3.24s
+step 11 records: T=2048, KL=0.51547, MSE=0.22877, coefficients=911.1 B/token, 3.19s
+step 12 darwin.txt: T=2048, KL=0.19634, MSE=0.47417, coefficients=905.0 B/token, 3.45s
+step 13 melville.txt: T=2048, KL=0.09541, MSE=0.44643, coefficients=909.9 B/token, 3.25s
+step 14 records: T=2048, KL=0.57939, MSE=0.23627, coefficients=901.0 B/token, 3.13s
+step 15 han.txt: T=2048, KL=1.07469, MSE=0.48498, coefficients=897.8 B/token, 3.29s
+step 16 austen.txt: T=2048, KL=0.36782, MSE=0.47397, coefficients=916.3 B/token, 3.27s
+step 17 records: T=2048, KL=0.20122, MSE=0.24184, coefficients=903.5 B/token, 3.15s
+step 18 melville.txt: T=2048, KL=0.14546, MSE=0.45291, coefficients=909.2 B/token, 3.01s
+step 19 argparse.py.txt: T=2048, KL=0.48497, MSE=0.46980, coefficients=904.1 B/token, 3.17s
+step 20 records: T=2048, KL=0.56611, MSE=0.24174, coefficients=911.2 B/token, 3.21s
+step 21 austen.txt: T=2048, KL=2.04325, MSE=0.49139, coefficients=902.1 B/token, 3.35s
+step 22 darwin.txt: T=2048, KL=0.20945, MSE=0.45110, coefficients=914.9 B/token, 3.27s
+step 23 records: T=2048, KL=0.14439, MSE=0.23932, coefficients=909.1 B/token, 3.02s
+step 24 argparse.py.txt: T=2048, KL=0.15288, MSE=0.48107, coefficients=894.2 B/token, 2.84s
+step 25 han.txt: T=2048, KL=0.37951, MSE=0.49038, coefficients=900.0 B/token, 3.20s
+step 26 records: T=2048, KL=0.29941, MSE=0.24334, coefficients=902.9 B/token, 3.17s
+step 27 darwin.txt: T=2048, KL=0.38660, MSE=0.43742, coefficients=910.5 B/token, 3.26s
+step 28 melville.txt: T=2048, KL=0.31894, MSE=0.45952, coefficients=912.6 B/token, 3.00s
+step 29 records: T=2048, KL=0.43401, MSE=0.24746, coefficients=906.4 B/token, 3.22s
+step 30 han.txt: T=2048, KL=0.31053, MSE=0.47002, coefficients=902.1 B/token, 2.98s
+/tmp/kv-dckv100.XizQgb/distilled-assets.pt: 94543949 bytes

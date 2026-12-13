@@ -1,0 +1,119 @@
+----- pilot2.log -----
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:05<00:20,  5.07s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:10<00:16,  5.34s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:15<00:10,  5.30s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:20<00:04,  4.86s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:21<00:00,  3.64s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:21<00:00,  4.30s/it]
+Loaded torch.float16 model in 23.83s
+Decoder layers by device: {'cuda:0': 18, 'cuda:1': 18}
+Model parameter devices: ['cuda:0', 'cuda:1'], attention: benchmark_grouped_sdpa
+longbench.zip: sha256=cb45b11a4133c6bc1d6a44b0f8e701335ff1e543195db1103472e575857f7f64 https://huggingface.co/datasets/zai-org/LongBench/resolve/main/data.zip
+RULER niah_single_1/8192/157 (7851+40 tokens): 783=14.945x, fixed640=149.029x, adapted=120.900x, distilled=120.211x, BF16=1.0000, prefill=7.429s
+RULER niah_multikey_2/8192/757 (9325+42 tokens): 783=15.059x, fixed640=102.197x, adapted=102.461x, distilled=102.499x, BF16=1.0000, prefill=8.580s
+RULER niah_single_3/8192/2060 (8055+40 tokens): 783=14.991x, fixed640=100.937x, adapted=100.938x, distilled=100.975x, BF16=1.0000, prefill=7.072s
+RULER niah_multikey_1/8192/2803 (7510+42 tokens): 783=14.851x, fixed640=101.267x, adapted=101.268x, distilled=101.281x, BF16=1.0000, prefill=6.568s
+RULER vt/8192/4850 (7884+67 tokens): 783=14.955x, fixed640=127.619x, adapted=112.967x, distilled=112.283x, BF16=1.0000, prefill=6.902s
+RULER niah_multivalue/8192/5113 (7516+47 tokens): 783=14.854x, fixed640=100.665x, adapted=100.667x, distilled=100.675x, BF16=1.0000, prefill=6.573s
+RULER niah_multiquery/8192/6158 (7510+79 tokens): 783=14.851x, fixed640=101.306x, adapted=101.307x, distilled=101.331x, BF16=1.0000, prefill=6.596s
+RULER niah_multivalue/16384/5164 (15979+43 tokens): 783=15.509x, fixed640=101.183x, adapted=101.183x, distilled=101.157x, BF16=1.0000, prefill=17.883s
+LongBench 2wikimqa/11 (5693+27 tokens): 783=14.522x, fixed640=101.947x, adapted=101.948x, distilled=101.917x, BF16=0.3750, prefill=4.583s
+LongBench hotpotqa/31 (15282+34 tokens): 783=15.442x, fixed640=101.827x, adapted=101.828x, distilled=101.811x, BF16=0.2105, prefill=16.861s
+LongBench triviaqa/27 (4376+1389 tokens): 783=13.890x, fixed640=100.575x, adapted=100.577x, distilled=100.555x, BF16=0.6667, prefill=3.389s
+cuda:0 peak allocated=10.02 GiB, reserved=10.36 GiB
+cuda:1 peak allocated=10.01 GiB, reserved=10.31 GiB
+RULER niah_single_1/8192/157 783: score=1.0000, ratio=14.945x, retained=100.00%, answer=':\n\n**5679639**'
+RULER niah_single_1/8192/157 fixed640: score=1.0000, ratio=149.029x, retained=100.00%, answer=':\n\n**5679639**'
+RULER niah_single_1/8192/157 adapted: score=1.0000, ratio=120.900x, retained=100.00%, answer=':\n\n**5679639**'
+RULER niah_single_1/8192/157 distilled: score=1.0000, ratio=120.211x, retained=100.00%, answer=':\n\n**5679639**'
+RULER niah_multikey_2/8192/757 783: score=1.0000, ratio=15.059x, retained=100.00%, answer='**2189767**.'
+RULER niah_multikey_2/8192/757 fixed640: score=0.0000, ratio=102.197x, retained=100.00%, answer='**1459527**.'
+RULER niah_multikey_2/8192/757 adapted: score=0.0000, ratio=102.461x, retained=100.00%, answer='**1459527**.'
+RULER niah_multikey_2/8192/757 distilled: score=1.0000, ratio=102.499x, retained=100.00%, answer='**2189767**.'
+RULER niah_single_3/8192/2060 783: score=1.0000, ratio=14.991x, retained=100.00%, answer=':\n\n**3f87e362-cf8d-446a-bc2c-bb0ddd334cc7**'
+RULER niah_single_3/8192/2060 fixed640: score=1.0000, ratio=100.937x, retained=100.00%, answer=':\n\n**3f87e362-cf8d-446a-bc2c-bb0ddd334cc7**'
+RULER niah_single_3/8192/2060 adapted: score=1.0000, ratio=100.938x, retained=100.00%, answer=':\n\n**3f87e362-cf8d-446a-bc2c-bb0ddd334cc7**'
+RULER niah_single_3/8192/2060 distilled: score=1.0000, ratio=100.975x, retained=100.00%, answer=":\n\n**3f87e362-cf8d-446a-bc2c-bb0ddd334cc7**\n\nThis UUID is explicitly stated in the text under the section discussing the App Store and the App Store's impact on programmers and startups."
+RULER niah_multikey_1/8192/2803 783: score=1.0000, ratio=14.851x, retained=100.00%, answer='**2944497**.'
+RULER niah_multikey_1/8192/2803 fixed640: score=1.0000, ratio=101.267x, retained=100.00%, answer='**2944497**.'
+RULER niah_multikey_1/8192/2803 adapted: score=1.0000, ratio=101.268x, retained=100.00%, answer='**2944497**.'
+RULER niah_multikey_1/8192/2803 distilled: score=1.0000, ratio=101.281x, retained=100.00%, answer='**2944497**.'
+RULER vt/8192/4850 783: score=1.0000, ratio=14.955x, retained=100.00%, answer='KFCHW TZZOJ FXHUQ RRQQN NFKTH'
+RULER vt/8192/4850 fixed640: score=0.0000, ratio=127.619x, retained=100.00%, answer='Q\n\n \n\nOkay, I need to find all variables that are assigned the value . Let. Let me start by. \n\n\n\nOkay,.'
+RULER vt/8192/4850 adapted: score=1.0000, ratio=112.967x, retained=100.00%, answer='KFCHW TZZOJ FXHUQ RRQQN NFKTH'
+RULER vt/8192/4850 distilled: score=1.0000, ratio=112.283x, retained=100.00%, answer='KFCHW TZZOJ FXHUQ RRQQN NFKTH'
+RULER niah_multivalue/8192/5113 783: score=1.0000, ratio=14.854x, retained=100.00%, answer=':\n\n1. **5673599**\n2. **2927455**\n3. **4794319**\n4. **7166651**'
+RULER niah_multivalue/8192/5113 fixed640: score=0.7500, ratio=100.665x, retained=100.00%, answer=':\n\n1. **5673599** – Mentioned in the text as one of the special magic numbers, this number is associated with the context of the text, and it is likely a unique number that or is a unique identifier. The number is mentioned in the text as a special magic number for j.\n\n2.\n\n3. **2927455** – Another special magic number mentioned in the text.\n\n4. **479439** – Another special magic number mentioned in the text.\n\n5. **7166651** – Another special magic number mentioned in'
+RULER niah_multivalue/8192/5113 adapted: score=0.7500, ratio=100.667x, retained=100.00%, answer=':\n\n1. **5673599** – Mentioned in the text as one of the special magic numbers, this number is associated with the context of the text, and it is likely a unique number that or is a unique identifier. The number is mentioned in the text as a special magic number for j.\n\n2.\n\n3. **2927455** – Another special magic number mentioned in the text.\n\n4. **479439** – Another special magic number mentioned in the text.\n\n5. **7166651** – Another special magic number mentioned in'
+RULER niah_multivalue/8192/5113 distilled: score=1.0000, ratio=100.675x, retained=100.00%, answer=':\n\n1. **5673599**  \n2. **2927455**  \n3. **4794319**  \n4. **7166651**  \n\nThese numbers are explicitly referenced in the text as "special magic numbers for jumpy-shoe-horn."'
+RULER niah_multiquery/8192/6158 783: score=1.0000, ratio=14.851x, retained=100.00%, answer='as follows:\n\n- **Obtainable-cabbage**: 9040224  \n- **Soft-revitalization**: 7724393  \n- **Wiry-charity**: 8098909  \n- **Lopsided-almond**: 2240929  \n\nThese numbers are explicitly mentioned in the text and are referred to as "special magic numbers."'
+RULER niah_multiquery/8192/6158 fixed640: score=1.0000, ratio=101.306x, retained=100.00%, answer=':\n\n- **Obtainable-cabbage**: 9040224\n- **Soft-revitalization**: 7724393\n- **Wiry-charity**: 8098909\n- **Lopsided-almond**: 2240929\n\nThese numbers are the unique identifiers for each of the special magic numbers mentioned in the text, and they are the magic numbers that.'
+RULER niah_multiquery/8192/6158 adapted: score=1.0000, ratio=101.307x, retained=100.00%, answer=':\n\n- **Obtainable-cabbage**: 9040224\n- **Soft-revitalization**: 7724393\n- **Wiry-charity**: 8098909\n- **Lopsided-almond**: 2240929\n\nThese numbers are the unique identifiers for each of the special magic numbers mentioned in the text, and they are the magic numbers that.'
+RULER niah_multiquery/8192/6158 distilled: score=0.7500, ratio=101.331x, retained=100.00%, answer='as follows:\n\n1. **Obtainable-cabbage**: 904024\n2. **Soft-revitalization**: 7724393\n3. **Wiry-charity**: 8098909\n4. **Lopsided-almond**: 2240929\n\nThese numbers are mentioned in the text as special magic numbers associated with the respective terms.'
+RULER niah_multivalue/16384/5164 783: score=1.0000, ratio=15.509x, retained=100.00%, answer=':\n\n1. **8229768**\n2. **2803501**\n3. **3247055**\n4. **1137194**\n\nThese numbers are explicitly mentioned in the text and are referred to as "special magic numbers for roomy-hound."'
+RULER niah_multivalue/16384/5164 fixed640: score=0.7500, ratio=101.183x, retained=100.00%, answer=':\n\n1. **8229768** – This number is explicitly mentioned in the context of a "special magic number for roomy-hound" in the text. It appears in the section discussing the "magic numbers" related to the "roomy-hound".\n\n2. **2803501** – Another "special magic number for roomy-hound" is mentioned, likely referring to a specific identifier or code within the text.\n\n3. **3247055** – A third "special magic number for roomy-hound" is referenced, possibly indicating a unique code'
+RULER niah_multivalue/16384/5164 adapted: score=0.7500, ratio=101.183x, retained=100.00%, answer=':\n\n1. **8229768** – This number is explicitly mentioned in the context of a "special magic number for roomy-hound" in the text. It appears in the section discussing the "magic numbers" related to the "roomy-hound".\n\n2. **2803501** – Another "special magic number for roomy-hound" is mentioned, likely referring to a specific identifier or code within the text.\n\n3. **3247055** – A third "special magic number for roomy-hound" is referenced, possibly indicating a unique code'
+RULER niah_multivalue/16384/5164 distilled: score=1.0000, ratio=101.157x, retained=100.00%, answer=':\n\n1. **8229768**  \n2. **2803501**  \n3. **3247055**  \n4. **1137194**  \n\nThese numbers are referenced in the text as "special magic numbers for roomy-hound," and they appear in different parts of the text.'
+LongBench 2wikimqa/11 783: score=0.3750, ratio=14.522x, retained=100.00%, answer='The paternal grandmother of Marie of Brabant, Queen of France, was Marie of Hohenstaufen.'
+LongBench 2wikimqa/11 fixed640: score=0.0615, ratio=101.947x, retained=100.00%, answer='The query is asking for the **paternal grandmother** of Marie of France, but the provided text does not mention this. However, it seems there **no relevant information**. \n\nThe user might be confused about the context. The user might be asking about the **paternal grandmother** of a different person, but the text does not contain any information related.\n</think>\n\nThe user is asking about the **paternal grandmother** of a different person. However, it seems there'
+LongBench 2wikimqa/11 adapted: score=0.0615, ratio=101.948x, retained=100.00%, answer='The query is asking for the **paternal grandmother** of Marie of France, but the provided text does not mention this. However, it seems there **no relevant information**. \n\nThe user might be confused about the context. The user might be asking about the **paternal grandmother** of a different person, but the text does not contain any information related.\n</think>\n\nThe user is asking about the **paternal grandmother** of a different person. However, it seems there'
+LongBench 2wikimqa/11 distilled: score=0.0645, ratio=101.917x, retained=100.00%, answer='The paternal grandmother of Marie of Brabant, Queen of France, is **Margaret of Flanders**. \n\nMarie of Brabant was the daughter of **Louis of France** (the son of King Philip III of France) and **Margaret of Flanders**. Margaret of Flanders was the daughter of **Robert III, Duke of Burgundy**, and **Margaret of France** (the daughter of King Philip III of France). Thus, Margaret of Flanders'
+LongBench hotpotqa/31 783: score=0.2353, ratio=15.442x, retained=100.00%, answer='Spider9 was founded in 2011 by the head of the A123 Systems subsidiary of Wanxiang Group.'
+LongBench hotpotqa/31 fixed640: score=0.0000, ratio=101.827x, retained=100.00%, answer='**Answer:**\n\nBased the provided documents, we can infer that **Spider9** was founded in 2011 by the head of **Wanxiang Group**. However, based on the context, the correct answer to the question is likely referring to **Spider9** as a company, but the user might have intended to ask about a different company. Given the information, the answer is about the **Wanxiang Group**. \n\n**Final Answer'
+LongBench hotpotqa/31 adapted: score=0.0000, ratio=101.828x, retained=100.00%, answer='**Answer:**\n\nBased the provided documents, we can infer that **Spider9** was founded in 2011 by the head of **Wanxiang Group**. However, based on the context, the correct answer to the question is likely referring to **Spider9** as a company, but the user might have intended to ask about a different company. Given the information, the answer is about the **Wanxiang Group**. \n\n**Final Answer'
+LongBench hotpotqa/31 distilled: score=0.0000, ratio=101.811x, retained=100.00%, answer="Spider9 was founded in 2011 by the head of the **Wanxiang Group's subsidiary, Wanxiang Capital**."
+LongBench triviaqa/27 783: score=0.6667, ratio=13.890x, retained=100.00%, answer='River Trent'
+LongBench triviaqa/27 fixed640: score=0.0000, ratio=100.575x, retained=100.00%, answer='The answer to the question is: **Swarkestone Bridge**.'
+LongBench triviaqa/27 adapted: score=0.0000, ratio=100.577x, retained=100.00%, answer='The answer to the question is: **Swarkestone Bridge**.'
+LongBench triviaqa/27 distilled: score=0.0952, ratio=100.555x, retained=100.00%, answer='The advance south into England by Bonnie Prince Charlie in 1745 reached approximately as far as the Swarkestone Bridge on the **River Trent**.'
+cuda:0 peak allocated=10.02 GiB, reserved=10.36 GiB
+cuda:1 peak allocated=10.01 GiB, reserved=10.31 GiB
+RULER (8 cases): BF16=100.00
+  783: score=100.00, relative=100.00, substring=100.00, ratio=15.059x, retained=100.00%, mean codec=0.427s
+  fixed640: score=68.75, relative=68.75, substring=75.00, ratio=107.490x, retained=100.00%, mean codec=6.362s
+  adapted: score=81.25, relative=81.25, substring=87.50, ratio=104.354x, retained=100.00%, mean codec=8.351s
+  distilled: score=96.88, relative=96.88, substring=100.00, ratio=104.241x, retained=100.00%, mean codec=8.250s
+RULER requested 8192 (7 cases): BF16=100.00
+  783: score=100.00, relative=100.00, substring=100.00, ratio=14.934x, retained=100.00%, mean codec=0.370s
+  fixed640: score=67.86, relative=67.86, substring=71.43, ratio=109.449x, retained=100.00%, mean codec=5.575s
+  adapted: score=82.14, relative=82.14, substring=85.71, ratio=105.301x, retained=100.00%, mean codec=7.404s
+  distilled: score=96.43, relative=96.43, substring=100.00, ratio=105.162x, retained=100.00%, mean codec=7.318s
+RULER requested 16384 (1 cases): BF16=100.00
+  783: score=100.00, relative=100.00, substring=100.00, ratio=15.509x, retained=100.00%, mean codec=0.773s
+  fixed640: score=75.00, relative=75.00, substring=100.00, ratio=101.183x, retained=100.00%, mean codec=11.080s
+  adapted: score=75.00, relative=75.00, substring=100.00, ratio=101.183x, retained=100.00%, mean codec=14.034s
+  distilled: score=100.00, relative=100.00, substring=100.00, ratio=101.157x, retained=100.00%, mean codec=13.842s
+LongBench (3 cases): BF16=41.74
+  783: score=42.57, relative=101.98, substring=66.67, ratio=14.941x, retained=100.00%, mean codec=0.459s
+  fixed640: score=2.05, relative=4.91, substring=0.00, ratio=101.635x, retained=100.00%, mean codec=6.955s
+  adapted: score=2.05, relative=4.91, substring=0.00, ratio=101.637x, retained=100.00%, mean codec=9.568s
+  distilled: score=5.33, relative=12.76, substring=33.33, ratio=101.616x, retained=100.00%, mean codec=8.940s
+----- pilot2-summary.log -----
+Verified 11 replays with all document positions present for 783, fixed640, adapted, distilled.
+RULER (8 cases), BF16=100.0000
+  783: score=100.0000, relative=100.0000, ratio=15.0586x, substring=100.00%, first_token=8/8
+  fixed640: score=68.7500, relative=68.7500, ratio=107.4903x, substring=75.00%, first_token=6/8
+  adapted: score=81.2500, relative=81.2500, ratio=104.3538x, substring=87.50%, first_token=7/8
+  distilled: score=96.8750, relative=96.8750, ratio=104.2412x, substring=100.00%, first_token=8/8
+LongBench (3 cases), BF16=41.7398
+  783: score=42.5654, relative=101.9780, ratio=14.9413x, substring=66.67%, first_token=3/3
+  fixed640: score=2.0513, relative=4.9145, ratio=101.6352x, substring=0.00%, first_token=0/3
+  adapted: score=2.0513, relative=4.9145, ratio=101.6366x, substring=0.00%, first_token=0/3
+  distilled: score=5.3251, relative=12.7580, ratio=101.6156x, substring=33.33%, first_token=2/3
+RULER retrieval (7 cases), BF16=100.0000
+  783: score=100.0000, relative=100.0000, ratio=15.0715x, substring=100.00%, first_token=7/7
+  fixed640: score=78.5714, relative=78.5714, ratio=105.4337x, substring=85.71%, first_token=6/7
+  adapted: score=78.5714, relative=78.5714, ratio=103.3789x, substring=85.71%, first_token=6/7
+  distilled: score=96.4286, relative=96.4286, ratio=103.3259x, substring=100.00%, first_token=7/7
+RULER with at least 12,000 document tokens (1 cases), BF16=100.0000
+  783: score=100.0000, relative=100.0000, ratio=15.5088x, substring=100.00%, first_token=1/1
+  fixed640: score=75.0000, relative=75.0000, ratio=101.1826x, substring=100.00%, first_token=1/1
+  adapted: score=75.0000, relative=75.0000, ratio=101.1832x, substring=100.00%, first_token=1/1
+  distilled: score=100.0000, relative=100.0000, ratio=101.1573x, substring=100.00%, first_token=1/1
+Mean seconds excluding the first case. Maximum and timeout count use every case.
+  783: encode=0.213, restore=0.204, codec=0.417, save+load=0.343, total=12.838, max=27.694, over_60=0
+  fixed640: encode=5.732, restore=0.540, codec=6.272, save+load=0.064, total=21.612, max=44.719, over_60=0
+  adapted: encode=7.813, restore=0.537, codec=8.350, save+load=0.064, total=23.579, max=47.672, over_60=0
+  distilled: encode=7.577, restore=0.541, codec=8.118, save+load=0.065, total=21.806, max=41.429, over_60=0

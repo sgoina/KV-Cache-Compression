@@ -39,7 +39,10 @@ def verify(directory):
 
 
 def compare_reference(rows, path):
-    reference = read_json(path)
+    if path.suffix == ".jsonl":
+        reference = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    else:
+        reference = read_json(path)
     for current, previous in zip(rows, reference, strict=True):
         if (current["name"], current["sha256"]) != (previous["name"], previous["sha256"]):
             raise ValueError(f"Reference prompt, answer, or cap changed for {current['name']}")

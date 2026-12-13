@@ -1,0 +1,103 @@
+----- run-heldout/benchmark.log -----
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:05<00:21,  5.45s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:10<00:16,  5.41s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:16<00:10,  5.31s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:20<00:04,  4.87s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:21<00:00,  3.65s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:21<00:00,  4.34s/it]
+Loaded torch.float16 model in 24.31s
+Decoder layers by device: {'cuda:0': 18, 'cuda:1': 18}
+Model parameter devices: ['cuda:0', 'cuda:1'], attention: benchmark_grouped_sdpa
+longbench.zip: sha256=cb45b11a4133c6bc1d6a44b0f8e701335ff1e543195db1103472e575857f7f64 https://huggingface.co/datasets/zai-org/LongBench/resolve/main/data.zip
+RULER niah_single_1/8192/326 (7851+40 tokens): 783=14.945x, dckv-autocache-100x=120.286x, BF16=1.0000, prefill=7.475s
+RULER niah_multikey_2/8192/837 (9312+46 tokens): 783=15.056x, dckv-autocache-100x=101.738x, BF16=1.0000, prefill=8.548s
+RULER niah_multikey_1/8192/2779 (7510+40 tokens): 783=14.851x, dckv-autocache-100x=101.295x, BF16=1.0000, prefill=6.662s
+RULER vt/8192/4686 (7880+67 tokens): 783=14.953x, dckv-autocache-100x=112.354x, BF16=1.0000, prefill=6.902s
+RULER niah_multivalue/8192/5448 (7504+41 tokens): 783=14.850x, dckv-autocache-100x=100.647x, BF16=1.0000, prefill=6.583s
+RULER niah_multiquery/8192/6200 (7507+73 tokens): 783=14.851x, dckv-autocache-100x=101.172x, BF16=1.0000, prefill=6.662s
+RULER qa_1/16384/1985 (15694+42 tokens): 783=15.480x, dckv-autocache-100x=101.828x, BF16=1.0000, prefill=17.736s
+RULER niah_multivalue/16384/5122 (15979+43 tokens): 783=15.509x, dckv-autocache-100x=101.154x, BF16=1.0000, prefill=18.048s
+LongBench 2wikimqa/132 (5521+30 tokens): 783=14.459x, dckv-autocache-100x=102.272x, BF16=0.2727, prefill=4.501s
+LongBench hotpotqa/52 (15190+24 tokens): 783=15.430x, dckv-autocache-100x=101.435x, BF16=0.1667, prefill=17.055s
+LongBench triviaqa/113 (5229+419 tokens): 783=14.326x, dckv-autocache-100x=102.516x, BF16=1.0000, prefill=4.178s
+LongBench multifieldqa_en/26 (9388+28 tokens): 783=15.073x, dckv-autocache-100x=101.219x, BF16=0.5161, prefill=8.798s
+LongBench musique/85 (16249+24 tokens): 783=15.534x, dckv-autocache-100x=101.640x, BF16=0.2000, prefill=18.604s
+LongBench qasper/85 (5373+21 tokens): 783=14.401x, dckv-autocache-100x=101.973x, BF16=0.1481, prefill=4.307s
+cuda:0 peak allocated=9.92 GiB, reserved=10.24 GiB
+cuda:1 peak allocated=9.90 GiB, reserved=10.17 GiB
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:05<00:20,  5.23s/it]
+Loading checkpoint shards:  40%|████      | 2/5 [00:10<00:15,  5.28s/it]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:15<00:10,  5.27s/it]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:20<00:04,  4.94s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:21<00:00,  3.70s/it]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:21<00:00,  4.35s/it]
+Loaded torch.float16 model in 24.14s
+Decoder layers by device: {'cuda:0': 18, 'cuda:1': 18}
+Model parameter devices: ['cuda:0', 'cuda:1'], attention: benchmark_grouped_sdpa
+RULER niah_single_1/8192/326 783: score=1.0000, ratio=14.945x, retained=100.00%, answer=':\n\n**8113787**'
+RULER niah_single_1/8192/326 dckv-autocache-100x: score=1.0000, ratio=120.286x, retained=100.00%, answer=':\n\n**8113787**'
+RULER niah_multikey_2/8192/837 783: score=1.0000, ratio=15.056x, retained=100.00%, answer='**2885616**.'
+RULER niah_multikey_2/8192/837 dckv-autocache-100x: score=1.0000, ratio=101.738x, retained=100.00%, answer='**2885616**.'
+RULER niah_multikey_1/8192/2779 783: score=1.0000, ratio=14.851x, retained=100.00%, answer='**6219779**.'
+RULER niah_multikey_1/8192/2779 dckv-autocache-100x: score=1.0000, ratio=101.295x, retained=100.00%, answer='**6219779**.'
+RULER vt/8192/4686 783: score=1.0000, ratio=14.953x, retained=100.00%, answer='QSXRN GLAYY XHYTH WELIV QUHCU'
+RULER vt/8192/4686 dckv-autocache-100x: score=1.0000, ratio=112.354x, retained=100.00%, answer='QSXRN GLAYY XHYTH WELIV QUHCU'
+RULER niah_multivalue/8192/5448 783: score=1.0000, ratio=14.850x, retained=100.00%, answer=':\n\n1. **2342843**\n2. **7221581**\n3. **1633429**\n4. **4720687**\n\nThese numbers are explicitly referred to in the text as "special magic numbers for glossy-critic."'
+RULER niah_multivalue/8192/5448 dckv-autocache-100x: score=1.0000, ratio=100.647x, retained=100.00%, answer=':\n\n1. **2342843**  \n2. **7221581**  \n3. **1633429**  \n4. **4720687**  \n\nThese numbers are referenced in the text as "special magic numbers for glossy-critic," and they appear in different contexts, such as when discussing the impact of Apple\'s policies on programmers or when discussing the importance of certain technologies or strategies in startups.'
+RULER niah_multiquery/8192/6200 783: score=1.0000, ratio=14.851x, retained=100.00%, answer='as follows:\n\n- **Phobic-warlock**: 9131572  \n- **Furtive-wonder**: 1327658  \n- **Erect-million**: 9821696  \n- **Lowly-spade**: 7024901  \n\nThese numbers are explicitly mentioned in the text and are referred to as "special magic numbers" for each of the specified terms.'
+RULER niah_multiquery/8192/6200 dckv-autocache-100x: score=1.0000, ratio=101.172x, retained=100.00%, answer=':\n\n- **Phobic-warlock**: 9131572\n- **Furtive-wonder**: 1327658\n- **Erect-million**: 9821696\n- **Lowly-spade**: 7024901\n\nThese numbers are mentioned in the context of the text, and they are referred to as "special magic numbers" in the passage.'
+RULER qa_1/16384/1985 783: score=0.0000, ratio=15.480x, retained=100.00%, answer='Pick TV'
+RULER qa_1/16384/1985 dckv-autocache-100x: score=0.0000, ratio=101.828x, retained=100.00%, answer='Sky Travel was replaced by Sky+ Travel.'
+RULER niah_multivalue/16384/5122 783: score=1.0000, ratio=15.509x, retained=100.00%, answer=':\n\n1. **2696860**\n2. **5962567**\n3. **9517619**\n4. **2294615**\n\nThese numbers are explicitly mentioned in the text as "one of the special magic numbers for detailed-mandate."'
+RULER niah_multivalue/16384/5122 dckv-autocache-100x: score=1.0000, ratio=101.154x, retained=100.00%, answer=':\n\n1. **2696860**  \n2. **5962567**  \n3. **9517619**  \n4. **2294615**  \n\nThese numbers are referenced in the text as "special magic numbers for detailed-mandate," and they appear in different parts of the text, often in the context of specific discussions or examples.'
+LongBench 2wikimqa/132 783: score=0.2222, ratio=14.459x, retained=100.00%, answer="The Women's Suffrage Journal was established first. It was founded in 1870 by Lydia Becker and Jessie Boucherett. Mostar magazine began publishing in March 2005."
+LongBench 2wikimqa/132 dckv-autocache-100x: score=0.1224, ratio=102.272x, retained=100.00%, answer="The **Women's Suffrage Journal** was established first. \n\nThe **Women's Suffrage Journal** was founded in 1874 by **Elizabeth Wolstenholme Elton** and **Martha Ogilvie** in the UK. It was a key publication in the women's suffrage movement.\n\nThe **Mostar (Magazine)**, on the other hand, was established much later. It is a **Bosnian** magazine that began publication"
+LongBench hotpotqa/52 783: score=0.1667, ratio=15.430x, retained=100.00%, answer='Yes, Stanley Elkin and Anne Tyler are both from the United States.'
+LongBench hotpotqa/52 dckv-autocache-100x: score=0.0000, ratio=101.435x, retained=100.00%, answer='No, Stanley Elkin and Anne Tyler are not from the same country. Stanley Elkin was an American author, while Anne Tyler is also an American author. Both were born in the United States, but they are not the same person. Stanley Elkin passed away in 1995, and Anne Tyler is still alive as of the latest information.'
+LongBench triviaqa/113 783: score=0.8000, ratio=14.326x, retained=100.00%, answer='Christ Church College'
+LongBench triviaqa/113 dckv-autocache-100x: score=0.0000, ratio=102.516x, retained=100.00%, answer='Cardinal College'
+LongBench multifieldqa_en/26 783: score=0.5161, ratio=15.073x, retained=100.00%, answer='The study focuses on ultracold neutral plasmas formed via kinetic rate processes from state-selected Rydberg gases, particularly emphasizing molecular ultracold plasmas.'
+LongBench multifieldqa_en/26 dckv-autocache-100x: score=0.1290, ratio=101.219x, retained=100.00%, answer='The study focuses on ultracold neutral plasmas formed from molecular Rydberg gases, specifically those that evolve from spontaneous electron impact ionization and subsequent expansion. These plasmas are characterized by their low temperatures and the unique dynamics of their formation and evolution, including the role of Rydberg states in the ionization process and the resulting plasma properties.'
+LongBench musique/85 783: score=0.0556, ratio=15.534x, retained=100.00%, answer='The company that published *Starship Command* was Acornsoft. According to the documents, Acornsoft ceased to operate as a separate company upon the departure of David Johnson-Davies in January 1986. Therefore, the year the company that published *Starship Command* ended is **1986**.'
+LongBench musique/85 dckv-autocache-100x: score=0.0000, ratio=101.640x, retained=100.00%, answer="The company that published *Starship Command* is not explicitly mentioned in the provided documents. However, based on the context and the information given, it is likely referring to **Acornsoft**, which was a software company that published various titles, including *Starship Command*. The documents mention that **Acornsoft** was involved in publishing games for the BBC Micro and other platforms. \n\nSince the documents do not provide a specific year for the end of Acornsoft's operations"
+LongBench qasper/85 783: score=0.1739, ratio=14.401x, retained=100.00%, answer='The imbalance in the analyzed corpora is significant, with men representing 65% of the speakers and accounting for more than 75% of the total speech time. Women make up only 33.16% of the speakers and 22.57% of the total speech time, highlighting a clear disparity in gender representation.'
+LongBench qasper/85 dckv-autocache-100x: score=0.1176, ratio=101.973x, retained=100.00%, answer='The imbalance in the analyzed corpora is significant. In the training data, **men are overrepresented** compared to women. Specifically, **65% of the speakers in the data are men**, while only **35% are women**. This reflects a clear gender disparity in the representation of speakers in the data, which can influence the performance of the ASR systems.'
+cuda:0 peak allocated=9.59 GiB, reserved=9.96 GiB
+cuda:1 peak allocated=9.48 GiB, reserved=9.81 GiB
+RULER (8 cases): BF16=100.00
+  783: score=87.50, relative=87.50, substring=87.50, ratio=15.146x, retained=100.00%, mean codec=0.479s
+  dckv-autocache-100x: score=87.50, relative=87.50, substring=87.50, ratio=103.996x, retained=100.00%, mean codec=9.604s
+RULER requested 8192 (5 cases): BF16=100.00
+  783: score=100.00, relative=100.00, substring=100.00, ratio=14.891x, retained=100.00%, mean codec=0.352s
+  dckv-autocache-100x: score=100.00, relative=100.00, substring=100.00, ratio=106.759x, retained=100.00%, mean codec=7.436s
+RULER requested 16384 (3 cases): BF16=100.00
+  783: score=66.67, relative=66.67, substring=66.67, ratio=15.393x, retained=100.00%, mean codec=0.758s
+  dckv-autocache-100x: score=66.67, relative=66.67, substring=66.67, ratio=101.544x, retained=100.00%, mean codec=13.812s
+LongBench (6 cases): BF16=38.39
+  783: score=32.24, relative=83.97, substring=66.67, ratio=15.093x, retained=100.00%, mean codec=0.488s
+  dckv-autocache-100x: score=6.15, relative=16.02, substring=16.67, ratio=101.687x, retained=100.00%, mean codec=9.703s
+----- heldout-summary.log -----
+Verified 14 replays with all document positions present for 783, dckv-autocache-100x.
+Matched 14 prompt, answer, and cap hashes against the reference manifest.
+BF16 score agrees on 14/14 cases
+BF16 first_token agrees on 14/14 cases
+BF16 text agrees on 14/14 cases
+RULER (8 cases), BF16=100.0000
+  783: score=87.5000, relative=87.5000, ratio=15.1464x, substring=87.50%, first_token=7/8
+  dckv-autocache-100x: score=87.5000, relative=87.5000, ratio=103.9963x, substring=87.50%, first_token=7/8
+LongBench (6 cases), BF16=38.3945
+  783: score=32.2414, relative=83.9741, ratio=15.0929x, substring=66.67%, first_token=6/6
+  dckv-autocache-100x: score=6.1521, relative=16.0235, ratio=101.6874x, substring=16.67%, first_token=4/6
+RULER retrieval (6 cases), BF16=100.0000
+  783: score=100.0000, relative=100.0000, ratio=15.0821x, substring=100.00%, first_token=6/6
+  dckv-autocache-100x: score=100.0000, relative=100.0000, ratio=103.5276x, substring=100.00%, first_token=5/6
+RULER with at least 12,000 document tokens (2 cases), BF16=100.0000
+  783: score=50.0000, relative=50.0000, ratio=15.4948x, substring=50.00%, first_token=1/2
+  dckv-autocache-100x: score=50.0000, relative=50.0000, ratio=101.4869x, substring=50.00%, first_token=2/2
+Mean seconds excluding the first case. Maximum and timeout count use every case.
+  783: encode=0.237, restore=0.228, codec=0.465, save+load=0.410, total=14.817, max=28.510, over_60=0
+  dckv-autocache-100x: encode=8.804, restore=0.603, codec=9.407, save+load=0.072, total=25.358, max=46.013, over_60=0

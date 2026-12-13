@@ -73,7 +73,7 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--model", type=Path, default=Path("Qwen3-8B"))
     parser.add_argument("--seed", type=int, default=20261212)
-    parser.add_argument("--source-manifest", type=Path, help="keep the rows and full prompt hashes of an earlier run")
+    parser.add_argument("--source-manifest", type=Path, help="reuse earlier RULER rows from a JSON or JSONL manifest")
     args = parser.parse_args()
     if read_json(f"https://huggingface.co/api/datasets/{DATASET}")["sha"] != REVISION:
         raise ValueError("The RULER viewer dataset changed. Verify its source revision before sampling.")
@@ -83,7 +83,14 @@ def main():
             pending = [pool.submit(make_case, tokenizer, nominal, block, args.seed)
                        for nominal in (8192, 16384) for block in range(13)]
         else:
-            previous = json.loads(args.source_manifest.read_text(encoding="utf-8"))
+            manifest = args.source_manifest.read_text(encoding="utf-8")
+            if args.source_manifest.suffix == ".jsonl":
+                previous = [json.loads(line) for line in manifest.splitlines() if line.strip()]
+            else:
+                previous = json.loads(manifest)
+            previous = [row for row in previous if row.get("suite", "RULER") == "RULER"]
+            if not previous:
+                raise ValueError("The source manifest contains no RULER rows")
             pending = [pool.submit(fetch_case, tokenizer, case["nominal"], case["source"], case["row"])
                        for case in previous]
         cases = [sample.result() for sample in pending]
@@ -91,9 +98,10 @@ def main():
         for old, new in zip(previous, cases, strict=True):
             if (old["name"], old["sha256"]) != (new["name"], new["sha256"]):
                 raise ValueError(f"Rebuilding the boundary changed the full prompt for {old['name']}")
-    for nominal in (8192, 16384):
-        if {case["task"] for case in cases if case["nominal"] == nominal} != TASKS:
-            raise ValueError(f"Unexpected task coverage at {nominal}")
+    else:
+        for nominal in (8192, 16384):
+            if {case["task"] for case in cases if case["nominal"] == nominal} != TASKS:
+                raise ValueError(f"Unexpected task coverage at {nominal}")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(cases, ensure_ascii=False), encoding="utf-8")
     for case in cases:

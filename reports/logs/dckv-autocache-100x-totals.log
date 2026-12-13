@@ -1,0 +1,54 @@
+----- totals.log -----
+main
+BF16: pool=1.00000x ruler=1.0000x natural=1.0000x min=1.000x max=1.000x ruler_raw=87.30769 ruler_relative=100.00000 retrieval=100.00000 natural=32.37865 macro=77.00850
+783: pool=15.19848x ruler=15.2372x natural=14.9950x min=13.825x max=15.537x ruler_raw=86.92308 ruler_relative=99.55947 retrieval=100.00000 natural=30.89908 macro=76.41858
+dckv-autocache-100x: pool=104.11723x ruler=104.6164x natural=101.5322x min=100.531x max=128.266x ruler_raw=67.88462 ruler_relative=77.75330 retrieval=79.68750 natural=5.63346 macro=56.21252
+Ties 19, wins 0, losses 13
+cwe/8192/3840: #783 0.8000, DCKV 0.6000
+niah_multiquery/8192/6158: #783 1.0000, DCKV 0.7500
+niah_multikey_2/8192/655: #783 1.0000, DCKV 0.0000
+qa_1/16384/1968: #783 1.0000, DCKV 0.0000
+niah_multikey_1/16384/2959: #783 1.0000, DCKV 0.0000
+cwe/8192/3862: #783 0.8000, DCKV 0.3000
+niah_multikey_3/8192/5843: #783 1.0000, DCKV 0.0000
+2wikimqa/11: #783 0.3750, DCKV 0.0645
+hotpotqa/31: #783 0.2353, DCKV 0.0000
+triviaqa/27: #783 0.6667, DCKV 0.0952
+multifieldqa_en/118: #783 0.4000, DCKV 0.0606
+musique/114: #783 0.0500, DCKV 0.0000
+qasper/144: #783 0.1270, DCKV 0.1176
+heldout
+BF16: pool=1.00000x ruler=1.0000x natural=1.0000x min=1.000x max=1.000x ruler_raw=100.00000 ruler_relative=100.00000 retrieval=100.00000 natural=38.39452 macro=73.59765
+783: pool=15.12397x ruler=15.1464x natural=15.0929x min=14.326x max=15.534x ruler_raw=87.50000 ruler_relative=87.50000 retrieval=100.00000 natural=32.24144 macro=63.81776
+dckv-autocache-100x: pool=103.01810x ruler=103.9963x natural=101.6874x min=100.647x max=120.286x ruler_raw=87.50000 ruler_relative=87.50000 retrieval=100.00000 natural=6.15214 macro=52.63663
+Ties 8, wins 0, losses 6
+2wikimqa/132: #783 0.2222, DCKV 0.1224
+hotpotqa/52: #783 0.1667, DCKV 0.0000
+triviaqa/113: #783 0.8000, DCKV 0.0000
+multifieldqa_en/26: #783 0.5161, DCKV 0.1290
+musique/85: #783 0.0556, DCKV 0.0000
+qasper/85: #783 0.1739, DCKV 0.1176
+pooled
+BF16: pool=1.00000x ruler=1.0000x natural=1.0000x min=1.000x max=1.000x ruler_raw=90.29412 ruler_relative=100.00000 retrieval=100.00000 natural=35.38659 macro=75.97041
+783: pool=15.17719x ruler=15.2175x natural=15.0451x min=13.825x max=15.537x ruler_raw=87.05882 ruler_relative=96.41694 retrieval=100.00000 natural=31.57026 macro=72.58355
+dckv-autocache-100x: pool=103.80185x ruler=104.4820x natural=101.6118x min=100.531x max=128.266x ruler_raw=72.50000 ruler_relative=80.29316 retrieval=85.22727 natural=5.89280 macro=55.12421
+Ties 27, wins 0, losses 19
+cwe/8192/3840: #783 0.8000, DCKV 0.6000
+niah_multiquery/8192/6158: #783 1.0000, DCKV 0.7500
+niah_multikey_2/8192/655: #783 1.0000, DCKV 0.0000
+qa_1/16384/1968: #783 1.0000, DCKV 0.0000
+niah_multikey_1/16384/2959: #783 1.0000, DCKV 0.0000
+cwe/8192/3862: #783 0.8000, DCKV 0.3000
+niah_multikey_3/8192/5843: #783 1.0000, DCKV 0.0000
+2wikimqa/11: #783 0.3750, DCKV 0.0645
+hotpotqa/31: #783 0.2353, DCKV 0.0000
+triviaqa/27: #783 0.6667, DCKV 0.0952
+multifieldqa_en/118: #783 0.4000, DCKV 0.0606
+musique/114: #783 0.0500, DCKV 0.0000
+qasper/144: #783 0.1270, DCKV 0.1176
+2wikimqa/132: #783 0.2222, DCKV 0.1224
+hotpotqa/52: #783 0.1667, DCKV 0.0000
+triviaqa/113: #783 0.8000, DCKV 0.0000
+multifieldqa_en/26: #783 0.5161, DCKV 0.1290
+musique/85: #783 0.0556, DCKV 0.0000
+qasper/85: #783 0.1739, DCKV 0.1176
