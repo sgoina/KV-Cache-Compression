@@ -390,7 +390,7 @@ def _nbytes(packet):
 class KVCompressor:
     """Recover BF16 K/V for every original RoPE position using a fixed dictionary."""
 
-    target_ratio = 50
+    target_ratio = 70
     patch_share = 0.22
     patch_span = 4
     patch_importance = 0.50
@@ -398,8 +398,8 @@ class KVCompressor:
     per_token_key_norm = True
     key_norm_power = 0.8
     sensitivity_power = 1.0
-    mix_rank = 0
-    coefficient_coder = "ans"
+    mix_rank = 640
+    coefficient_coder = 'deflate'
     asset_path = Path(__file__).with_name("assets.pt")
 
     def __init__(self, model, tokenizer):
