@@ -1,0 +1,9 @@
+*.md text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.csv text eol=lf
+/submission/compress.py -text
+*.pt -text
+*.jsonl -text
+.gitattributes text eol=lf
+.gitignore text eol=lf

@@ -1,0 +1,1279 @@
+test,gpu,platform,id,kind,tokens,bf16,dm1u,autocache,dm1u_bytes,autocache_bytes
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/niah_single_1/8192/157,RULER,7851,1.0,1.0,1.0,1352260,15997095
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/niah_multikey_2/8192/757,RULER,9325,1.0,1.0,1.0,1612228,19239816
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/fwe/8192/1052,RULER,8031,1.0,1.0,1.0,1395716,16565203
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/qa_1/8192/1657,RULER,6037,0.0,0.0,0.0,1165700,12457785
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/niah_single_3/8192/2060,RULER,8055,1.0,1.0,1.0,1457924,16622781
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/niah_multikey_1/8192/2803,RULER,7510,1.0,1.0,1.0,1372740,15499325
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/niah_single_2/8192/3306,RULER,8033,1.0,1.0,1.0,1461764,16578493
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/cwe/8192/3840,RULER,11075,0.9,1.0,0.9,2795972,22845715
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/qa_2/8192/4007,RULER,6601,0.0,0.0,0.0,1249156,13629373
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/vt/8192/4850,RULER,7884,1.0,1.0,1.0,1515012,16207101
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/niah_multivalue/8192/5113,RULER,7516,1.0,1.0,1.0,1371524,15512061
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/niah_multikey_3/8192/5931,RULER,9618,1.0,1.0,1.0,2101572,19755689
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/niah_multiquery/8192/6158,RULER,7510,1.0,1.0,1.0,1368964,15499517
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/niah_single_1/16384/470,RULER,15651,1.0,1.0,1.0,2497796,31644263
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/niah_multikey_2/8192/655,RULER,9327,1.0,1.0,1.0,1605252,19242440
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/fwe/16384/1434,RULER,13920,1.0,0.6666666666666666,0.6666666666666666,2254468,28682537
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/qa_1/16384/1968,RULER,12548,1.0,1.0,1.0,2242884,25877949
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/niah_single_3/16384/2301,RULER,15940,1.0,1.0,1.0,2751620,32868808
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/niah_multikey_1/16384/2959,RULER,15979,1.0,1.0,1.0,2769988,32946952
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/niah_single_2/16384/3093,RULER,15914,1.0,1.0,1.0,2761412,32811517
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/cwe/8192/3862,RULER,11023,0.8,0.8,0.9,2788548,22736158
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/qa_2/16384/4459,RULER,14910,0.0,0.0,0.0,2676676,30745096
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/vt/16384/4826,RULER,16278,1.0,1.0,1.0,2806212,33192849
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/niah_multivalue/16384/5164,RULER,15979,1.0,1.0,1.0,2763268,32945405
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/niah_multikey_3/8192/5843,RULER,9565,1.0,1.0,1.0,2093316,19655529
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/niah_multiquery/16384/6154,RULER,15979,1.0,1.0,1.0,2760836,32944509
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/2wikimqa/11,other,5693,0.375,0.375,0.07142857142857142,1114628,11749753
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/hotpotqa/31,other,15282,0.21052631578947367,0.0,0.2222222222222222,2663876,31511571
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/triviaqa/27,other,4376,0.6666666666666666,0.6666666666666666,0.6666666666666666,886916,9037828
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/multifieldqa_en/118,other,8976,0.4,0.4,0.2,1528452,18520648
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/musique/114,other,15377,0.08,0.0,0.029850746268656716,2760900,31705213
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/main/qasper/144,other,4285,0.21052631578947367,0.12903225806451613,0.13114754098360656,804932,8849988
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/heldout/niah_single_1/8192/326,RULER,7851,1.0,1.0,1.0,1349508,15995623
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/heldout/niah_multikey_2/8192/837,RULER,9312,1.0,1.0,1.0,1605764,19211784
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/heldout/niah_multikey_1/8192/2779,RULER,7510,1.0,1.0,1.0,1376452,15499581
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/heldout/vt/8192/4686,RULER,7880,1.0,1.0,1.0,1496132,16194237
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/heldout/niah_multivalue/8192/5448,RULER,7504,1.0,1.0,1.0,1370180,15487869
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/heldout/niah_multiquery/8192/6200,RULER,7507,1.0,1.0,1.0,1368836,15492925
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/heldout/qa_1/16384/1985,RULER,15694,1.0,1.0,1.0,2738948,32359624
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/heldout/niah_multivalue/16384/5122,RULER,15979,1.0,1.0,1.0,2759940,32947400
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/heldout/2wikimqa/132,other,5521,0.2727272727272727,0.2857142857142857,0.2857142857142857,1056644,11395449
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/heldout/hotpotqa/52,other,15190,0.16666666666666666,0.16666666666666666,0.16666666666666666,2709956,31323528
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/heldout/triviaqa/113,other,5229,1.0,0.6666666666666666,0.8,1031108,10794553
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/heldout/multifieldqa_en/26,other,9388,0.5,0.5161290322580645,0.13114754098360656,1660228,19370376
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/heldout/musique/85,other,16249,0.07407407407407407,0.2,0.031746031746031744,2956676,33501256
+"1a GitHub, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,agnostic/heldout/qasper/85,other,5373,0.14814814814814814,0.16666666666666666,0.19230769230769232,953668,11091001
+"1b GitHub, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,aware/ledger/revision/4096/0,other,4095,1.0,1.0,0.0,723908,8416090
+"1b GitHub, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,aware/ledger/join/4096/1,other,4095,1.0,0.0,0.0,720836,8425882
+"1b GitHub, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,aware/ledger/list/4096/2,other,4095,0.8333333333333334,0.6666666666666666,0.6666666666666666,716740,8427482
+"1b GitHub, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,aware/ledger/revision/4096/3,other,4095,0.0,0.0,0.0,725316,8415962
+"1b GitHub, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,aware/ledger/join/4096/4,other,4095,1.0,1.0,0.0,722180,8418970
+"1b GitHub, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,aware/ledger/list/4096/5,other,4095,0.3,0.4,0.6,1135172,8430618
+"1b GitHub, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,aware/ledger/revision/8193/0,other,8192,0.0,0.0,0.0,1322756,16813470
+"1b GitHub, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,aware/ledger/join/8193/1,other,8192,0.0,0.0,0.0,1323972,16830942
+"1b GitHub, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,aware/ledger/list/8193/2,other,8192,0.5,0.5,0.8333333333333334,2142596,16829022
+"1b GitHub, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,aware/ledger/revision/8193/3,other,8192,1.0,1.0,1.0,2160388,16813022
+"1b GitHub, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,aware/ledger/join/8193/4,other,8192,1.0,1.0,0.0,1325572,16831582
+"1b GitHub, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,aware/ledger/list/8193/5,other,8192,0.3,0.9,1.0,2135428,16836777
+"1b GitHub, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,aware/ledger/revision/16384/0,other,16383,0.0,0.0,0.0,4196484,33528681
+"1b GitHub, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,aware/ledger/join/16384/1,other,16383,1.0,1.0,0.0,4217092,33564073
+"1b GitHub, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,aware/ledger/list/16384/2,other,16383,1.0,1.0,0.8333333333333334,4199236,33566505
+"1b GitHub, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,aware/ledger/revision/16384/3,other,16383,1.0,0.0,1.0,4206852,33528489
+"1b GitHub, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,aware/ledger/join/16384/4,other,16383,0.0,0.0,0.0,4214660,33536041
+"1b GitHub, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,aware/ledger/list/16384/5,other,16383,0.4,0.9,0.9,4152260,33585321
+"1b GitHub, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,aware/2wikimqa/147,other,4194,1.0,1.0,1.0,858500,8660665
+"1b GitHub, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,aware/2wikimqa/84,other,5153,1.0,0.0,0.0,1014084,10635065
+"1b GitHub, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,aware/2wikimqa/7,other,11298,0.0,0.0,1.0,2055812,23302227
+"1b GitHub, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,aware/2wikimqa/159,other,9972,0.0,0.0,0.0,1838084,20571592
+"1b GitHub, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,aware/hotpotqa/31,other,15315,0.0,0.0,0.0,2667652,31573896
+"1b GitHub, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,aware/hotpotqa/143,other,15776,0.0,0.0,0.0,2773380,32529736
+"1b GitHub, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,aware/triviaqa/27,other,5764,1.0,1.0,1.0,1130756,11895545
+"1b GitHub, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,aware/triviaqa/84,other,4472,1.0,1.0,1.0,905284,9237380
+"1b GitHub, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,aware/multifieldqa_en/118,other,9000,1.0,1.0,1.0,1531076,18571016
+"1b GitHub, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,aware/multifieldqa_en/2,other,8325,0.0,0.0,0.0,1493316,17178312
+"1b GitHub, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,aware/musique/114,other,15406,1.0,0.0,1.0,2764100,31762365
+"1b GitHub, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,aware/musique/33,other,15688,1.0,1.0,0.0,2789188,32348841
+2 Custom Full28,NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",longbench/multifieldqa_en/04b588ff2dea15f4a9c4fdbaabc55aaad1ba3446114d6741,other,9587,1.0,0.05555555555555555,0.05555555555555555,1717033,19774751
+2 Custom Full28,NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",longbench/2wikimqa/89530e21fb2f36eb499cea025efa9c80b10049f72945bfb6,other,8234,1.0,1.0,1.0,1519593,16988765
+2 Custom Full28,NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",longbench/hotpotqa/9fe92e20febe504670266d638939a94fc57c3cf8fe9cf948,other,10158,1.0,0.6666666666666666,1.0,1875881,20951773
+2 Custom Full28,NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",longbench/qasper/160075b535e7b0c17c873ce4ffc5bfc9735ba43fcff32757,other,9775,1.0,1.0,1.0,1686249,20161949
+2 Custom Full28,NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",longbench/narrativeqa/cffc706d1ed5ecaa2b18b058e30ec11b1f8fc8a42f455048,other,8332,0.0,0.0,0.0,1560297,17191197
+2 Custom Full28,NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",longbench2/66f245cc821e116aacb28698,other,9978,0,0,0,1663593,20578717
+2 Custom Full28,NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ledger/revision,other,8318,1.0,1.0,1.0,2207657,17058713
+2 Custom Full28,NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ledger/join,other,8763,0.0,0.0,0.0,2280617,17986649
+2 Custom Full28,NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ledger/list,other,9179,0.6666666666666666,0.8333333333333334,0.5,2419177,18840407
+2 Custom Full28,NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ledger/aggregation,other,9751,0,0,0,1691945,20108445
+2 Custom Full28,NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",stress/812807/exact,other,9184,1,1,1,1600809,18941725
+2 Custom Full28,NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",stress/812807/multi,other,9184,0.8571428571428571,0.8571428571428571,0.3333333333333333,1600809,18941725
+2 Custom Full28,NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",stress/812808/hop,other,9731,0,0,0,1678633,20065435
+2 Custom Full28,NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",stress/812808/track,other,9731,0,0,0,1678633,20065435
+2 Custom Full28,NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",stress/812857/code,other,9645,1,1,1,1677737,19892057
+2 Custom Full28,NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",stress/812857/dialogue,other,9645,1,1,1,1677737,19892057
+2 Custom Full28,NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",stress/812857/icl,other,9645,1,1,1,1677737,19892057
+2 Custom Full28,NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",babilong/8k/qa3/4,other,7150,0,0,0,1348713,14757215
+2 Custom Full28,NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",babilong/8k/qa5/7,other,7583,0,0,0,1433385,15648415
+2 Custom Full28,NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",babilong/8k/qa7/46,other,7637,0,0,0,1423657,15760351
+2 Custom Full28,NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",babilong/8k/qa8/66,other,7748,0,0,0,1387241,15989279
+2 Custom Full28,NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",nolima/0401/T15_C02/onehop/book1,other,8528,1,0,0,1580585,17594847
+2 Custom Full28,NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",nolima/0402/T01_C02/twohop/book2,other,8836,0,0,0,1630633,18228767
+2 Custom Full28,NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",nolima/0405/T01_C02/onehop/book3,other,9127,0,0,0,1679529,18829215
+2 Custom Full28,NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/niah_multikey_3/813007,RULER,6557,1.0,1.0,1.0,1478121,13488089
+2 Custom Full28,NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/niah_multivalue/813008,RULER,8307,1.0,1.0,1.0,1503465,17138463
+2 Custom Full28,NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/vt/813009,RULER,9266,0.0,0.0,0.0,1732841,19046687
+2 Custom Full28,NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/cwe/813010,RULER,9240,0.9,0.9,0.9,2342633,19057433
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/qa_2/300,RULER,7979,1,1,1,1480617,16464989
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,babilong/qa1/8k/41,other,7650,0,0,0,1445801,15787295
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ledger/join/8192/7,other,8154,0.0,0.0,0.0,2127913,16722199
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,longbench/triviaqa/2aeba4671224cfb9,other,5238,1.0,1.0,1.0,1026665,10809783
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,nolima/onehop/8192/0408Inv/T04_C02/1600,other,8052,0,0,0,1487465,16614879
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,probe/language_de/8192/1,other,8625,1,1,1,1589097,17698845
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_3/300,RULER,8056,1.0,1.0,1.0,1457833,16620383
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,synth/kv_retrieval/8192/1,other,8082,1,1,1,1404905,16668443
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_1/300,RULER,3651,1.0,1.0,1.0,714665,7508907
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multivalue/300,RULER,7512,1.0,1.0,1.0,1365865,15500381
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_3/300,RULER,3772,1.0,1.0,1.0,742825,7791031
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/vt/300,RULER,7880,0.4,1.0,0.2,1502249,16224031
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_2/300,RULER,8031,1.0,1.0,1.0,1461993,16570399
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_2/300,RULER,4405,1.0,1.0,1.0,825641,9093877
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,nolima/twohop/4096/0408/T05_C02/4000,other,4045,1,1,1,804905,8353271
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,probe/language_ar/4096/1,other,4081,1,1,1,823465,8391983
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/qa_2/300,RULER,3222,0,0,0,671337,6658423
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multiquery/300,RULER,3814,1.0,1.0,1.0,753065,7877495
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_3/300,RULER,3908,1.0,1.0,1.0,935465,8065715
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_1/300,RULER,3813,1.0,1.0,1.0,755369,7875255
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multiquery/300,RULER,7508,1.0,1.0,1.0,1367913,15492639
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_2/300,RULER,3748,1.0,1.0,1.0,745513,7741751
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multivalue/300,RULER,3813,1.0,1.0,1.0,752681,7875575
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/vt/300,RULER,3802,0.2,0.2,0.2,821673,7845293
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,babilong/qa2/4k/38,other,3701,0,0,0,739049,7644279
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,longbench/qasper/680ef767fe2a9906,other,3599,0.0,0.0,0.0,686889,7435191
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,probe/many_needles/4096/1,other,4146,1.0,1.0,1.0,827753,8561847
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,stress/multi/4096/2,other,3979,0.8571428571428571,0.6,0.6666666666666666,775145,8218163
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/fwe/300,RULER,7330,1.0,1.0,0.6666666666666666,1263593,15120157
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_2/300,RULER,9326,1.0,1.0,1.0,1610921,19239389
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_1/300,RULER,7852,1.0,1.0,1.0,1356521,15968547
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_1/300,RULER,7508,1.0,1.0,1.0,1372009,15493087
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/fwe/300,RULER,3986,1.0,1.0,1.0,743209,8229359
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,stress/count/8192/2,other,7990,0,0,0,1411049,16482331
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,synth/long_doc_qa/4096/1,other,3989,1,1,1,821481,8238005
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/cwe/300,RULER,5137,0.6,0.8,0.0,1383529,10601781
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/qa_1/300,RULER,2160,1,1,1,481513,4470583
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/qa_1/300,RULER,5836,1,1,1,1108969,12040631
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/qa_2/235,RULER,7992,1,1,1,1510505,16492509
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,stress/hop/4096/2,other,3979,0,0,0,775145,8218163
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,synth/multi_needle/8192/1,other,8085,1,1,1,1534825,16683357
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_3/235,RULER,8054,1.0,1.0,1.0,1456873,16617117
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_1/235,RULER,3653,1.0,1.0,1.0,721065,7492779
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multivalue/235,RULER,7512,1.0,1.0,1.0,1367849,15500767
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_3/235,RULER,3773,1.0,1.0,1.0,743785,7792887
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/vt/235,RULER,7884,0.2,0.2,0.2,1503721,16199711
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ledger/list/4096/5,other,3998,0.4,0.4,0.4,702249,8234033
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_2/235,RULER,8033,1.0,1.0,1.0,1460905,16574687
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_2/235,RULER,4399,1.0,1.0,1.0,828329,9081843
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/qa_2/235,RULER,2819,1,1,1,605097,5828983
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multiquery/235,RULER,3815,1.0,1.0,1.0,754985,7880055
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_3/235,RULER,3900,1.0,1.0,1.0,932265,8049651
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,babilong/qa7/4k/87,other,3687,0,0,0,745449,7615863
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,longbench/hotpotqa/5e7675388334946f,other,5439,0.5,0.5,0.5,1009961,11223159
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_1/235,RULER,3810,1.0,1.0,1.0,754793,7869303
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,stress/count/4096/2,other,3979,0,0,0,775145,8218163
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,synth/niah/4096/1,other,3989,1,1,1,823273,8238199
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multiquery/235,RULER,7506,1.0,1.0,1.0,1366057,15488607
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_2/235,RULER,3746,1.0,1.0,1.0,744489,7737463
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multivalue/235,RULER,3813,1.0,1.0,1.0,753577,7876151
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/vt/235,RULER,3803,0.2,0.2,0.2,814953,7849069
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/fwe/235,RULER,7686,1.0,1.0,1.0,1330601,15855453
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,nolima/onehop/4096/0401Inv/T17_C02/800,other,4027,1,0,0,803689,8316599
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_2/235,RULER,9327,1.0,1.0,1.0,1618345,19240797
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_1/235,RULER,7853,1.0,1.0,1.0,1359337,15977827
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_1/235,RULER,7506,1.0,1.0,1.0,1373289,15488735
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/fwe/235,RULER,3959,1.0,1.0,1.0,744041,8174703
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,babilong/qa8/8k/22,other,7328,0,0,0,1393833,15122399
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/cwe/235,RULER,5082,0.6,0.6,0.6,1365673,10488501
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/qa_1/235,RULER,2645,1,1,1,571625,5470583
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/qa_1/235,RULER,6201,0,1,1,1187433,12803617
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ledger/list/8192/5,other,8096,0.4,0.9,0.9,2112617,16629337
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,babilong/qa10/4k/0,other,3718,1,1,1,736681,7680311
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,probe/position/4096/1,other,4024,1,1,1,807145,8310391
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/qa_2/475,RULER,8059,0,0,0,1505897,16629661
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,stress/exact/4096/2,other,3979,1,1,1,775145,8218163
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,synth/distractor_qa/8192/1,other,8085,1,1,1,1416745,16673755
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_3/475,RULER,8053,1.0,1.0,1.0,1457257,16615197
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,nolima/twohop/8192/0401Inv/T17_C02/800,other,8028,0,0,0,1475945,16564637
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_1/475,RULER,3651,1.0,1.0,1.0,715753,7496875
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multivalue/475,RULER,7504,1.0,1.0,1.0,1366569,15484959
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_3/475,RULER,3773,1.0,1.0,1.0,743913,7792887
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/vt/475,RULER,7882,0.2,0.0,0.2,1506153,16205087
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_2/475,RULER,8031,1.0,1.0,1.0,1460713,16570655
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_2/475,RULER,4392,1.0,1.0,1.0,827241,9067187
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/qa_2/475,RULER,4200,0,0,0,836969,8672823
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multiquery/475,RULER,3816,1.0,1.0,1.0,756009,7881655
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,babilong/qa4/8k/47,other,7587,0,0,0,1402025,15657759
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_3/475,RULER,3941,1.0,1.0,1.0,943785,8133489
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_1/475,RULER,3812,1.0,1.0,1.0,755753,7873655
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,synth/passkey/4096/1,other,3989,1,1,1,769897,8235761
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multiquery/475,RULER,7503,1.0,1.0,1.0,1367721,15482783
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_2/475,RULER,3747,1.0,1.0,1.0,744617,7739511
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multivalue/475,RULER,3813,1.0,0.75,1.0,753257,7875191
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/vt/475,RULER,3802,0.2,0.0,0.2,817705,7845101
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/fwe/475,RULER,7726,1.0,1.0,1.0,1349097,15932445
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,nolima/twohop2/8192/0408/T05_C02/3200,other,8044,0,0,0,1496745,16597279
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_2/475,RULER,9326,1.0,1.0,0.0,1603049,19236765
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_1/475,RULER,7853,1.0,1.0,1.0,1362025,15980511
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_1/475,RULER,7509,1.0,1.0,1.0,1373481,15495711
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,babilong/qa7/8k/16,other,7616,0,0,0,1434921,15717215
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/fwe/475,RULER,3837,1.0,1.0,1.0,727209,7921905
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ledger/join/4096/7,other,4058,1.0,0.0,0.0,721513,8348145
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,stress/track/8192/2,other,7990,1,1,1,1411049,16482331
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/cwe/475,RULER,5180,0.6,0.8,0.0,1386601,10690101
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/qa_1/475,RULER,3212,1,1,1,650601,6638263
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/qa_1/475,RULER,8058,1,1,1,1486953,16626399
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,babilong/qa4/4k/4,other,3266,0,0,0,667881,6749495
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,longbench/qasper/c6bf18dbbe6ad2c7,other,6286,0.0,0.2777777777777778,0.0,1129833,12976669
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/qa_2/219,RULER,8544,1,0,0,1591017,17630173
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,nolima/twohop2/4096/0408/T05_C02/0,other,4044,1,1,1,819369,8351799
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,stress/multi/8192/2,other,7990,0.4,0.4,0.42857142857142855,1411049,16482331
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,synth/passkey/8192/1,other,8085,1,1,1,1414889,16674011
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_3/219,RULER,8059,1.0,1.0,1.0,1456617,16627807
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_1/219,RULER,3651,1.0,1.0,1.0,712809,7494379
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multivalue/219,RULER,7508,1.0,1.0,1.0,1368233,15493151
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_3/219,RULER,3775,1.0,1.0,1.0,744297,7797559
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/vt/219,RULER,7882,0.2,0.2,0.2,1491049,16200543
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_2/219,RULER,8032,1.0,1.0,1.0,1461865,16573023
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_2/219,RULER,4422,1.0,1.0,1.0,833129,9129395
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/qa_2/219,RULER,4018,1,0,1,809321,8297847
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multiquery/219,RULER,3812,1.0,1.0,1.0,751849,7873463
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_3/219,RULER,3912,1.0,1.0,1.0,933353,8072881
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_1/219,RULER,3813,1.0,1.0,1.0,754985,7875447
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,stress/track/4096/2,other,3979,0,0,0,775145,8218163
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,synth/kv_retrieval/4096/1,other,3986,1,1,1,769449,8230641
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multiquery/219,RULER,7506,1.0,1.0,1.0,1366953,15488415
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_2/219,RULER,3746,1.0,1.0,1.0,745065,7737079
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ledger/revision/8192/3,other,8160,0.0,0.0,0.0,2129897,16738137
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multivalue/219,RULER,3817,1.0,1.0,1.0,753897,7883639
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/vt/219,RULER,3803,0.2,0.2,0.2,819625,7848429
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,nolima/onehop/8192/0409/T07_C02/2400,other,8029,1,0,0,1473257,16567327
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/fwe/219,RULER,7284,1.0,1.0,1.0,1225129,15026397
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_2/219,RULER,9296,1.0,1.0,1.0,1610217,19176285
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_1/219,RULER,7852,1.0,1.0,1.0,1353513,15985891
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,longbench/2wikimqa/24591a37ff748fb8,other,5323,0.0,0.0,0.0,1026345,10987061
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,probe/math/8192/1,other,8657,0,0,0,1443241,17850523
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_1/219,RULER,7504,1.0,1.0,1.0,1374313,15483871
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/fwe/219,RULER,3824,0.6666666666666666,0.6666666666666666,0.6666666666666666,730409,7895727
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,stress/hop/8192/2,other,7990,0,1,1,1411049,16482331
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_3/300,RULER,20988,1.0,1.0,1.0,7112361,43010453
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_2/300,RULER,15913,1.0,1.0,1.0,2761065,32808733
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_3/300,RULER,15939,1.0,1.0,1.0,2749033,32863517
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,longbench2/multi_document_qa/66f2e0bc821e116aacb2bf37,other,10732,0,0,0,1789993,22137053
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,loogle/shortdep_qa/1118,other,18788,0.4,0.3870967741935484,0.20588235294117646,3261865,38731549
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,stress/exact/16384/0,other,15479,1,1,1,2567657,31896219
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multivalue/300,RULER,15975,1.0,1.0,1.0,2762857,32933151
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/fwe/300,RULER,14798,0.6666666666666666,1.0,1.0,2357737,30488471
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,babilong/qa2/16k/66,other,15044,0,0,0,2625641,31019101
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ledger/list/16384/2,other,15426,0.8333333333333334,0.8333333333333334,0.8333333333333334,3945705,31600279
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,longbench/triviaqa/cc22b6e4143224f1,other,10930,1.0,1.0,1.0,1994409,22543069
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,longbench2/multi_document_qa/66f41348821e116aacb30c89,other,12241,0,0,0,2101865,25242973
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,loogle/longdep_qa/157,other,14475,0.0,0.0,0.0,2640041,29847325
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,stress/track/16384/0,other,15479,0,0,0,2567657,31896219
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,synth/long_doc_qa/16384/0,other,15393,1,1,1,2790889,31738525
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_2/300,RULER,16879,1,1,1,2986601,34798237
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ledger/revision/16384/0,other,15468,1.0,0.0,0.0,3964521,31670617
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,longbench2/long_structured_data_understanding/66ed2c87821e116aacb1f149,other,18890,0,0,0,3186601,38940061
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,loogle/shortdep_qa/1502,other,15273,0.14285714285714285,0.20689655172413793,0.12121212121212122,2717865,31491037
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,nolima/twohop/16384/0402/T04_C02/4650,other,15535,0,0,0,2733225,32028383
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multiquery/300,RULER,15975,1.0,1.0,1.0,2759849,32935007
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,synth/multi_hop/16384/0,other,15393,1,1,1,2536105,31714585
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_1/300,RULER,14126,1,1,1,2501033,29124317
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_1/300,RULER,15975,1.0,1.0,1.0,2767593,32933471
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/cwe/300,RULER,22406,0.2,0.3,0.6,5500329,46180181
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,babilong/qa3/16k/66,other,14282,0,0,0,2544489,29448095
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ledger/join/16384/1,other,15462,1.0,1.0,0.0,3960489,31710107
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,longbench/qasper/c47ca982b6c4681c,other,15749,0.0,0.0,0.0,2616937,32470233
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,longbench2/long_in_context_learning/66f9625fbb02136c067c5456,other,12872,0,0,1,2267817,26540893
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,loogle/longdep_qa/432,other,17752,0.045454545454545456,0.04878048780487805,0.0,3027305,36593821
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,nolima/twohop2/16384/0408Inv/T01_C02/15500,other,15551,1,0,0,2742825,32061085
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,probe/many_needles/16384/0,other,15649,1.0,1.0,1.0,2715753,32265437
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_2/300,RULER,19697,1.0,1.0,1.0,3234793,40600345
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_3/300,RULER,9609,1.0,1.0,1.0,2104233,19735127
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/vt/300,RULER,16283,0.4,0.2,0.4,2805289,33221791
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_1/300,RULER,15653,1.0,1.0,1.0,2509353,31612263
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/cwe/300,RULER,10853,0.0,0.0,0.7,2724740,22386974
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_3/235,RULER,21005,1.0,1.0,1.0,7104004,43035177
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_2/235,RULER,15912,1.0,1.0,1.0,2760196,32807037
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,babilong/qa7/16k/86,other,15209,0.0,0.0,0.0,2603012,31358291
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,longbench/multifieldqa_en/ad753e5807afddae,other,14862,0.7333333333333333,0.7333333333333333,0.8837209302325582,2660932,30642504
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,probe/language_de/16384/0,other,15795,1.0,1.0,1.0,2790340,32372296
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_3/235,RULER,15940,1.0,1.0,1.0,2753604,32868872
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multivalue/235,RULER,15983,1.0,1.0,1.0,2761796,32955784
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,nolima/onehop/16384/0409/T05_C02/0,other,15528,0.0,0.0,0.0,2718852,32018237
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/fwe/235,RULER,14137,1.0,0.6666666666666666,1.0,2320132,29127273
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,probe/language_zh/16384/0,other,15615,1.0,1.0,1.0,2668932,32041288
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_2/235,RULER,16891,1.0,1.0,1.0,3021444,34827144
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multiquery/235,RULER,15979,1.0,1.0,1.0,2761668,32946376
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,longbench2/single_document_qa/66ebe68d5a08c7b9b35e190b,other,16964,0.0,0.0,0.0,2923140,34979528
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_1/235,RULER,12776,0.0,0.0,1.0,2311876,26348424
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,longbench/triviaqa/149ce192c078944c,other,17403,0.5,0.5,0.5,3112068,35879688
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,probe/language_ja/16384/0,other,16570,1.0,1.0,1.0,2948868,33922312
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_1/235,RULER,15975,1.0,1.0,1.0,2771588,32939400
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,stress/multi/16384/0,other,15479,0.4,0.26666666666666666,0.13333333333333333,2568388,31899731
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,synth/structured_qa/16384/0,other,15393,1.0,1.0,1.0,2624772,31714866
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/cwe/235,RULER,22328,0.2,0.1,0.0,5480836,46022110
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_2/235,RULER,19675,1.0,1.0,1.0,3224772,40555614
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_3/235,RULER,9599,1.0,1.0,1.0,2097284,19711518
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/vt/235,RULER,16281,0.4,0.2,0.4,2799236,33204199
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_1/235,RULER,15653,1.0,1.0,1.0,2496580,31605969
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/cwe/235,RULER,10956,0.0,0.8,0.6,2759300,22599251
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_3/475,RULER,21126,1.0,1.0,1.0,7142276,43284532
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_2/475,RULER,15913,1.0,1.0,1.0,2760772,32811016
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,longbench/2wikimqa/da746ca10a31021b,other,14948,0.0,1.0,1.0,2700164,30824275
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_3/475,RULER,15938,1.0,1.0,1.0,2749252,32863304
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multivalue/475,RULER,15975,1.0,1.0,1.0,2760068,32939400
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/fwe/475,RULER,14370,1.0,1.0,1.0,2325764,29600105
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,longbench/musique/2b182c3ce4bb7bb2,other,16257,0.0,0.0,0.0,2913988,33521054
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,probe/repetitive/16384/0,other,17114,1.0,1.0,1.0,2861380,34828179
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,stress/count/16384/0,other,15479,0.0,0.0,0.0,2568388,31899731
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_2/475,RULER,16138,0.0,0.0,0.0,2870980,33272136
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multiquery/475,RULER,15980,1.0,1.0,1.0,2763268,32950408
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_1/475,RULER,14771,1.0,1.0,1.0,2623108,30456072
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,longbench/2wikimqa/cf5321576ab8cc1b,other,11400,0.0,0.10526315789473684,0.18181818181818182,2085508,23515336
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,probe/code_constant/16384/0,other,17054,1.0,0.0,0.0,2771268,35100755
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_1/475,RULER,15977,1.0,1.0,1.0,2770436,32943880
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,synth/distractor_qa/16384/0,other,15392,1.0,1.0,1.0,2538884,31721043
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/cwe/475,RULER,22182,0.2,0.3,0.0,5451716,45720990
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_2/475,RULER,19690,1.0,1.0,1.0,3231620,40591251
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_3/475,RULER,9683,1.0,1.0,1.0,2117636,19887017
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/vt/475,RULER,16281,0.4,0.2,0.4,2830276,33212519
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_1/475,RULER,15653,1.0,1.0,1.0,2496644,31609233
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/cwe/475,RULER,11013,0.0,0.8,0.6,2772036,22711966
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,longbench2/multi_document_qa/66f6bcf3bb02136c067c2703,other,10839,1.0,1.0,1.0,1762180,22358216
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_3/219,RULER,20974,1.0,1.0,1.0,7104516,42980201
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_2/219,RULER,15913,1.0,1.0,1.0,2761860,32811400
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,probe/quotation/16384/0,other,15503,0.5454545454545454,0.5454545454545454,0.6086956521739131,2698116,31970376
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_3/219,RULER,15937,1.0,1.0,1.0,2749124,32860936
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multivalue/219,RULER,15983,1.0,1.0,1.0,2763524,32954557
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/fwe/219,RULER,14617,1.0,1.0,1.0,2343940,30126057
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,babilong/qa10/16k/37,other,16312,0.0,0.0,0.0,2864260,33632648
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,longbench/hotpotqa/8e9e0bac1908657b,other,16837,0.0,0.0,0.0,2979780,34712840
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,probe/high_entropy/16384/0,other,16865,1.0,1.0,0.0,3718148,34740510
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_2/219,RULER,17198,1.0,1.0,1.0,3044612,35458707
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multiquery/219,RULER,15977,1.0,1.0,1.0,2760132,32942461
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_1/219,RULER,12700,0.0,0.0,0.0,2330500,26193032
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,babilong/qa8/16k/51,other,15603,0.0,0.0,0.0,2755268,32174472
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,loogle/shortdep_qa/743,other,14764,0.2903225806451613,0.2857142857142857,0.33962264150943394,2504580,30444808
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_1/219,RULER,15978,1.0,1.0,1.0,2772996,32947656
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,synth/multi_needle/16384/0,other,15393,1.0,1.0,1.0,2792324,31742013
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/cwe/219,RULER,22346,0.5,0.3,0.8,5481924,46057833
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_2/219,RULER,19692,1.0,1.0,1.0,3223684,40591774
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_3/219,RULER,9614,1.0,1.0,1.0,2093764,19748649
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/vt/219,RULER,16283,0.4,0.2,0.2,2823108,33246311
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_1/219,RULER,15653,1.0,1.0,1.0,2498052,31593297
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/cwe/219,RULER,11018,0.0,0.8,0.8,2772868,22725534
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_3/330,RULER,20988,1.0,1.0,1.0,7101892,43011625
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,babilong/qa1/16k/25,other,15205,0.0,0.0,0.0,2499460,31354120
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_2/330,RULER,15913,1.0,1.0,1.0,2759812,32808957
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_3/330,RULER,15939,1.0,1.0,1.0,2750468,32866248
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,stress/hop/16384/0,other,15479,0.0,0.0,0.0,2568388,31899731
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multivalue/330,RULER,15979,1.0,1.0,1.0,2761220,32945277
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/fwe/330,RULER,15810,1.0,1.0,1.0,2576324,32574313
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,longbench2/multi_document_qa/66ec09ec821e116aacb19620,other,15882,1.0,1.0,1.0,2588484,32741000
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_2/330,RULER,16528,1.0,1.0,1.0,2929796,34077896
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,nolima/twohop/16384/0405/T01_C02/6200,other,15527,0.0,0.0,0.0,2729284,32015805
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multiquery/330,RULER,15978,1.0,1.0,1.0,2760708,32945992
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_1/330,RULER,12721,1.0,1.0,1.0,2274180,26235720
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,probe/language_ar/16384/0,other,16267,1.0,1.0,1.0,2874820,33304840
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_1/330,RULER,15980,1.0,1.0,1.0,2772484,32950344
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/cwe/330,RULER,22329,0.2,0.3,0.5,5499908,46022878
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,stress/exact/16384/1,other,15498,1.0,1.0,1.0,2570180,31943507
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,synth/autoregressive_gen/16384/0,other,15393,1.0,1.0,1.0,2812932,31742333
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_2/330,RULER,19699,1.0,1.0,1.0,3237508,40605022
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_3/330,RULER,9547,1.0,1.0,1.0,2092420,19614057
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/vt/330,RULER,16281,0.4,0.2,0.2,2809412,33195837
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_1/330,RULER,15652,1.0,1.0,1.0,2496132,31604411
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ledger/list/16384/5,other,15404,0.9,0.9,0.9,3900356,31577961
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/cwe/330,RULER,11070,0.0,0.8,0.0,2792900,22831198
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,probe/position/16384/0,other,15524,1.0,1.0,1.0,3164292,32010557
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_3/326,RULER,20899,1.0,1.0,1.0,7085188,42829161
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,nolima/twohop2/16384/0408Inv/T05_C02/0,other,15547,0.0,0.0,0.0,2720516,32057149
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_2/326,RULER,15914,1.0,1.0,1.0,2760260,32813640
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_3/326,RULER,15942,1.0,1.0,1.0,2753220,32872456
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,stress/track/16384/1,other,15498,0.0,1.0,1.0,2570180,31943507
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multivalue/326,RULER,15983,1.0,1.0,1.0,2761092,32954440
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/fwe/326,RULER,15605,1.0,1.0,1.0,2531780,32153897
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,longbench/triviaqa/9db8d568e23c49da,other,10954,1.0,1.0,1.0,2022084,22594696
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_2/326,RULER,14806,1.0,1.0,0.0,2645956,30532872
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,nolima/onehop/16384/0409/T10_C02/1550,other,15528,0.0,0.0,0.0,2733060,32016008
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multiquery/326,RULER,15980,1.0,1.0,1.0,2757956,32947709
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_1/326,RULER,13840,1.0,1.0,1.0,2456580,28540744
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ledger/revision/16384/3,other,15468,1.0,0.0,1.0,3968772,31667689
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_1/326,RULER,15976,1.0,1.0,1.0,2771844,32939261
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,longbench2/long_in_context_learning/66f2aac2821e116aacb2a9de,other,15714,0.0,0.0,1.0,2626628,32396104
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/cwe/326,RULER,22319,0.3,0.3,0.3,5471044,46002526
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_2/326,RULER,19722,1.0,1.0,1.0,3239556,40654110
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_3/326,RULER,9610,1.0,1.0,0.0,2093444,19740201
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/vt/326,RULER,16278,0.4,1.0,0.2,2806212,33192849
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_1/326,RULER,15652,1.0,1.0,1.0,2487940,31559291
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,babilong/qa5/16k/69,other,15473,0.0,0.0,0.0,2731012,31904061
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,longbench/multifieldqa_en/bda4a6b251a601b7,other,14066,0.7368421052631579,0.7,0.5263157894736842,2582404,29006344
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/cwe/326,RULER,11052,0.0,0.8,0.8,2784452,22795550
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_3/421,RULER,20996,1.0,1.0,1.0,7108932,43028585
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_2/421,RULER,15912,1.0,1.0,1.0,2762692,32808712
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_3/421,RULER,15936,1.0,1.0,1.0,2751044,32857725
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,synth/code_qa/16384/0,other,15393,1.0,1.0,1.0,2727620,31561010
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multivalue/421,RULER,15971,1.0,1.0,1.0,2760388,32929853
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/fwe/421,RULER,14865,1.0,1.0,1.0,2434180,30630505
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,longbench/triviaqa/7a93a2c005e6b24d,other,12470,1.0,1.0,1.0,2262532,25716424
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ledger/join/16384/4,other,15463,1.0,1.0,1.0,3978372,31670953
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_2/421,RULER,14624,1.0,1.0,1.0,2601668,30157139
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multiquery/421,RULER,15980,1.0,1.0,0.25,2761220,32949384
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,longbench/2wikimqa/ca72ce55dc8f7746,other,13517,1.0,1.0,1.0,2406980,27875400
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_1/421,RULER,13283,0.0,0.0,1.0,2389316,27391368
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_1/421,RULER,15977,1.0,1.0,1.0,2772356,32944200
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/cwe/421,RULER,22402,0.2,0.4,0.7,5508420,46176041
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,stress/multi/16384/1,other,15498,0.25,0.4,0.25,2570180,31943507
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_2/421,RULER,19631,1.0,1.0,1.0,3208324,40463966
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_3/421,RULER,9634,1.0,1.0,0.0,2110596,19791977
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/vt/421,RULER,16284,0.8,1.0,0.2,2808260,33244967
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_1/421,RULER,15652,1.0,1.0,1.0,2499396,31604539
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,longbench/musique/16db4ccc32ee8b04,other,14576,0.0,0.0,0.0,2560452,30056200
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/cwe/421,RULER,10934,0.0,0.6,0.0,2748804,22555347
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_3/157,RULER,20990,1.0,1.0,0.0,7092164,43012201
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_2/157,RULER,15914,1.0,1.0,1.0,2761412,32813704
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_3/157,RULER,15938,1.0,1.0,1.0,2750404,32862408
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multivalue/157,RULER,15979,1.0,1.0,1.0,2760068,32944765
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,longbench2/single_document_qa/66ec3d1d821e116aacb1c622,other,18791,1.0,1.0,1.0,3037444,38741192
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/fwe/157,RULER,14645,1.0,1.0,1.0,2374148,30178857
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,probe/language_es/16384/0,other,16582,1.0,1.0,1.0,2873988,34029896
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,stress/count/16384/1,other,15498,0.0,0.0,0.0,2570180,31943507
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,synth/niah/16384/0,other,15392,1.0,1.0,1.0,2780804,31738952
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_2/157,RULER,16216,0.0,0.0,0.0,2885700,33434504
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multiquery/157,RULER,15978,1.0,1.0,1.0,2763076,32942909
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,babilong/qa4/16k/35,other,15595,0.0,0.0,0.0,2730948,32155517
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,probe/math/16384/0,other,16867,0.0,0.0,0.0,2633220,34754142
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_1/157,RULER,12833,0.0,0.0,0.0,2332036,26464893
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_1/157,RULER,15978,1.0,1.0,1.0,2772484,32943165
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/cwe/157,RULER,22240,0.2,0.3,0.3,5450756,45844830
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_2/157,RULER,19706,1.0,1.0,1.0,3229764,40621790
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_3/157,RULER,9629,1.0,1.0,1.0,2101572,19777513
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/vt/157,RULER,16281,0.2,0.2,0.2,2834692,33203197
+"3 720 set, question after decompression",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_1/157,RULER,15652,1.0,1.0,1.0,2506564,31587963
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/qa_2/300,RULER,8026,1,1,0,1488489,16559005
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,babilong/qa1/8k/41,other,7670,0,0,0,1447721,15823135
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ledger/join/8192/7,other,8190,0.0,1.0,1.0,2137833,16785367
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,longbench/triviaqa/2aeba4671224cfb9,other,5676,1.0,1.0,1.0,1105641,11711159
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,nolima/onehop/8192/0408Inv/T04_C02/1600,other,8119,0,0,0,1498473,16744607
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,probe/language_de/8192/1,other,8657,1,1,1,1595817,17763997
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_3/300,RULER,8081,1.0,1.0,1.0,1459689,16669215
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,synth/kv_retrieval/8192/1,other,8129,1,1,1,1413289,16758811
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_1/300,RULER,3676,1.0,1.0,1.0,718633,7575723
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multivalue/300,RULER,7540,1.0,1.0,1.0,1369897,15558623
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_3/300,RULER,3797,1.0,1.0,1.0,745257,7840183
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/vt/300,RULER,7910,0.4,0.8,0.2,1507561,16278559
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_2/300,RULER,8056,1.0,1.0,1.0,1463593,16621087
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_2/300,RULER,4434,1.0,1.0,1.0,832809,9144053
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,nolima/twohop/4096/0408/T05_C02/4000,other,4106,1,1,1,815529,8474615
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,probe/language_ar/4096/1,other,4111,1,1,1,830377,8450031
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/qa_2/300,RULER,3269,0,1,0,680169,6754295
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multiquery/300,RULER,3858,1.0,1.0,1.0,760169,7962679
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_3/300,RULER,3961,1.0,1.0,1.0,955497,8166003
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_1/300,RULER,3838,1.0,1.0,1.0,758057,7921975
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multiquery/300,RULER,7551,1.0,1.0,1.0,1375849,15574047
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_2/300,RULER,3775,1.0,1.0,1.0,747945,7790839
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multivalue/300,RULER,3840,1.0,1.0,1.0,756265,7930807
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/vt/300,RULER,3832,0.2,0.2,0.2,827817,7908525
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,babilong/qa2/4k/38,other,3722,0,0,0,741225,7682103
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,longbench/qasper/680ef767fe2a9906,other,3649,0.0,0.0,0.06557377049180328,696233,7536055
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,probe/many_needles/4096/1,other,4225,1.0,0.875,0.5,842729,8722039
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,stress/multi/4096/2,other,4021,0.8571428571428571,0.4,0.0,782313,8301109
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/fwe/300,RULER,7368,1.0,1.0,0.6666666666666666,1270953,15194141
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_2/300,RULER,9354,1.0,1.0,1.0,1615593,19284189
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_1/300,RULER,7878,1.0,1.0,1.0,1362921,16053539
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_1/300,RULER,7536,1.0,1.0,1.0,1375401,15549919
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/fwe/300,RULER,4024,1.0,1.0,1.0,752041,8307439
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,stress/count/8192/2,other,8030,0,0,0,1417897,16549979
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,synth/long_doc_qa/4096/1,other,4030,1,1,1,828073,8318197
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/cwe/300,RULER,5162,0.6,0.8,0.6,1391593,10639797
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/qa_1/300,RULER,2212,1,1,,491049,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/qa_1/300,RULER,5888,1,1,,1117801,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/qa_2/235,RULER,8047,1,1,,1517993,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,stress/hop/4096/2,other,4038,0,1,,786921,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,synth/multi_needle/8192/1,other,8124,1,1,,1541033,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_3/235,RULER,8079,1.0,1.0,,1459433,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_1/235,RULER,3680,1.0,1.0,,725545,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multivalue/235,RULER,7540,1.0,1.0,,1372009,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_3/235,RULER,3800,1.0,1.0,,746345,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/vt/235,RULER,7914,0.2,0.2,,1508713,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ledger/list/4096/5,other,4091,0.4,0.9,,717993,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_2/235,RULER,8060,1.0,1.0,,1463657,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_2/235,RULER,4424,1.0,1.0,,832809,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/qa_2/235,RULER,2874,1,1,,613609,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multiquery/235,RULER,3860,1.0,1.0,,762921,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_3/235,RULER,3953,1.0,1.0,,949417,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,babilong/qa7/4k/87,other,3709,0,0,,748265,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,longbench/hotpotqa/5e7675388334946f,other,5491,0.5,0.0,,1018537,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_1/235,RULER,3835,1.0,1.0,,757737,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,stress/count/4096/2,other,4019,0,0,,781289,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,synth/niah/4096/1,other,4025,1,1,,825961,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multiquery/235,RULER,7547,1.0,1.0,,1373097,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_2/235,RULER,3771,1.0,1.0,,747497,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multivalue/235,RULER,3840,1.0,1.0,,756777,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/vt/235,RULER,3833,0.2,0.2,,818793,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/fwe/235,RULER,7724,1.0,0.3333333333333333,,1337897,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,nolima/onehop/4096/0401Inv/T17_C02/800,other,4088,1,1,,814121,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_2/235,RULER,9352,1.0,1.0,,1624489,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_1/235,RULER,7880,1.0,1.0,,1366185,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_1/235,RULER,7532,1.0,1.0,,1376681,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/fwe/235,RULER,3997,1.0,1.0,,751593,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,babilong/qa8/8k/22,other,7349,0,0,,1395241,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/cwe/235,RULER,5107,0.6,0.8,,1373417,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/qa_1/235,RULER,2693,1,0,,579113,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/qa_1/235,RULER,6249,0,0,,1194473,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ledger/list/8192/5,other,8190,0.4,0.2,,2140457,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,babilong/qa10/4k/0,other,3740,1,1,,739753,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,probe/position/4096/1,other,4054,1,1,,810793,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/qa_2/475,RULER,8105,0,0,,1513961,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,stress/exact/4096/2,other,4023,1,1,,780905,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,synth/distractor_qa/8192/1,other,8125,1,1,,1424489,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_3/475,RULER,8079,1.0,1.0,,1459177,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,nolima/twohop/8192/0401Inv/T17_C02/800,other,8093,0,0,,1486313,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_3/300,RULER,21042,1.0,1.0,,7135108,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_2/300,RULER,15939,1.0,1.0,,2765764,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_3/300,RULER,15965,1.0,1.0,,2753476,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,longbench2/multi_document_qa/66f2e0bc821e116aacb2bf37,other,10846,0.0,0.0,,1809284,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,loogle/shortdep_qa/1118,other,18811,0.4,0.2413793103448276,,3265540,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,stress/exact/16384/0,other,15523,1.0,1.0,,2575108,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multivalue/300,RULER,16001,1.0,1.0,,2765892,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/fwe/300,RULER,14836,0.6666666666666666,1.0,,2364740,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,babilong/qa2/16k/66,other,15064,0.0,0.0,,2629380,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ledger/list/16384/2,other,15496,0.8333333333333334,0.8333333333333334,,3968708,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,longbench/triviaqa/cc22b6e4143224f1,other,12236,1.0,1.0,,2215044,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,longbench2/multi_document_qa/66f41348821e116aacb30c89,other,12393,0.0,0.0,,2127876,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,loogle/longdep_qa/157,other,14520,0.0,0.0,,2648388,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,stress/track/16384/0,other,15520,0.0,0.0,,2574660,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,synth/long_doc_qa/16384/0,other,15434,1.0,1.0,,2799556,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_2/300,RULER,16926,1.0,1.0,,2994308,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ledger/revision/16384/0,other,15499,1.0,1.0,,3977796,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,longbench2/long_structured_data_understanding/66ed2c87821e116aacb1f149,other,19070,0.0,0.0,,3215620,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,loogle/shortdep_qa/1502,other,15293,0.14285714285714285,0.18867924528301888,,2721540,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,nolima/twohop/16384/0402/T04_C02/4650,other,15601,0.0,0.0,,2745988,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multiquery/300,RULER,16014,1.0,1.0,,2767108,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,synth/multi_hop/16384/0,other,15428,1.0,1.0,,2545604,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_1/300,RULER,14178,1.0,1.0,,2509380,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_1/300,RULER,16000,1.0,1.0,,2770884,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/cwe/300,RULER,22431,0.3,0.8,,5509956,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,babilong/qa3/16k/66,other,14306,0.0,0.0,,2548100,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ledger/join/16384/1,other,15498,1.0,1.0,,3972420,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,longbench/qasper/c47ca982b6c4681c,other,15801,0.0,0.0,,2627844,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,longbench2/long_in_context_learning/66f9625fbb02136c067c5456,other,12974,0.0,0.0,,2288004,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,loogle/longdep_qa/432,other,17789,0.045454545454545456,0.047619047619047616,,3034180,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,nolima/twohop2/16384/0408Inv/T01_C02/15500,other,15613,1.0,1.0,,2755332,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,probe/many_needles/16384/0,other,15730,1.0,1.0,,2731908,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_2/300,RULER,19723,1.0,1.0,,3241604,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_3/300,RULER,9663,1.0,1.0,,2121796,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/vt/300,RULER,16313,0.4,0.2,,2809540,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_1/300,RULER,15680,1.0,1.0,,2517252,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/cwe/300,RULER,10878,0.0,0.0,,2733828,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_3/235,RULER,21062,1.0,1.0,,7128580,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_2/235,RULER,15937,1.0,1.0,,2763524,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,babilong/qa7/16k/86,other,15232,0.0,0.0,,2605956,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,longbench/multifieldqa_en/ad753e5807afddae,other,14908,0.7333333333333333,0.9047619047619048,,2665540,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,probe/language_de/16384/0,other,15827,1.0,1.0,,2797060,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_3/235,RULER,15966,1.0,1.0,,2757700,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multivalue/235,RULER,16011,1.0,1.0,,2765636,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,nolima/onehop/16384/0409/T05_C02/0,other,15590,0.0,0.0,,2728580,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/fwe/235,RULER,14175,1.0,0.6666666666666666,,2329348,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,probe/language_zh/16384/0,other,15641,1.0,1.0,,2672900,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_2/235,RULER,16946,1.0,1.0,,3028228,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multiquery/235,RULER,16022,1.0,1.0,,2768900,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,longbench2/single_document_qa/66ebe68d5a08c7b9b35e190b,other,17169,0.0,0.0,,2953732,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_1/235,RULER,12824,0.0,0.0,,2320260,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,longbench/triviaqa/149ce192c078944c,other,17663,0.5,0.5,,3160324,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,probe/language_ja/16384/0,other,16602,1.0,1.0,,2955844,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_1/235,RULER,16000,1.0,1.0,,2773508,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,stress/multi/16384/0,other,15522,0.4444444444444444,0.26666666666666666,,2575492,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,synth/structured_qa/16384/0,other,15438,1.0,1.0,,2634820,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/cwe/235,RULER,22353,0.2,0.7,,5486212,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_2/235,RULER,19700,1.0,1.0,,3230532,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_3/235,RULER,9653,1.0,1.0,,2115396,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/vt/235,RULER,16311,0.4,0.2,,2804548,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_1/235,RULER,15680,1.0,1.0,,2500740,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/cwe/235,RULER,10981,0.0,0.8,,2768708,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_3/475,RULER,21184,1.0,1.0,,7168772,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_2/475,RULER,15939,1.0,1.0,,2765124,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,longbench/2wikimqa/da746ca10a31021b,other,14998,0.0,1.0,,2708036,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_3/475,RULER,15963,1.0,1.0,,2752708,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multivalue/475,RULER,16001,1.0,0.75,,2763332,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/fwe/475,RULER,14408,1.0,0.6666666666666666,,2337412,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,longbench/musique/2b182c3ce4bb7bb2,other,16309,0.0,0.0,,2922244,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,probe/repetitive/16384/0,other,17142,1.0,1.0,,2868228,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,stress/count/16384/0,other,15518,0.0,0.0,,2574788,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_2/475,RULER,16184,0.0,0.0,,2876292,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multiquery/475,RULER,16024,1.0,1.0,,2770628,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_1/475,RULER,14814,1.0,1.0,,2629892,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,longbench/2wikimqa/cf5321576ab8cc1b,other,11447,0.0,0.10526315789473684,,2092420,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,probe/code_constant/16384/0,other,17083,1.0,1.0,,2776964,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_1/475,RULER,16001,1.0,1.0,,2774084,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,synth/distractor_qa/16384/0,other,15431,1.0,1.0,,2548612,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/cwe/475,RULER,22207,0.2,0.7,,5460484,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_2/475,RULER,19716,1.0,1.0,,3239300,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_3/475,RULER,9741,1.0,1.0,,2134468,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/vt/475,RULER,16311,0.4,0.2,,2837892,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_1/475,RULER,15680,1.0,1.0,,2503364,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/cwe/475,RULER,11038,0.0,0.8,,2780740,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,longbench2/multi_document_qa/66f6bcf3bb02136c067c2703,other,11016,1.0,1.0,,1790660,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_3/219,RULER,21028,1.0,1.0,,7127428,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_2/219,RULER,15939,1.0,1.0,,2764996,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,probe/quotation/16384/0,other,15546,0.5454545454545454,0.5384615384615384,,2704260,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_3/219,RULER,15962,1.0,1.0,,2751876,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multivalue/219,RULER,16011,1.0,1.0,,2767172,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/fwe/219,RULER,14655,1.0,1.0,,2353220,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,babilong/qa10/16k/37,other,16333,0.0,0.0,,2868164,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,longbench/hotpotqa/8e9e0bac1908657b,other,16894,0.0,0.0,,2989828,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,probe/high_entropy/16384/0,other,16895,1.0,0.0,,3726788,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_2/219,RULER,17254,1.0,1.0,,3054276,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multiquery/219,RULER,16018,1.0,1.0,,2766148,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_1/219,RULER,12742,0.0,0.0,,2337028,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,babilong/qa8/16k/51,other,15624,0.0,0.0,,2755716,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,loogle/shortdep_qa/743,other,14788,0.2903225806451613,0.36065573770491804,,2509060,
+"3 720 set, whole prompt",NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_1/219,RULER,16005,1.0,1.0,,2777220,
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",probe/dna/8192/1,other,6615,0,0,0,1184169,13623705
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/qa_1/157,RULER,2337,0,0,0,521385,4835703
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ledger/list/8192/8,other,8121,0.5,0.8333333333333334,0.5,2109801,16677017
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/qa_1/157,RULER,6037,0,0,0,1165673,12455223
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/qa_2/348,RULER,8113,0,0,0,1505833,16741085
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_single_3/348,RULER,8060,1.0,1.0,1.0,1458985,16629983
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",stress/multi/8192/3,other,7995,0.13333333333333333,0.14285714285714288,0.0,1414505,16490649
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_single_1/348,RULER,3652,1.0,1.0,1.0,723241,7498923
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multivalue/348,RULER,7504,1.0,1.0,1.0,1367977,15484447
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_single_3/348,RULER,3770,1.0,1.0,1.0,743017,7786295
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",babilong/qa3/8k/2,other,7617,0,0,0,1444585,15719263
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",longbench/2wikimqa/236eb4a8c2ba63d9,other,4157,0.0,0.0,0.0,841897,8585781
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/vt/348,RULER,7881,0.2,0.2,0.2,1508201,16212255
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_single_2/348,RULER,8030,1.0,1.0,1.0,1461737,16568351
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multikey_2/348,RULER,4428,1.0,1.0,1.0,835113,9143859
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/qa_2/348,RULER,3861,0,0,0,786665,7974647
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multiquery/348,RULER,3815,1.0,1.0,1.0,754537,7879927
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",nolima/twohop/4096/0401Inv/T15_C02/1600,other,4028,0,0,0,799145,8318839
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multikey_3/348,RULER,3860,1.0,1.0,1.0,926377,7967283
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multikey_1/348,RULER,3811,1.0,1.0,1.0,755945,7871415
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multiquery/348,RULER,7508,1.0,1.0,1.0,1368681,15492127
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",stress/track/4096/3,other,3995,1,1,1,775593,8250997
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",synth/autoregressive_gen/8192/1,other,8085,1,1,1,1527593,16682779
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_single_2/348,RULER,3746,1.0,1.0,1.0,744297,7737783
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multivalue/348,RULER,3817,1.0,1.0,1.0,755625,7883831
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/vt/348,RULER,3802,0.2,0.0,0.2,823017,7846509
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",babilong/qa6/8k/54,other,7542,1,1,1,1403241,15564765
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",longbench/multifieldqa_en/a8da0d2585bb54d5,other,8672,0.56,0.56,0.09523809523809523,1456425,17891229
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/fwe/348,RULER,7894,1.0,1.0,0.6666666666666666,1352169,16279835
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multikey_2/348,RULER,9305,1.0,1.0,1.0,1606377,19194781
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ledger/revision/8192/6,other,8159,1.0,1.0,1.0,2150249,16730969
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_single_1/348,RULER,7851,1.0,1.0,1.0,1361129,16021219
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multikey_1/348,RULER,7507,1.0,1.0,1.0,1375273,15490527
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/fwe/348,RULER,3832,0.6666666666666666,1.0,1.0,727273,7914159
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",stress/hop/8192/3,other,7995,1,1,1,1414505,16490649
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/cwe/348,RULER,5125,0.6,0.8,0.1,1380009,10576757
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",longbench/multifieldqa_en/7d9bc0ed11dfc39a,other,4776,0.41379310344827586,0.46875,0.4444444444444444,884329,9858549
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",probe/language_ar/8192/1,other,8147,1,1,1,1517545,16703773
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/qa_1/348,RULER,2031,1,1,1,456681,4204983
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/qa_1/348,RULER,6133,1,1,0,1167465,12655279
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/qa_2/54,RULER,5997,0,0,0,1159529,12373623
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_single_3/54,RULER,8053,1.0,1.0,1.0,1456169,16615901
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",synth/structured_qa/4096/1,other,3988,1,1,1,794345,8234545
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_single_1/54,RULER,3653,1.0,1.0,1.0,721641,7493035
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multivalue/54,RULER,7512,1.0,1.0,1.0,1368105,15501151
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",babilong/qa10/8k/99,other,7613,1,1,1,1375209,15710111
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",longbench/hotpotqa/5da42038bb9d29bb,other,6551,1.0,1.0,1.0,1246761,13523165
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",probe/language_es/4096/1,other,3848,1,1,1,765289,7928241
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_single_3/54,RULER,3767,1.0,1.0,1.0,742313,7780599
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/vt/54,RULER,7882,0.2,1.0,0.2,1519337,16207903
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_single_2/54,RULER,8031,1.0,1.0,1.0,1462249,16570975
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multikey_2/54,RULER,4401,1.0,1.0,1.0,825513,9087477
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/qa_2/54,RULER,2792,1,0,0,602281,5773431
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multiquery/54,RULER,3811,1.0,1.0,1.0,753769,7871607
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multikey_3/54,RULER,3898,1.0,1.0,1.0,931113,8044979
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ledger/revision/4096/6,other,4063,0.0,0.0,0.0,719273,8364081
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multikey_1/54,RULER,3810,1.0,1.0,1.0,754473,7868983
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multiquery/54,RULER,7506,1.0,1.0,1.0,1367273,15487647
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",stress/exact/8192/3,other,7995,1,1,1,1414505,16490649
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",synth/multi_needle/4096/1,other,3989,1,1,1,806249,8238261
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_single_2/54,RULER,3747,1.0,1.0,1.0,744041,7739383
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multivalue/54,RULER,3813,1.0,1.0,1.0,754857,7875447
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/vt/54,RULER,3800,0.2,0.2,0.2,818473,7840749
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",babilong/qa1/8k/68,other,7600,0,0,0,1378537,15683549
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",longbench/triviaqa/c6270c6ae570ce94,other,5518,1.0,1.0,1.0,1087465,11386807
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",probe/position/8192/1,other,8023,1,1,1,1477737,16555103
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/fwe/54,RULER,7969,1.0,1.0,1.0,1376937,16437659
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multikey_2/54,RULER,9336,1.0,1.0,1.0,1615977,19260509
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_single_1/54,RULER,7852,1.0,1.0,1.0,1352425,15965995
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multikey_1/54,RULER,7510,1.0,1.0,1.0,1374185,15496415
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/fwe/54,RULER,4003,1.0,1.0,1.0,751337,8263727
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",synth/kv_retrieval/8192/2,other,8083,1,1,1,1405161,16672539
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/cwe/54,RULER,5212,0.6,0.8,0.1,878889,10756277
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",longbench/triviaqa/868e2d4a1077705a,other,7431,1.0,1.0,1.0,1446825,15336477
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",probe/dna/4096/1,other,3263,1,0,0,639401,6740019
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/qa_1/54,RULER,3359,1,1,1,692073,6940983
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/qa_1/54,RULER,7413,1,1,1,1372329,15297053
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/qa_2/220,RULER,8497,0,0,0,1576489,17532189
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_single_3/220,RULER,8056,1.0,1.0,1.0,1457257,16621343
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_single_1/220,RULER,3652,1.0,1.0,1.0,718825,7497387
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multivalue/220,RULER,7508,1.0,1.0,1.0,1368937,15492959
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",babilong/qa2/4k/42,other,3660,0,0,0,747625,7560055
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",longbench/qasper/443d051a54d96c29,other,5525,0.8571428571428571,0.8571428571428571,1.0,982057,11401463
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",probe/language_zh/8192/1,other,8927,1,1,1,1577897,18335263
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_single_3/220,RULER,3769,1.0,1.0,1.0,743337,7784759
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/vt/220,RULER,7882,0.2,0.2,0.2,1507177,16219423
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_single_2/220,RULER,8032,1.0,1.0,1.0,1462953,16572895
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",nolima/onehop/4096/0408/T04_C02/1600,other,4048,0,0,0,815337,8359735
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multikey_2/220,RULER,4395,1.0,1.0,1.0,830761,9075509
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/qa_2/220,RULER,3961,0,0,0,808873,8180407
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multiquery/220,RULER,3813,1.0,1.0,1.0,752873,7875255
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multikey_3/220,RULER,3891,1.0,1.0,1.0,936297,8029941
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multikey_1/220,RULER,3810,1.0,1.0,1.0,754857,7869303
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multiquery/220,RULER,7507,1.0,1.0,1.0,1368361,15489951
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",stress/multi/4096/4,other,3982,0.28571428571428575,0.28571428571428575,0.4444444444444444,774761,8224501
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_single_2/220,RULER,3746,1.0,1.0,1.0,744297,7737079
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multivalue/220,RULER,3813,1.0,1.0,1.0,753513,7875255
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",probe/math/4096/1,other,4281,0,0,0,785449,8837937
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/vt/220,RULER,3801,0.2,0.2,0.2,819369,7842861
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/fwe/220,RULER,8248,0.6666666666666666,1.0,0.6666666666666666,1428329,17009949
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multikey_2/220,RULER,9306,1.0,1.0,1.0,1604137,19195037
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_single_1/220,RULER,7852,1.0,1.0,1.0,1351145,15983459
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multikey_1/220,RULER,7507,0.0,1.0,1.0,1375785,15491039
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/fwe/220,RULER,4041,1.0,1.0,1.0,757097,8343023
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",nolima/twohop/8192/0408Inv/T01_C02/4800,other,8050,0,0,0,1480681,16608991
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",stress/count/8192/4,other,7996,1,1,1,1415401,16496669
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",synth/long_doc_qa/4096/2,other,3989,1,1,1,830761,8238199
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/cwe/220,RULER,5242,0.6,0.8,0.6,880617,10817717
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",probe/language_ja/8192/1,other,8945,1,1,1,1649961,18339039
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/qa_1/220,RULER,2452,1,1,1,539625,5073335
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/qa_1/220,RULER,6026,1,1,1,1157865,12434101
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/qa_2/402,RULER,7971,1,1,1,1491433,16448605
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_single_3/402,RULER,8057,1.0,1.0,1.0,1457257,16623773
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",stress/hop/4096/4,other,3982,0,0,0,774761,8224501
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",synth/multi_needle/8192/2,other,8085,1,1,1,1519273,16682651
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_single_1/402,RULER,3654,1.0,1.0,1.0,720489,7501355
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",babilong/qa7/4k/36,other,3627,0,0,0,739049,7492343
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multivalue/402,RULER,7512,1.0,1.0,1.0,1370025,15500447
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_single_3/402,RULER,3774,1.0,1.0,1.0,745321,7794743
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/vt/402,RULER,7879,0.2,0.2,0.2,1494057,16193375
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",nolima/twohop2/8192/0408Inv/T05_C02/3200,other,8048,0,0,0,1488937,16606111
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_single_2/402,RULER,8034,1.0,1.0,1.0,1463081,16576031
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multikey_2/402,RULER,4399,1.0,1.0,1.0,832873,9083957
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/qa_2/402,RULER,4230,1,0,1,853481,8734903
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multiquery/402,RULER,3813,1.0,1.0,1.0,753769,7875895
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multikey_3/402,RULER,3940,1.0,1.0,1.0,942185,8130097
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multikey_1/402,RULER,3809,1.0,1.0,1.0,754729,7867255
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multiquery/402,RULER,7505,1.0,1.0,1.0,1367849,15486687
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",stress/count/4096/4,other,3982,1,1,1,774761,8224501
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",synth/niah/4096/2,other,3989,1,1,1,820585,8238263
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_single_2/402,RULER,3747,1.0,1.0,1.0,745129,7739063
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",babilong/qa8/8k/37,other,7685,0,0,0,1415465,15859231
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",probe/language_ru/8192/1,other,8942,1,1,1,1600425,18345375
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multivalue/402,RULER,3805,1.0,1.0,0.75,751849,7859191
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/vt/402,RULER,3800,0.2,0.2,0.2,812969,7842157
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/fwe/402,RULER,7853,1.0,1.0,1.0,1365993,16200537
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multikey_2/402,RULER,9287,1.0,1.0,1.0,1610025,19156189
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_single_1/402,RULER,7853,1.0,1.0,1.0,1346153,15970343
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multikey_1/402,RULER,7507,1.0,1.0,1.0,1374249,15491103
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/fwe/402,RULER,3922,1.0,1.0,1.0,756521,8097903
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",nolima/twohop2/4096/0408/T04_C02/0,other,4047,1,0,0,819561,8357559
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/cwe/402,RULER,5208,0.6,0.8,0.0,876777,10748405
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",babilong/qa10/4k/19,other,3700,0,0,0,745257,7642551
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",longbench/2wikimqa/81cd47ec621f2228,other,7810,0.25,0.25,0.25,1507881,16117981
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",probe/language_de/8192/2,other,8626,1,1,1,1585129,17704669
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/qa_1/402,RULER,2028,1,1,1,456233,4199159
+"3 third batch, question after decompression",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/qa_1/402,RULER,6408,1,1,1,1219881,13228829
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",probe/dna/8192/1,other,6646,0,0,,1189673,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/qa_1/157,RULER,2387,0,0,,530089,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ledger/list/8192/8,other,8191,0.5,0.5,,2127785,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/qa_1/157,RULER,6087,0,0,,1171625,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/qa_2/348,RULER,8156,1,0,,1513833,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_single_3/348,RULER,8086,1.0,1.0,,1460457,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",stress/multi/8192/3,other,8036,0.13333333333333333,0.13333333333333333,,1422057,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_single_1/348,RULER,3678,1.0,1.0,,727017,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multivalue/348,RULER,7530,1.0,1.0,,1371113,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_single_3/348,RULER,3795,1.0,1.0,,745321,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",babilong/qa3/8k/2,other,7641,0,0,,1446377,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",longbench/2wikimqa/236eb4a8c2ba63d9,other,4205,0.0,0.0,,849001,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/vt/348,RULER,7911,0.2,0.2,,1513513,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_single_2/348,RULER,8054,1.0,1.0,,1465065,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multikey_2/348,RULER,4453,1.0,1.0,,841769,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/qa_2/348,RULER,3904,0,0,,794473,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multiquery/348,RULER,3860,1.0,1.0,,762281,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",nolima/twohop/4096/0401Inv/T15_C02/1600,other,4090,0,0,,810473,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multikey_3/348,RULER,3915,1.0,1.0,,946985,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multikey_1/348,RULER,3837,1.0,1.0,,760297,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multiquery/348,RULER,7551,1.0,1.0,,1376233,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",stress/track/4096/3,other,4036,0,1,,783849,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",synth/autoregressive_gen/8192/1,other,8139,1,1,,1537193,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_single_2/348,RULER,3771,1.0,1.0,,747625,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multivalue/348,RULER,3845,1.0,1.0,,759849,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/vt/348,RULER,3832,0.2,0.2,,830761,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",babilong/qa6/8k/54,other,7563,1,1,,1405353,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",longbench/multifieldqa_en/a8da0d2585bb54d5,other,8722,0.56,0.56,,1464233,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/fwe/348,RULER,7932,1.0,1.0,,1360745,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multikey_2/348,RULER,9332,1.0,1.0,,1611561,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ledger/revision/8192/6,other,8190,1.0,1.0,,2159721,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_single_1/348,RULER,7876,1.0,1.0,,1367529,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multikey_1/348,RULER,7532,1.0,1.0,,1378153,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/fwe/348,RULER,3870,0.6666666666666666,1.0,,734313,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",stress/hop/8192/3,other,8054,1,1,,1426665,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/cwe/348,RULER,5150,0.6,0.8,,867881,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",longbench/multifieldqa_en/7d9bc0ed11dfc39a,other,4827,0.4262295081967213,0.38235294117647056,,892329,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",probe/language_ar/8192/1,other,8177,1,1,,1523433,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/qa_1/348,RULER,2078,1,1,,466089,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/qa_1/348,RULER,6180,1,0,,1174697,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/qa_2/54,RULER,6048,0,0,,1167593,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_single_3/54,RULER,8078,1.0,1.0,,1458281,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",synth/structured_qa/4096/1,other,4034,1,1,,803177,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_single_1/54,RULER,3680,1.0,1.0,,725545,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multivalue/54,RULER,7540,1.0,1.0,,1372137,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",babilong/qa10/8k/99,other,7635,1,1,,1375849,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",longbench/hotpotqa/5da42038bb9d29bb,other,6603,1.0,1.0,,1255593,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",probe/language_es/4096/1,other,3883,1,1,,773225,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_single_3/54,RULER,3791,1.0,1.0,,744681,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/vt/54,RULER,7912,0.2,0.2,,1524969,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_single_2/54,RULER,8056,1.0,1.0,,1464105,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multikey_2/54,RULER,4427,1.0,1.0,,831529,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/qa_2/54,RULER,2843,1,0,,610089,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multiquery/54,RULER,3852,1.0,1.0,,759593,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multikey_3/54,RULER,3956,1.0,1.0,,951657,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ledger/revision/4096/6,other,4094,0.0,1.0,,725033,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multikey_1/54,RULER,3836,1.0,1.0,,757993,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multiquery/54,RULER,7547,1.0,1.0,,1373993,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",stress/exact/8192/3,other,8038,1,1,,1421737,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",synth/multi_needle/4096/1,other,4028,1,1,,814825,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_single_2/54,RULER,3773,1.0,1.0,,747113,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multivalue/54,RULER,3840,1.0,1.0,,756841,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/vt/54,RULER,3830,0.2,0.2,,826345,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",babilong/qa1/8k/68,other,7620,0,0,,1380649,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",longbench/triviaqa/c6270c6ae570ce94,other,5709,1.0,1.0,,1123689,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",probe/position/8192/1,other,8052,1,1,,1480361,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/fwe/54,RULER,8007,1.0,1.0,,1385257,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multikey_2/54,RULER,9364,1.0,1.0,,1620969,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_single_1/54,RULER,7878,1.0,1.0,,1359081,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multikey_1/54,RULER,7539,1.0,1.0,,1378345,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/fwe/54,RULER,4041,1.0,1.0,,760489,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",synth/kv_retrieval/8192/2,other,8130,1,1,,1414697,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/cwe/54,RULER,5237,0.6,0.8,,885353,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",longbench/triviaqa/868e2d4a1077705a,other,8811,1.0,1.0,,1678185,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",probe/dna/4096/1,other,3294,1,0,,645865,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/qa_1/54,RULER,3407,1,1,,698921,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/qa_1/54,RULER,7461,1,1,,1380265,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/qa_2/220,RULER,8548,0,0,,1588265,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_single_3/220,RULER,8082,1.0,1.0,,1459945,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_single_1/220,RULER,3678,1.0,1.0,,723497,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multivalue/220,RULER,7535,1.0,1.0,,1372201,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",babilong/qa2/4k/42,other,3681,0,0,,749545,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",longbench/qasper/443d051a54d96c29,other,5578,0.8571428571428571,0.8571428571428571,,989161,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",probe/language_zh/8192/1,other,8953,1,1,,1584873,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_single_3/220,RULER,3795,1.0,1.0,,745961,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/vt/220,RULER,7912,0.2,0.2,,1514025,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_single_2/220,RULER,8058,1.0,1.0,,1465641,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",nolima/onehop/4096/0408/T04_C02/1600,other,4114,0,0,,826857,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multikey_2/220,RULER,4422,1.0,1.0,,837033,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/qa_2/220,RULER,4012,0,0,,818985,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multiquery/220,RULER,3856,1.0,1.0,,760489,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multikey_3/220,RULER,3942,1.0,1.0,,953257,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multikey_1/220,RULER,3835,1.0,1.0,,757865,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multiquery/220,RULER,7549,1.0,1.0,,1375529,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",stress/multi/4096/4,other,4023,0.28571428571428575,0.3333333333333333,,781097,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_single_2/220,RULER,3771,1.0,1.0,,747497,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multivalue/220,RULER,3840,1.0,1.0,,756905,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",probe/math/4096/1,other,4323,0,0,,792681,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/vt/220,RULER,3831,0.2,0.2,,825001,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/fwe/220,RULER,8286,0.6666666666666666,1.0,,1434921,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multikey_2/220,RULER,9331,1.0,1.0,,1610345,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_single_1/220,RULER,7878,1.0,1.0,,1356329,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multikey_1/220,RULER,7533,0.0,1.0,,1377513,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/fwe/220,RULER,4079,1.0,1.0,,765673,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",nolima/twohop/8192/0408Inv/T01_C02/4800,other,8112,0,0,,1493033,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",stress/count/8192/4,other,8037,1,1,,1422185,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",synth/long_doc_qa/4096/2,other,4030,1,1,,837545,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/cwe/220,RULER,5267,0.6,0.8,,887529,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",probe/language_ja/8192/1,other,8977,1,1,,1657449,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/qa_1/220,RULER,2495,1,1,,545961,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/qa_1/220,RULER,6069,1,1,,1164073,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/qa_2/402,RULER,8015,1,1,,1500457,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_single_3/402,RULER,8082,1.0,1.0,,1459177,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",stress/hop/4096/4,other,4042,0,0,,787369,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",synth/multi_needle/8192/2,other,8124,1,1,,1525865,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_single_1/402,RULER,3682,1.0,1.0,,726057,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",babilong/qa7/4k/36,other,3649,0,0,,741801,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multivalue/402,RULER,7540,1.0,1.0,,1373033,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_single_3/402,RULER,3801,1.0,1.0,,747753,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/vt/402,RULER,7909,0.2,0.2,,1498473,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",nolima/twohop2/8192/0408Inv/T05_C02/3200,other,8110,0,0,,1498985,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_single_2/402,RULER,8062,1.0,1.0,,1467369,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multikey_2/402,RULER,4425,1.0,1.0,,838953,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/qa_2/402,RULER,4274,1,1,,862505,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multiquery/402,RULER,3856,1.0,1.0,,760553,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multikey_3/402,RULER,3995,1.0,1.0,,959657,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multikey_1/402,RULER,3834,1.0,1.0,,758505,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multiquery/402,RULER,7545,1.0,1.0,,1373929,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",stress/count/4096/4,other,4022,1,0,,780777,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",synth/niah/4096/2,other,4026,1,1,,824681,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_single_2/402,RULER,3773,1.0,1.0,,748201,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",babilong/qa8/8k/37,other,7706,0,0,,1418217,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",probe/language_ru/8192/1,other,8975,1,1,,1605929,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/niah_multivalue/402,RULER,3830,1.0,1.0,,753385,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/vt/402,RULER,3830,0.2,0.2,,818921,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/fwe/402,RULER,7891,1.0,1.0,,1372329,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multikey_2/402,RULER,9312,1.0,1.0,,1613929,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_single_1/402,RULER,7880,1.0,1.0,,1354345,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/niah_multikey_1/402,RULER,7534,1.0,1.0,,1375657,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/fwe/402,RULER,3960,1.0,1.0,,764329,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",nolima/twohop2/4096/0408/T04_C02/0,other,4108,1,1,,829801,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/cwe/402,RULER,5233,0.6,0.8,,881833,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",babilong/qa10/4k/19,other,3722,0,0,,747177,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",longbench/2wikimqa/81cd47ec621f2228,other,7859,0.25,0.25,,1515689,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",probe/language_de/8192/2,other,8658,1,1,,1590889,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/4096/qa_1/402,RULER,2082,1,1,,468009,
+"3 third batch, whole prompt",NVIDIA GeForce RTX 3060 12 GB,"own PC, WSL2",ruler/8192/qa_1/402,RULER,6462,1,1,,1228969,
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/4096/2/2needle_1/7,other,4361,0.0623180962164013,0.09142270159219312,0.09247349209108291,814276,9006649
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/4096/4/4needle_1/72,other,4265,0.08617363344051447,1.0,0.08465266558966074,818948,8808313
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/4096/8/8needle_1/84,other,5421,0.06493780307822053,0.07636136031712915,0.06457023060796646,968324,11188857
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/8192/2/2needle_1/73,other,6713,0.035698348951361,0.9990958408679927,0.035698348951361,1220484,13858504
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/8192/4/4needle_1/91,other,7483,0.07792207792207792,0.07478188616535106,0.06505421184320268,1347396,15445128
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/8192/8/8needle_1/372,other,9151,0.13494261970716265,0.13936044216344257,0.05511811023622047,1561220,18877768
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/16384/2/2needle_1/325,other,12467,0.9990892531876139,0.9977262391996362,0.9508353221957041,2154564,25703187
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/16384/4/4needle_1/349,other,15603,0.0506155950752394,0.038474078904466906,0.05094664371772806,2652548,32160414
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/16384/8/8needle_1/387,other,13087,0.06984751598622725,0.05638636920813925,0.9251950435979808,2225860,26984968
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/4096/2/2needle_1/12,other,4992,0.9382050024521824,0.9243739151996033,0.8453067645516518,934916,10305337
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/4096/4/4needle_1/53,other,5667,1.0,0.054708520179372194,0.05830903790087463,1059012,11694457
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/4096/8/8needle_1/53,other,4735,0.9967948717948718,0.9967948717948718,0.9967948717948718,917572,9775481
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/8192/2/2needle_1/18,other,6847,1.0,1.0,1.0,1238852,14133565
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/8192/4/4needle_1/301,other,8287,0.059294598739137845,0.07477584165115886,0.02661207778915046,1462212,17098952
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/8192/8/8needle_1/23,other,6438,0.024179620034542316,0.024179620034542316,0.025606008876749745,1118660,13289533
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/16384/2/2needle_1/351,other,14258,0.07507082152974505,0.07507082152974505,0.07510628247520075,2453188,29394376
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/16384/4/4needle_0/105,other,17477,0.025200819026618367,0.025200819026618367,0.033125556544968834,2913348,36027859
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/16384/8/8needle_1/326,other,13878,0.1727842435094002,0.17462112644198144,0.17274017983909135,2325700,28612073
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/4096/2/2needle_1/3,other,3848,0.06518246499885243,0.06518246499885243,0.06521239954075775,727492,7950073
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/4096/4/4needle_1/55,other,5285,0.033679263755629525,0.1511760675953414,0.03553299492385787,995012,10909753
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/4096/8/8needle_1/16,other,5735,0.11026114481667107,0.11026114481667107,0.11026114481667107,1047940,11836292
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/8192/2/2needle_1/382,other,10607,0.03943908851884312,0.989773232547799,0.08436724565756824,1869188,21873085
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/8192/4/4needle_1/86,other,7017,0.025719534598897736,0.025719534598897736,0.047574915044794566,1259140,14483645
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/8192/8/8needle_1/22,other,6742,0.034974093264248704,0.034974093264248704,0.05395953035223582,1222276,13916808
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/16384/2/2needle_1/316,other,14909,0.20658949243098843,0.20504871567759078,0.4349112426035503,2544772,30733896
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/16384/4/4needle_0/122,other,17824,0.09362688296639629,0.07853757616790792,0.08379888268156424,2991556,36737800
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/16384/8/8needle_1/386,other,15508,1.0,0.9973424449506454,0.059075342465753425,2594052,31967805
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/4096/2/2needle_1/88,other,5302,0.018083182640144666,0.01803968731208659,0.028929188255613126,980804,10943673
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/4096/4/4needle_1/25,other,5863,0.17523364485981308,0.19275250578257516,0.1350407450523865,1069188,12097785
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/4096/8/8needle_1/14,other,4968,0.0535031847133758,0.04712460063897764,0.04712460063897764,945284,10255993
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/8192/2/2needle_1/27,other,6508,1.0,1.0,0.8751480691779199,1179972,13436680
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/8192/4/4needle_1/62,other,6736,0.45918367346938777,0.45918367346938777,0.7988338192419825,1223748,13904840
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/8192/8/8needle_1/314,other,10241,0.056596253487445194,0.04370814240394783,0.03871413757345316,1749828,21120253
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/16384/2/2needle_1/347,other,15376,0.9881756756756757,0.9881756756756757,0.990990990990991,2635908,31692477
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/16384/4/4needle_0/196,other,17451,0.20838627700127066,0.16904909881914232,0.9929161747343566,2908932,35970760
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/doc/16384/8/8needle_1/309,other,12891,0.04656319290465632,0.10199556541019955,0.11847389558232932,2215044,26576189
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/full/4096/2/2needle_1/7,other,4409,0.0623180962164013,0.9996460176991151,0.06743566992014197,824836,9103353
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/full/4096/2/2needle_1/12,other,5037,0.9382050024521824,0.18161333934204596,0.2249426166794185,944580,10396089
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/full/4096/4/4needle_1/72,other,4311,0.08617363344051447,0.9779735682819384,0.08173076923076923,827076,8898809
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/full/4096/4/4needle_1/53,other,5711,1.0,0.054708520179372194,0.05826050769870995,1066052,11781241
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/full/4096/8/8needle_1/84,other,5466,0.06493780307822053,0.06493780307822053,0.06569188387370206,979460,11279097
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/full/4096/8/8needle_1/53,other,4780,0.9967948717948718,0.9967948717948718,0.9967948717948718,925572,9868676
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/full/8192/2/2needle_1/73,other,6758,0.035698348951361,0.035698348951361,0.0,1229508,13948360
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/full/8192/2/2needle_1/18,other,6891,1.0,0.43059490084985835,1.0,1248260,14219901
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/full/8192/4/4needle_1/91,other,7531,0.07792207792207792,0.07579564489112228,0.08424672254459488,1356420,15537224
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/full/8192/4/4needle_1/301,other,8332,0.059294598739137845,0.04760825209703015,0.03235228038643002,1470276,17191432
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/full/8192/8/8needle_1/372,other,9195,0.13494261970716265,0.13494261970716265,0.13911330049261084,1569860,18963976
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/full/8192/8/8needle_1/23,other,6482,0.024179620034542316,0.024179620034542316,0.028174450019297567,1127812,13377981
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/full/16384/2/2needle_1/325,other,12511,0.9990892531876139,0.9977262391996362,0.9494756911344138,2162756,25786696
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/full/16384/2/2needle_1/351,other,14302,0.07507082152974505,0.07507082152974505,0.0744054626795385,2462212,29483720
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/full/16384/4/4needle_1/349,other,15648,0.0506155950752394,0.038474078904466906,0.05085910652920962,2664772,32252691
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/full/16384/4/4needle_0/105,other,17522,0.025200819026618367,0.025200819026618367,0.012954300107952501,2921156,36117512
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/full/16384/8/8needle_1/387,other,13132,0.06984751598622725,0.9933592855507213,0.06251526251526252,2233988,27076680
+3 MRCR,NVIDIA L4 24 GB,Google Colab Pro,mrcr/full/16384/8/8needle_1/326,other,13922,0.1727842435094002,0.1727842435094002,0.17462112644198144,2333956,28700457
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/cwe/418,RULER,5031,0.6,0.8,0.6,1356420,10385679
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multivalue/418,RULER,15983,1.0,1.0,1.0,2761860,32954685
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multiquery/418,RULER,15978,1.0,1.0,1.0,2758788,32944893
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/qa_1/418,RULER,2217,1.0,1.0,1.0,493188,4591673
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_2/418,RULER,4421,1.0,1.0,1.0,835716,9131396
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_2/418,RULER,16977,0.0,0.0,0.0,2998596,35005704
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_2/418,RULER,8031,1.0,1.0,1.0,1462276,16574269
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_3/418,RULER,8059,1.0,1.0,1.0,1458628,16631101
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/cwe/418,RULER,11049,0.7,0.8,0.8,2791236,22790291
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_2/418,RULER,15912,1.0,1.0,1.0,2760964,32809864
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multiquery/418,RULER,3817,1.0,1.0,1.0,754116,7886457
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/fwe/418,RULER,7724,1.0,1.0,1.0,1361156,15934728
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multivalue/418,RULER,7508,1.0,1.0,1.0,1368004,15495805
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_1/418,RULER,7510,1.0,1.0,1.0,1374084,15498941
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/fwe/418,RULER,16102,1.0,1.0,1.0,2680452,33180905
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multiquery/418,RULER,7505,1.0,1.0,1.0,1368388,15489789
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_1/418,RULER,12280,1.0,1.0,1.0,2222980,25326344
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_1/418,RULER,15980,1.0,1.0,1.0,2774084,32950664
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_2/418,RULER,19708,1.0,0.0,1.0,3226436,40624094
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/vt/418,RULER,16281,0.4,0.2,0.4,2836612,33214461
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multivalue/418,RULER,3805,1.0,1.0,1.0,752644,7861817
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/qa_2/418,RULER,3288,0.0,0.0,0.0,693956,6797561
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_2/418,RULER,3748,1.0,1.0,1.0,744516,7744057
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/vt/418,RULER,7880,0.2,0.2,0.2,1497220,16203197
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/qa_2/418,RULER,6767,0.0,0.0,0.0,1291268,13971400
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_3/418,RULER,20944,1.0,1.0,1.0,7096900,42906089
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_3/418,RULER,15939,1.0,1.0,1.0,2751364,32866440
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/cwe/418,RULER,22402,0.3,0.0,0.6,5512196,46175540
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/vt/418,RULER,3800,0.2,0.2,0.2,811524,7843696
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_1/418,RULER,3651,1.0,1.0,1.0,716996,7501627
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/fwe/418,RULER,3967,1.0,1.0,1.0,752132,8194661
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_1/418,RULER,15651,1.0,1.0,1.0,2498372,31681895
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_3/418,RULER,3771,1.0,1.0,1.0,743940,7791801
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_3/418,RULER,9603,1.0,1.0,1.0,2098244,19726313
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_1/418,RULER,7852,1.0,1.0,1.0,1357700,15985575
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/qa_1/418,RULER,6059,1.0,1.0,1.0,1144388,12502969
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_1/418,RULER,3808,1.0,1.0,1.0,755140,7868345
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_3/418,RULER,3897,1.0,1.0,1.0,932292,8045135
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_2/418,RULER,9318,1.0,1.0,1.0,1610372,19225608
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_2/102,RULER,14949,0.0,0.0,0.0,2676484,30828691
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/fwe/102,RULER,8051,1.0,1.0,1.0,1401028,16607390
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multivalue/102,RULER,15987,1.0,1.0,1.0,2763716,32963656
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_2/102,RULER,3746,1.0,1.0,1.0,744388,7740409
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multiquery/102,RULER,3814,1.0,1.0,1.0,753540,7880377
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multivalue/102,RULER,3809,1.0,1.0,1.0,751492,7870073
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/fwe/102,RULER,3839,1.0,1.0,1.0,724292,7931557
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multiquery/102,RULER,15976,1.0,1.0,1.0,2761796,32939261
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_2/102,RULER,19714,1.0,1.0,1.0,3235012,40640862
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multivalue/102,RULER,7508,1.0,1.0,1.0,1368260,15495485
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multiquery/102,RULER,7506,1.0,1.0,1.0,1368772,15491389
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_3/102,RULER,9553,1.0,1.0,1.0,2094212,19631721
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_3/102,RULER,20976,1.0,1.0,0.0,7089988,42985705
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/qa_1/102,RULER,2396,0.0,1.0,1.0,535428,4960185
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_3/102,RULER,3883,1.0,1.0,1.0,929156,8017295
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/vt/102,RULER,3800,0.2,0.2,0.2,813060,7842619
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_1/102,RULER,3812,1.0,1.0,1.0,756228,7876281
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_1/102,RULER,7851,1.0,1.0,1.0,1353796,15994599
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/vt/102,RULER,16282,0.2,0.2,0.2,2803588,33282279
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_1/102,RULER,15978,1.0,1.0,1.0,2773188,32945021
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_2/102,RULER,8033,1.0,1.0,1.0,1462084,16577597
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_3/102,RULER,3775,1.0,1.0,1.0,743108,7800249
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/cwe/102,RULER,5228,0.6,0.7,0.6,882692,10791812
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/qa_1/102,RULER,6021,0.0,1.0,1.0,1172164,12424441
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_1/102,RULER,13977,1.0,1.0,0.0,2538692,28825021
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_1/102,RULER,7506,1.0,1.0,1.0,1374340,15490877
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/vt/102,RULER,7880,0.2,0.2,0.2,1509252,16199293
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_2/102,RULER,4431,1.0,1.0,1.0,837828,9152772
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_3/102,RULER,8056,1.0,1.0,1.0,1457156,16625277
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_1/102,RULER,3652,1.0,1.0,1.0,720004,7499323
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_2/102,RULER,9348,1.0,1.0,1.0,1612548,19286344
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_3/102,RULER,15938,1.0,1.0,1.0,2750724,32864136
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_1/102,RULER,15653,1.0,1.0,1.0,2494340,31612177
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_2/102,RULER,15913,1.0,1.0,1.0,2760068,32811080
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/qa_2/102,RULER,3860,0.0,0.0,1.0,784388,7975481
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/cwe/102,RULER,22394,0.3,0.0,0.8,5498244,46158313
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/qa_2/102,RULER,8538,0.0,0.0,0.0,1591684,17618312
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/cwe/102,RULER,11066,0.0,0.8,0.6,2795012,22821854
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/fwe/102,RULER,14590,1.0,1.0,1.0,2400388,30056105
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_3/363,RULER,20941,1.0,1.0,,7082884,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_1/363,RULER,3813,1.0,1.0,,758788,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/qa_1/363,RULER,6474,0.0,0.0,,1218820,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_2/363,RULER,15914,1.0,1.0,,2763716,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_2/363,RULER,8031,1.0,1.0,,1461764,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_1/363,RULER,3651,1.0,1.0,,722244,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_3/363,RULER,8056,1.0,1.0,,1456900,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multivalue/363,RULER,7512,1.0,0.75,,1369156,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multivalue/363,RULER,15975,1.0,1.0,,2760708,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_2/363,RULER,3748,1.0,1.0,,745220,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/cwe/363,RULER,5225,0.5,0.8,,879940,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/qa_2/363,RULER,3970,0.0,0.0,,803588,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/vt/363,RULER,16284,0.4,0.2,,2805508,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/fwe/363,RULER,7914,1.0,1.0,,1390724,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/qa_1/363,RULER,2219,0.0,1.0,,489924,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_2/363,RULER,4384,1.0,1.0,,831044,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_1/363,RULER,7852,1.0,1.0,,1360836,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_3/363,RULER,3775,1.0,1.0,,742852,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multivalue/363,RULER,3825,1.0,1.0,,757188,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/fwe/363,RULER,15726,1.0,1.0,,2526084,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_1/363,RULER,7509,1.0,1.0,,1374084,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multiquery/363,RULER,15979,1.0,1.0,,2759300,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/fwe/363,RULER,3920,1.0,1.0,,748100,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/vt/363,RULER,3802,0.2,0.0,,822148,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_1/363,RULER,15979,1.0,1.0,,2773764,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_2/363,RULER,15543,0.0,1.0,,2763716,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/vt/363,RULER,7884,0.2,0.2,,1481796,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multiquery/363,RULER,3811,1.0,1.0,,752900,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/cwe/363,RULER,22285,0.2,0.4,,5490820,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_2/363,RULER,9330,1.0,1.0,,1608964,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/qa_2/363,RULER,8324,0.0,1.0,,1550724,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_2/363,RULER,19715,1.0,1.0,,3238532,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/cwe/363,RULER,11132,0.0,0.8,,2810948,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multiquery/363,RULER,7507,1.0,1.0,,1367940,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_3/363,RULER,15935,1.0,1.0,,2753156,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_1/363,RULER,13386,0.0,1.0,,2386628,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_3/363,RULER,9583,1.0,1.0,,2105924,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_1/363,RULER,15650,1.0,1.0,,2485252,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_3/363,RULER,3874,1.0,1.0,,932292,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_1/170,RULER,3651,1.0,1.0,,722052,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/qa_2/170,RULER,3593,0.0,1.0,,737796,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/fwe/170,RULER,14127,1.0,1.0,,2286916,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_3/170,RULER,20994,1.0,1.0,,7103364,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multivalue/170,RULER,15975,1.0,1.0,,2760004,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_3/170,RULER,15938,1.0,1.0,,2750404,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/vt/170,RULER,3800,0.2,0.2,,818308,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multivalue/170,RULER,3813,1.0,1.0,,754948,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_1/170,RULER,15651,1.0,1.0,,2493188,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/fwe/170,RULER,7805,1.0,1.0,,1344964,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/vt/170,RULER,16282,0.4,0.2,,2780548,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/vt/170,RULER,7882,0.2,0.2,,1496964,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_2/170,RULER,15914,1.0,1.0,,2762500,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_2/170,RULER,9300,1.0,1.0,,1604612,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multivalue/170,RULER,7504,1.0,1.0,,1367940,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_2/170,RULER,3746,1.0,1.0,,744388,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_1/170,RULER,7852,1.0,1.0,,1360004,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multiquery/170,RULER,15976,1.0,1.0,,2763716,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_3/170,RULER,9602,1.0,1.0,,2098692,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_1/170,RULER,3813,1.0,1.0,,754564,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_2/170,RULER,19654,1.0,1.0,,3216772,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/cwe/170,RULER,5197,0.6,0.8,,876356,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multiquery/170,RULER,7505,1.0,1.0,,1369604,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/qa_1/170,RULER,2526,1.0,1.0,,552452,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multiquery/170,RULER,3812,1.0,1.0,,755204,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_2/170,RULER,8033,1.0,1.0,,1462212,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_3/170,RULER,3774,1.0,1.0,,744068,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_1/170,RULER,7507,1.0,1.0,,1374084,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_3/170,RULER,3942,1.0,1.0,,941956,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_3/170,RULER,8057,1.0,1.0,,1457668,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_1/170,RULER,15977,1.0,1.0,,2770372,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_1/170,RULER,13045,0.0,0.0,,2382788,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/qa_1/170,RULER,6256,0.0,0.0,,1202564,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/fwe/170,RULER,3823,1.0,1.0,,722116,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/cwe/170,RULER,11053,0.0,0.8,,2782852,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_2/170,RULER,4404,1.0,1.0,,831812,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_2/170,RULER,16689,1.0,1.0,,2960068,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/cwe/170,RULER,22068,0.2,0.3,,5407876,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/qa_2/170,RULER,6458,0.0,0.0,,1235460,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_1/343,RULER,3814,1.0,1.0,,756612,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multivalue/343,RULER,7508,1.0,1.0,,1369796,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/qa_2/343,RULER,3023,1.0,1.0,,641028,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_2/343,RULER,4419,1.0,1.0,,833092,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_3/343,RULER,3898,1.0,1.0,,928260,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multiquery/343,RULER,15977,1.0,1.0,,2760964,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/fwe/343,RULER,14679,1.0,1.0,,2352388,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/qa_1/343,RULER,2029,1.0,1.0,,462404,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_1/343,RULER,15978,1.0,1.0,,2774980,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/cwe/343,RULER,11034,0.0,0.8,,2776580,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_1/343,RULER,7510,1.0,1.0,,1376452,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multivalue/343,RULER,15991,1.0,1.0,,2765060,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/cwe/343,RULER,22274,0.3,0.4,,5450756,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_3/343,RULER,20881,1.0,1.0,,7082308,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_2/343,RULER,15892,0.0,1.0,,2818180,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/vt/343,RULER,3806,0.2,0.2,,812036,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/fwe/343,RULER,4031,1.0,1.0,,753860,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_1/343,RULER,3651,1.0,1.0,,711492,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_3/343,RULER,3772,1.0,1.0,,743940,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multiquery/343,RULER,3813,1.0,1.0,,755524,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/vt/343,RULER,7880,0.2,0.0,,1512324,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/fwe/343,RULER,7850,1.0,1.0,,1357252,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_3/343,RULER,8058,1.0,1.0,,1457732,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multivalue/343,RULER,3817,1.0,1.0,,755332,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/cwe/343,RULER,5120,0.6,0.8,,862788,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multiquery/343,RULER,7510,1.0,1.0,,1369668,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_1/343,RULER,7852,1.0,1.0,,1351620,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_2/343,RULER,15914,1.0,1.0,,2761092,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_2/343,RULER,9322,1.0,1.0,,1606916,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_1/343,RULER,15652,1.0,1.0,,2501188,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_3/343,RULER,9565,1.0,1.0,,2093316,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_3/343,RULER,15940,1.0,1.0,,2753348,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/qa_1/343,RULER,6654,1.0,1.0,,1259588,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_2/343,RULER,3746,1.0,1.0,,744452,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_2/343,RULER,19648,1.0,1.0,,3214468,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/qa_2/343,RULER,7574,1.0,0.0,,1425348,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_1/343,RULER,13038,1.0,1.0,,2311300,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/vt/343,RULER,16280,0.4,0.2,,2806916,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_2/343,RULER,8032,1.0,1.0,,1459844,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_2/144,RULER,16679,0.0,0.0,,2970500,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_3/144,RULER,20981,1.0,1.0,,7094916,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multivalue/144,RULER,15975,1.0,1.0,,2761988,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multiquery/144,RULER,7507,1.0,1.0,,1368196,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_2/144,RULER,19661,1.0,1.0,,3223684,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_1/144,RULER,3652,1.0,1.0,,721156,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_2/144,RULER,15912,1.0,1.0,,2760260,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_2/144,RULER,4416,1.0,1.0,,833092,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_3/144,RULER,8057,1.0,1.0,,1458372,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_2/144,RULER,3747,1.0,1.0,,744580,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_3/144,RULER,3935,1.0,1.0,,942404,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/qa_1/144,RULER,2512,1.0,1.0,,552132,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multivalue/144,RULER,3809,1.0,1.0,,753028,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/vt/144,RULER,7880,0.2,0.2,,1511684,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multiquery/144,RULER,15981,1.0,1.0,,2762372,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_1/144,RULER,12386,1.0,1.0,,2271748,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_1/144,RULER,15651,1.0,1.0,,2497412,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_3/144,RULER,15940,1.0,1.0,,2751044,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/cwe/144,RULER,11115,0.0,0.8,,2804292,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_1/144,RULER,7504,1.0,1.0,,1370372,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/fwe/144,RULER,3845,1.0,1.0,,729476,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/fwe/144,RULER,14935,1.0,0.6666666666666666,,2429956,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multivalue/144,RULER,7512,1.0,1.0,,1370692,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/qa_2/144,RULER,8154,1.0,1.0,,1532548,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multiquery/144,RULER,3811,1.0,1.0,,752324,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_3/144,RULER,3772,1.0,1.0,,743748,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/cwe/144,RULER,5094,0.6,0.9,,1373316,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/vt/144,RULER,3801,0.2,0.2,,817284,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_1/144,RULER,7851,1.0,1.0,,1344964,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/cwe/144,RULER,22393,0.3,0.3,,5517316,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/vt/144,RULER,16282,0.2,0.2,,2798148,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_3/144,RULER,9611,1.0,1.0,,2097988,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/qa_1/144,RULER,6342,1.0,1.0,,1217860,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_1/144,RULER,15978,1.0,1.0,,2772676,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_1/144,RULER,3810,1.0,1.0,,755268,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/fwe/144,RULER,8138,0.6666666666666666,0.6666666666666666,,1398596,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_2/144,RULER,8032,1.0,1.0,,1461572,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/qa_2/144,RULER,3361,1.0,1.0,,700228,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_2/144,RULER,9313,1.0,1.0,,1611460,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_1/132,RULER,3812,1.0,1.0,,756228,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_2/132,RULER,15912,1.0,1.0,,2763588,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_1/132,RULER,7854,1.0,1.0,,1354116,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_1/132,RULER,7507,1.0,1.0,,1373508,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/qa_2/132,RULER,3215,0.0,1.0,,680196,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multiquery/132,RULER,3814,1.0,1.0,,753476,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multiquery/132,RULER,7513,1.0,1.0,,1370372,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_2/132,RULER,8033,1.0,1.0,,1462596,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_2/132,RULER,3748,1.0,1.0,,745284,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/fwe/132,RULER,3869,1.0,1.0,,729796,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multivalue/132,RULER,15979,1.0,1.0,,2764356,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/qa_1/132,RULER,6082,1.0,1.0,,1174020,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/vt/132,RULER,7884,0.4,0.2,,1497348,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_3/132,RULER,3770,1.0,1.0,,743172,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/cwe/132,RULER,22224,0.3,0.3,,5452356,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_1/132,RULER,13079,1.0,1.0,,2380356,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/cwe/132,RULER,10939,0.0,0.7,,2758724,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/fwe/132,RULER,14548,1.0,1.0,,2382980,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_3/132,RULER,20965,1.0,1.0,,7092164,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_1/132,RULER,3652,1.0,1.0,,710724,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_3/132,RULER,8059,1.0,1.0,,1456836,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/qa_1/132,RULER,2632,1.0,1.0,,580868,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_3/132,RULER,3855,1.0,1.0,,928452,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/vt/132,RULER,3801,0.2,0.2,,816644,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_3/132,RULER,15939,1.0,1.0,,2753220,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_2/132,RULER,9310,1.0,1.0,,1606404,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/qa_2/132,RULER,7361,0.0,0.0,,1395908,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multivalue/132,RULER,7500,1.0,1.0,,1367044,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_3/132,RULER,9555,1.0,1.0,,2102724,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_2/132,RULER,4431,1.0,1.0,,831940,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_2/132,RULER,15717,0.0,0.0,,2795780,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/cwe/132,RULER,5239,0.6,0.8,,1406084,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multiquery/132,RULER,15982,1.0,1.0,,2760900,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multivalue/132,RULER,3809,1.0,1.0,,753604,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/fwe/132,RULER,8050,0.6666666666666666,1.0,,1382660,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/vt/132,RULER,16281,0.4,0.2,,2816516,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_1/132,RULER,15652,1.0,1.0,,2497988,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_2/132,RULER,19678,1.0,1.0,,3227780,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_1/132,RULER,15979,1.0,1.0,,2770884,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_2/12,RULER,3746,1.0,1.0,,744004,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/fwe/12,RULER,3946,1.0,1.0,,732484,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_3/12,RULER,15937,1.0,1.0,,2751748,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/fwe/12,RULER,7863,1.0,1.0,,1369220,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multiquery/12,RULER,7506,1.0,1.0,,1366020,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multiquery/12,RULER,15978,1.0,1.0,,2762500,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_1/12,RULER,3651,1.0,1.0,,707076,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_1/12,RULER,3814,1.0,1.0,,756804,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_3/12,RULER,3898,1.0,1.0,,936132,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_1/12,RULER,15978,1.0,1.0,,2773124,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_2/12,RULER,9330,1.0,1.0,,1612164,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_1/12,RULER,15651,1.0,1.0,,2499844,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/qa_1/12,RULER,7565,1.0,1.0,,1404292,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multivalue/12,RULER,15975,1.0,1.0,,2762564,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_1/12,RULER,7851,1.0,1.0,,1340356,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/vt/12,RULER,3802,0.2,0.2,,814468,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multiquery/12,RULER,3812,1.0,1.0,,752324,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multikey_2/12,RULER,4448,1.0,1.0,,838980,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/cwe/12,RULER,5214,0.6,0.8,,876996,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/vt/12,RULER,16280,0.4,0.2,,2796292,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/qa_1/12,RULER,3073,1.0,1.0,,643908,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_2/12,RULER,8031,1.0,1.0,,1462596,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multivalue/12,RULER,7500,1.0,1.0,,1366788,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/cwe/12,RULER,22003,0.2,0.0,,5401988,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/fwe/12,RULER,14288,1.0,1.0,,2300612,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_2/12,RULER,16814,1.0,1.0,,3002308,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_single_3/12,RULER,8058,1.0,1.0,,1459012,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/qa_2/12,RULER,2954,1.0,1.0,,632964,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/vt/12,RULER,7880,0.2,0.0,,1502724,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_single_2/12,RULER,15911,1.0,1.0,,2761988,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_3/12,RULER,20906,1.0,1.0,,7089476,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/niah_multikey_2/12,RULER,19680,1.0,1.0,,3229316,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_1/12,RULER,7506,1.0,1.0,,1371140,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/niah_multikey_3/12,RULER,9540,1.0,1.0,,2091908,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_single_3/12,RULER,3772,1.0,1.0,,743364,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/16384/qa_1/12,RULER,14257,1.0,1.0,,2542084,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/cwe/12,RULER,11059,0.0,0.8,,2786244,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/4096/niah_multivalue/12,RULER,3809,1.0,1.0,,752836,
+4 RULER held-out,NVIDIA L4 24 GB,Google Colab Pro,ruler/8192/qa_2/12,RULER,8450,1.0,1.0,,1572228,
