@@ -1,5 +1,5 @@
 """Rebuilds every table of the README from the raw rows.   python results/make_tables.py
-Writes results/items.csv (one line per tested item) and results/summary.csv. Standard library only; intervals: 4,000 bootstrap draws, seed 0."""
+Writes results/items.csv (one line per tested item), results/summary.csv and results/history.csv (earlier submissions). Standard library only; intervals: 4,000 bootstrap draws, seed 0."""
 import csv, json, random
 from pathlib import Path
 H = Path(__file__).resolve().parent; RAW = H / "raw"
@@ -53,4 +53,19 @@ rows += [line("1a RULER", [p for p in items if p["test"] == GA and p["kind"] == 
          line("RULER, all", [p for p in items if p["kind"] == "RULER"]), line("other, all", [p for p in items if p["kind"] != "RULER"]), line("16K (12,000 tokens or more)", [p for p in items if p["tokens"] >= 12000]), line("L4 only", [p for p in items if "L4" in p["gpu"]]), line("RTX 3060 only", [p for p in items if "3060" in p["gpu"]]), line("ALL", items)]
 for name, data in (("items.csv", items), ("summary.csv", rows)):
     with open(H / name, "w", encoding="utf-8", newline="") as f: w = csv.DictWriter(f, data[0], lineterminator="\n"); w.writeheader(); w.writerows(data)
+
+# earlier submissions: (name, official ratio, official public score, rows); every column compares all versions on the same items, question after decompression
+OLD = [("#79 K3V2", 5.65, 99.44, "79"), ("#344 B Aggressive", 8.44, 58.10, "344"), ("#247 cross-layer PCA (match probable)", 10.37, 83.64, "247"), ("#503 joint PCA", 11.87, 96.81, "503"), ("#783 KVTC + KVzap", 15.14, 99.87, "783"), ("#508 G E8 (match probable)", 18.56, 79.80, "508"),
+       ("#579 J Aggressive", 29.01, 21.79, "579"), ("V26X", 29.9, 66.73, "V26X"), ("U3p", 39.0, 87.70, "U3p"), ("#1328 AutoCache", 71.5, 97.11, "1328"), ("#1410 AutoCache + entropy coding", 88.5, 97.11, None), ("dm1u", None, None, "dm1t")]
+get = lambda k: (read(f"anchor/doc-{k}.jsonl") or read(f"history/doc-{k}.jsonl")) if k else {}
+base = read("anchor/doc-bf16.jsonl"); X = {n: get(k) for n, _, _, k in OLD}; cb = read("custom/all-agnostic/agnostic-bf16.jsonl")
+few = sorted(set(base).intersection(*(x for x in X.values() if x))); many = sorted(set(base).intersection(*(x for x in X.values() if len(x) >= 140))); hist = []
+for n, ratio, score, k in OLD:
+    x = X[n]; cu = read("custom/dm1u-all-agnostic/agnostic-v6_dm1u.jsonl") if n == "dm1u" else read(f"custom/old{k}-all-agnostic/agnostic-{k}.jsonl"); row = dict(version=n, official_ratio=ratio, official_public=score)
+    for name, K in (("few", few), ("many", many)):
+        ok = x and all(i in x for i in K); r = lambda S: 100 * sum(x[i]["score"] for i in S) / sum(base[i]["score"] for i in S); z = sorted(r(random.choices(K, k=len(K))) for _ in range(4000)) if ok else None
+        row |= {f"{name}_items": len(K) if ok else None, f"{name}_score": round(r(K), 1) if ok else None, f"{name}_low": round(z[200], 1) if ok else None, f"{name}_high": round(z[3799], 1) if ok else None}
+    K = [i for i in cu if i in cb]; hist.append(row | dict(custom_items=len(K) or None, custom_score=round(100 * sum(cu[i]["score"] for i in K) / sum(cb[i]["score"] for i in K), 1) if K else None))
+with open(H / "history.csv", "w", encoding="utf-8", newline="") as f: w = csv.DictWriter(f, hist[0], lineterminator="\n"); w.writeheader(); w.writerows(hist)
+for r in hist: print(" | ".join("" if v is None else str(v) for v in r.values()))
 for r in rows: print(" | ".join("" if v is None else str(v) for v in r.values()))

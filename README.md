@@ -91,6 +91,30 @@ flowchart LR
 - MRCR 的未壓縮模型只拿到約 30% 的分數，所以相對分數波動很大，不代表 dm1u 比原模型好。
 - ③、④ 的計分是我們的重現版本；① 使用團隊原本的題目與計分方式。
 
+### 與歷代繳交版本比較
+
+後三欄都是我們自己的測試，問題在解壓後才輸入，未壓縮模型 = 100。同一欄的所有版本使用完全相同的題目。
+
+| 版本 | 官方倍率 | 官方公開分數 | 36 題 | 140 題 | Custom 28 題 |
+|---|---:|---:|---:|---:|---:|
+| #79 K3V2 | 5.65× | 99.44 | 100.2 | – | 80.8 |
+| #344 B Aggressive | 8.44× | 58.10 | 68.8 | – | – |
+| #247 跨層 PCA（對應關係為推定） | 10.37× | 83.64 | 93.3 | – | – |
+| #503 聯合 PCA | 11.87× | 96.81 | 92.1 | – | 76.6 |
+| #783 KVTC + KVzap | 15.14× | 99.87 | 95.8 | 98.5 | 82.2 |
+| #508 G E8（對應關係為推定） | 18.56× | 79.80 | 86.3 | – | – |
+| #579 J Aggressive | 29.01× | 21.79 | 34.7 | 39.6 | – |
+| V26X | 29.9× | 66.73 | 77.3 | 75.5 | 63.3 |
+| U3p | 約 39× | 87.70 | 77.9 | – | 79.4 |
+| #1328 AutoCache | 71.5× | 97.11 | 95.1 | 95.8 | 81.7 |
+| #1410 AutoCache + Entropy（目前最佳） | 88.5× | 97.11 | – | – | – |
+| **dm1u（尚未提交）** | **自測 771×** | **尚無** | **102.0** | **98.0** | **85.4** |
+
+- 36 題和 140 題是自建題庫中的短題，在 Colab L4 測試；Custom 28 題在 RTX 3060 測試。「–」表示沒有測。
+- 官方低於 70 分的版本在這些題目上也明顯較低，但官方 95 分以上的版本分不出高低。36 題的誤差約 ±4 到 ±15 分。
+- Custom 28 題的高低順序和官方不一致，不適合用來推估官方分數。
+- 完整數字與信賴區間在 [results/history.csv](results/history.csv)。
+
 ### 依類型與長度
 
 | 分組 | 筆數 | 倍率 | dm1u | 同題數 | dm1u（同題） | AutoCache（同題） |
@@ -144,9 +168,10 @@ L4、壓縮與解壓分開執行。每題時間包含 prefill、壓縮、存檔�
 | [submission/](submission/) | 繳交用的兩個檔案 |
 | [tests/check_submission.py](tests/check_submission.py) | 不需模型的快速檢查 |
 | [results/summary.csv](results/summary.csv) | 本頁各組數字，含信賴區間和 GPU |
+| [results/history.csv](results/history.csv) | 與歷代繳交版本的比較 |
 | [results/items.csv](results/items.csv) | 1,278 筆逐題分數，含 GPU、平台、token 數和檔案大小 |
 | [results/raw/](results/raw/) | 模型輸出、時間和記憶體的原始紀錄 |
-| [results/make_tables.py](results/make_tables.py) | 從原始紀錄重算兩個 CSV：`python results/make_tables.py` |
+| [results/make_tables.py](results/make_tables.py) | 從原始紀錄重算三個 CSV：`python results/make_tables.py` |
 | [research/experiments/r2/LOG.md](research/experiments/r2/LOG.md) | 實驗紀錄（英文），包含失敗和放棄的做法 |
 | [research/experiments/r2/](research/experiments/r2/) | 研究程式 |
 
